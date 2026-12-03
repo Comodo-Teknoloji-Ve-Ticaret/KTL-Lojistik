@@ -1,0 +1,24 @@
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+::selection { background: #C9A45C; color: #1B1E21; }
+
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 9999; background: #C9A45C; color: #1B1E21; padding: 8px 16px; border-radius: 8px; font-weight: 700; }
+.skip-link:focus { left: 8px; }
+
+/* Panelde yazılan içerik (Markdown) */
+.md { font-size: 1.05rem; line-height: 1.85; }
+.md h2 { font-family: Montserrat, sans-serif; font-weight: 800; font-size: 1.6rem; margin: 2.2rem 0 .8rem; line-height: 1.25; }
+.md h3 { font-family: Montserrat, sans-serif; font-weight: 700; font-size: 1.25rem; margin: 1.8rem 0 .6rem; }
+.md p { margin: 0 0 1.1rem; }
+.md ul, .md ol { padding-left: 1.3rem; margin: 0 0 1.2rem; }
+.md li { margin-bottom: .45rem; }
+.md li::marker { color: #A9843F; }
+.md a { color: #A9843F; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.md blockquote { margin: 1.5rem 0; padding: 1rem 1.4rem; border-left: 4px solid #C9A45C; background: rgba(201,164,92,.08); border-radius: 0 12px 12px 0; font-style: italic; }
+.md strong { color: inherit; font-weight: 700; }
+.md > :first-child { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KtlLojistik.Api/KtlLojistik.Api.csproj" />
+    <Project Path="src/KtlLojistik.Application/KtlLojistik.Application.csproj" />
+    <Project Path="src/KtlLojistik.Domain/KtlLojistik.Domain.csproj" />
+    <Project Path="src/KtlLojistik.Infrastructure/KtlLojistik.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KtlLojistik.Tests/KtlLojistik.Tests.csproj" />
+  </Folder>
+</Solution>
