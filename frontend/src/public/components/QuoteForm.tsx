@@ -160,7 +160,7 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
         control={<Checkbox checked={v.consent} onChange={set('consent')} />}
         label={
           <Typography variant="body2" sx={{ color: errors.consent ? 'error.main' : 'text.secondary' }}>
-            <RouterLink to={`/${kvkk}`} target="_blank" style={{ color: brand.gold }}>
+            <RouterLink to={`/${kvkk}`} target="_blank" style={{ color: brand.goldDeep, fontWeight: 600 }}>
               KVKK Aydınlatma Metni
             </RouterLink>
             'ni okudum, talebim için iletişime geçilmesini onaylıyorum. *
@@ -227,12 +227,12 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
       {honeypot}
       <Stack direction="row" spacing={1} sx={{ mb: 1 }}>
         {steps.map((s, i) => (
-          <Typography key={s} variant="body2" sx={{ flex: 1, fontWeight: 700, color: i <= step ? brand.gold : 'text.secondary' }}>
+          <Typography key={s} variant="body2" sx={{ flex: 1, fontFamily: 'Lexend', fontWeight: 500, fontSize: 14, color: i <= step ? brand.goldDeep : 'text.secondary' }}>
             {i + 1}. {s}
           </Typography>
         ))}
       </Stack>
-      <LinearProgress variant="determinate" value={((step + 1) / 3) * 100} sx={{ mb: 3, height: 6, borderRadius: 3 }} aria-label="Form ilerlemesi" />
+      <LinearProgress variant="determinate" value={((step + 1) / 3) * 100} sx={{ mb: 3.5, height: 6, borderRadius: 3, bgcolor: brand.goldSoft, '& .MuiLinearProgress-bar': { background: brand.goldButton } }} aria-label="Form ilerlemesi" />
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
       {step === 0 && (

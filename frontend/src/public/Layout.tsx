@@ -1,4 +1,5 @@
 import AccessTime from '@mui/icons-material/AccessTime'
+import ArrowForward from '@mui/icons-material/ArrowForward'
 import Close from '@mui/icons-material/Close'
 import Email from '@mui/icons-material/Email'
 import ExpandMore from '@mui/icons-material/ExpandMore'
@@ -21,8 +22,8 @@ import { NavLink, Outlet, Link as RouterLink, useLocation } from 'react-router-d
 import { mediaUrl } from '../api/client'
 import { DemoBanner } from '../demo/DemoBanner'
 import { prettyPhone, telHref, waHref } from '../shared/format'
-import { Icon } from '../shared/icons'
 import { Logo } from '../shared/Logo'
+import { IconBadge } from './components/Cards'
 import { CookieConsent, openCookieSettings } from './components/CookieConsent'
 import { useSite } from './SiteContext'
 import { brand } from './theme'
@@ -37,13 +38,13 @@ export function PublicLayout() {
     window.scrollTo({ top: 0 })
   }, [pathname])
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: brand.ink }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: brand.bg }}>
       <a href="#icerik" className="skip-link">
         İçeriğe geç
       </a>
       <DemoBanner />
       <Header />
-      <Box component="main" id="icerik" sx={{ flex: 1, pt: "var(--demo-h, 0px)" }}>
+      <Box component="main" id="icerik" sx={{ flex: 1, pt: 'var(--demo-h, 0px)' }}>
         <Outlet />
       </Box>
       <Footer />
@@ -64,7 +65,7 @@ const NAV = [
 
 function Header() {
   const site = useSite()
-  const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 40 })
+  const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 30 })
   const [open, setOpen] = useState(false)
   const [megaEl, setMegaEl] = useState<HTMLElement | null>(null)
   const closeTimer = useRef<number>(0)
@@ -82,36 +83,38 @@ function Header() {
         position="fixed"
         elevation={0}
         sx={{
-          bgcolor: scrolled ? 'rgba(27,30,33,.92)' : 'transparent',
-          backdropFilter: scrolled ? 'saturate(160%) blur(14px)' : 'none',
-          borderBottom: `1px solid ${scrolled ? brand.line : 'transparent'}`,
-          transition: 'all .3s',
           top: 'var(--demo-h, 0px)',
+          bgcolor: scrolled ? 'rgba(23,25,28,.97)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+          boxShadow: scrolled ? '0 8px 30px rgba(0,0,0,.18)' : 'none',
+          borderBottom: `1px solid ${scrolled ? 'transparent' : 'rgba(255,255,255,.1)'}`,
+          transition: 'background-color .3s, box-shadow .3s',
+          color: brand.onDark,
         }}
       >
-        <Box sx={{ display: { xs: 'none', md: scrolled ? 'none' : 'block' }, borderBottom: `1px solid ${brand.line}`, fontSize: 13, color: brand.muted }}>
-          <Container sx={{ display: 'flex', gap: 3, py: 0.75, alignItems: 'center' }}>
-            {site.get('contact.hours') && (
-              <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
-                <AccessTime sx={{ fontSize: 16, color: brand.gold }} />
-                <span>{site.get('contact.hours')}</span>
-              </Stack>
-            )}
+        <Box sx={{ display: { xs: 'none', md: scrolled ? 'none' : 'block' }, borderBottom: '1px solid rgba(255,255,255,.1)', fontSize: 14, color: brand.onDarkMuted }}>
+          <Container sx={{ display: 'flex', gap: 3.5, py: 1, alignItems: 'center' }}>
+            {site.get('contact.hours') && <TopItem icon={<AccessTime />}>{site.get('contact.hours')}</TopItem>}
             {site.get('contact.email') && (
-              <Link href={`mailto:${site.get('contact.email')}`} color="inherit" sx={{ display: 'flex', gap: 0.75, alignItems: 'center' }}>
-                <Email sx={{ fontSize: 16, color: brand.gold }} /> {site.get('contact.email')}
-              </Link>
+              <TopItem icon={<Email />} href={`mailto:${site.get('contact.email')}`}>
+                {site.get('contact.email')}
+              </TopItem>
+            )}
+            {phone && (
+              <TopItem icon={<Phone />} href={telHref(phone)}>
+                {prettyPhone(phone)}
+              </TopItem>
             )}
             <Box sx={{ flex: 1 }} />
             <Socials size="small" />
           </Container>
         </Box>
         <Container>
-          <Toolbar disableGutters sx={{ minHeight: { xs: 68, md: scrolled ? 72 : 84 }, transition: 'min-height .3s', gap: 2 }}>
+          <Toolbar disableGutters sx={{ minHeight: { xs: 70, md: scrolled ? 72 : 86 }, transition: 'min-height .3s', gap: 1.5 }}>
             <Box component={RouterLink} to="/" aria-label={`${site.name} ana sayfa`} sx={{ display: 'flex', mr: 'auto', textDecoration: 'none', color: 'inherit' }}>
-              <Logo height={scrolled ? 40 : 48} src={logo} />
+              <Logo height={scrolled ? 42 : 50} src={logo} />
             </Box>
-            <Stack component="nav" aria-label="Ana menü" direction="row" spacing={0.5} sx={{ display: { xs: 'none', lg: 'flex' } }}>
+            <Stack component="nav" aria-label="Ana menü" direction="row" spacing={0.25} sx={{ display: { xs: 'none', lg: 'flex' } }}>
               {NAV.map((n) =>
                 n.mega ? (
                   <Box
@@ -122,32 +125,41 @@ function Header() {
                     }}
                     onMouseLeave={() => (closeTimer.current = window.setTimeout(() => setMegaEl(null), 160))}
                   >
-                    <Button component={NavLink} to={n.to} color="inherit" endIcon={<ExpandMore />} sx={navSx}>
+                    <Button component={NavLink} to={n.to} color="inherit" endIcon={<ExpandMore />} sx={navSx} aria-haspopup="true" aria-expanded={!!megaEl}>
                       {n.label}
                     </Button>
                     <Popper open={!!megaEl} anchorEl={megaEl} placement="bottom-start" sx={{ zIndex: 1300 }}>
                       <Paper
                         onMouseEnter={() => clearTimeout(closeTimer.current)}
                         onMouseLeave={() => setMegaEl(null)}
-                        sx={{ mt: 1, p: 2, width: 640, borderRadius: 3, border: `1px solid ${brand.line}`, bgcolor: brand.ink3, boxShadow: '0 30px 60px rgba(0,0,0,.5)' }}
+                        sx={{ mt: 1.5, p: 1.5, width: 680, borderRadius: 3, boxShadow: '0 30px 60px rgba(23,25,28,.22)', borderTop: `3px solid ${brand.gold}` }}
                       >
-                        <Grid container spacing={1}>
+                        <Grid container spacing={0.5}>
                           {site.services.map((s) => (
                             <Grid key={s.slug} size={6}>
-                              <ListItemButton component={RouterLink} to={`/hizmetler/${s.slug}`} sx={{ borderRadius: 2, alignItems: 'flex-start', gap: 1.5 }}>
-                                <Icon name={s.icon} sx={{ color: brand.gold, mt: 0.3 }} />
+                              <ListItemButton component={RouterLink} to={`/hizmetler/${s.slug}`} sx={{ borderRadius: 2, alignItems: 'flex-start', gap: 1.75, py: 1.5, '&:hover': { bgcolor: brand.goldSoft } }}>
+                                <IconBadge name={s.icon} size={42} />
                                 <ListItemText
                                   primary={s.title}
                                   secondary={s.summary}
                                   slotProps={{
-                                    primary: { sx: { fontWeight: 700, fontSize: 14.5 } },
-                                    secondary: { sx: { fontSize: 12.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' } },
+                                    primary: { sx: { fontFamily: 'Lexend', fontWeight: 500, fontSize: 15, color: brand.heading } },
+                                    secondary: { sx: { fontSize: 13.5, color: brand.muted, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' } },
                                   }}
                                 />
                               </ListItemButton>
                             </Grid>
                           ))}
                         </Grid>
+                        <Divider sx={{ my: 1 }} />
+                        <Stack direction="row" sx={{ px: 1.5, py: 0.5, justifyContent: 'space-between', alignItems: 'center' }}>
+                          <Typography variant="body2" sx={{ color: brand.muted }}>
+                            Yükünüze uygun çözümü birlikte belirleyelim.
+                          </Typography>
+                          <Button component={RouterLink} to="/teklif-al" size="small" endIcon={<ArrowForward />} sx={{ color: brand.goldDeep }}>
+                            Teklif al
+                          </Button>
+                        </Stack>
                       </Paper>
                     </Popper>
                   </Box>
@@ -158,15 +170,10 @@ function Header() {
                 ),
               )}
             </Stack>
-            {phone && (
-              <Button href={telHref(phone)} color="inherit" startIcon={<Phone sx={{ color: brand.gold }} />} sx={{ display: { xs: 'none', xl: 'inline-flex' }, fontWeight: 700 }}>
-                {prettyPhone(phone)}
-              </Button>
-            )}
-            <Button component={RouterLink} to="/teklif-al" variant="contained" sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
+            <Button component={RouterLink} to="/teklif-al" variant="contained" sx={{ display: { xs: 'none', sm: 'inline-flex' }, ml: 1.5 }} endIcon={<ArrowForward />}>
               Teklif Al
             </Button>
-            <IconButton onClick={() => setOpen(true)} sx={{ display: { lg: 'none' }, color: brand.text }} aria-label="Menüyü aç">
+            <IconButton onClick={() => setOpen(true)} sx={{ display: { lg: 'none' }, color: 'inherit', width: 48, height: 48 }} aria-label="Menüyü aç">
               <Menu />
             </IconButton>
           </Toolbar>
@@ -177,43 +184,60 @@ function Header() {
   )
 }
 
+function TopItem({ icon, href, children }: { icon: ReactNode; href?: string; children: ReactNode }) {
+  const inner = (
+    <Stack direction="row" spacing={0.9} sx={{ alignItems: 'center', '& svg': { fontSize: 17, color: brand.gold } }}>
+      {icon}
+      <span>{children}</span>
+    </Stack>
+  )
+  return href ? (
+    <Link href={href} sx={{ color: 'inherit', '&:hover': { color: '#fff' } }} underline="none">
+      {inner}
+    </Link>
+  ) : (
+    inner
+  )
+}
+
 const navSx = {
-  fontWeight: 600,
-  fontSize: 15,
-  px: 1.6,
-  color: brand.text,
-  '&.active': { color: brand.goldLight },
-  '&:hover': { color: brand.goldLight, bgcolor: 'transparent' },
+  fontFamily: 'Lexend',
+  fontWeight: 400,
+  fontSize: 15.5,
+  px: 1.75,
+  color: 'rgba(255,255,255,.88)',
+  position: 'relative',
+  '&::after': { content: '""', position: 'absolute', left: 14, right: 14, bottom: 6, height: 2, bgcolor: brand.gold, transform: 'scaleX(0)', transition: 'transform .25s' },
+  '&.active, &:hover': { color: '#fff', bgcolor: 'transparent' },
+  '&.active::after, &:hover::after': { transform: 'scaleX(1)' },
 }
 
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const site = useSite()
   const [services, setServices] = useState(false)
+  const phone = site.get('contact.phone')
+  const item = { borderRadius: 2, color: brand.onDark, '&.active': { color: brand.goldLight } }
   return (
-    <Drawer anchor="right" open={open} onClose={onClose} slotProps={{ paper: { sx: { width: 'min(88vw, 380px)', bgcolor: brand.ink, borderLeft: `1px solid ${brand.line}` } } }}>
+    <Drawer anchor="right" open={open} onClose={onClose} slotProps={{ paper: { sx: { width: 'min(90vw, 380px)', bgcolor: brand.ink, color: brand.onDark, display: 'flex' } } }}>
       <Stack direction="row" sx={{ p: 2, alignItems: 'center', justifyContent: 'space-between' }}>
-        <Logo height={40} src={mediaUrl(site.get('brand.logoId'))} />
-        <IconButton onClick={onClose} aria-label="Menüyü kapat">
+        <Logo height={42} src={mediaUrl(site.get('brand.logoId'))} />
+        <IconButton onClick={onClose} aria-label="Menüyü kapat" sx={{ color: brand.onDark, width: 48, height: 48 }}>
           <Close />
         </IconButton>
       </Stack>
-      <Divider />
-      <List component="nav" aria-label="Mobil menü" sx={{ px: 1 }}>
+      <Divider sx={{ borderColor: brand.lineDark }} />
+      <List component="nav" aria-label="Mobil menü" sx={{ px: 1, flex: 1, overflowY: 'auto' }}>
         {NAV.map((n) =>
           n.mega ? (
             <Box key={n.to}>
-              <ListItemButton onClick={() => setServices((s) => !s)} sx={{ borderRadius: 2 }}>
-                <ListItemText primary={n.label} slotProps={{ primary: { sx: { fontWeight: 700 } } }} />
+              <ListItemButton onClick={() => setServices((s) => !s)} sx={item} aria-expanded={services}>
+                <ListItemText primary={n.label} slotProps={{ primary: { sx: { fontFamily: 'Lexend', fontSize: 17 } } }} />
                 <ExpandMore sx={{ transform: services ? 'rotate(180deg)' : 'none', transition: '.2s' }} />
               </ListItemButton>
               <Collapse in={services}>
                 <List disablePadding>
-                  <ListItemButton component={RouterLink} to="/hizmetler" onClick={onClose} sx={{ pl: 4, borderRadius: 2 }}>
-                    <ListItemText primary="Tüm hizmetler" />
-                  </ListItemButton>
-                  {site.services.map((s) => (
-                    <ListItemButton key={s.slug} component={RouterLink} to={`/hizmetler/${s.slug}`} onClick={onClose} sx={{ pl: 4, borderRadius: 2, gap: 1.5 }}>
-                      <Icon name={s.icon} sx={{ color: brand.gold, fontSize: 20 }} />
+                  {[{ slug: '', title: 'Tüm hizmetler' }, ...site.services].map((s) => (
+                    <ListItemButton key={s.slug} component={RouterLink} to={s.slug ? `/hizmetler/${s.slug}` : '/hizmetler'} onClick={onClose} sx={{ ...item, pl: 4, color: brand.onDarkMuted }}>
                       <ListItemText primary={s.title} />
                     </ListItemButton>
                   ))}
@@ -221,23 +245,25 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               </Collapse>
             </Box>
           ) : (
-            <ListItemButton key={n.to} component={NavLink} to={n.to} end={n.end} onClick={onClose} sx={{ borderRadius: 2, '&.active': { color: brand.goldLight } }}>
-              <ListItemText primary={n.label} slotProps={{ primary: { sx: { fontWeight: 700 } } }} />
+            <ListItemButton key={n.to} component={NavLink} to={n.to} end={n.end} onClick={onClose} sx={item}>
+              <ListItemText primary={n.label} slotProps={{ primary: { sx: { fontFamily: 'Lexend', fontSize: 17 } } }} />
             </ListItemButton>
           ),
         )}
-        <ListItemButton component={RouterLink} to="/sss" onClick={onClose} sx={{ borderRadius: 2 }}>
-          <ListItemText primary="Sıkça Sorulan Sorular" slotProps={{ primary: { sx: { fontWeight: 700 } } }} />
+        <ListItemButton component={RouterLink} to="/sss" onClick={onClose} sx={item}>
+          <ListItemText primary="Sıkça Sorulan Sorular" slotProps={{ primary: { sx: { fontFamily: 'Lexend', fontSize: 17 } } }} />
         </ListItemButton>
       </List>
-      <Box sx={{ p: 2, mt: 'auto' }}>
+      <Stack spacing={1.25} sx={{ p: 2 }}>
         <Button component={RouterLink} to="/teklif-al" onClick={onClose} variant="contained" fullWidth size="large">
           Ücretsiz Teklif Al
         </Button>
-        <Box sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}>
-          <Socials />
-        </Box>
-      </Box>
+        {phone && (
+          <Button href={telHref(phone)} variant="outlined" fullWidth startIcon={<Phone />} sx={{ color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}>
+            {prettyPhone(phone)}
+          </Button>
+        )}
+      </Stack>
     </Drawer>
   )
 }
@@ -254,9 +280,17 @@ function Socials({ size }: { size?: 'small' }) {
   const list = items.filter(([k]) => get(k))
   if (!list.length) return null
   return (
-    <Stack direction="row" spacing={0.5}>
+    <Stack direction="row" spacing={size ? 0 : 1}>
       {list.map(([k, icon, label]) => (
-        <IconButton key={k} href={get(k)} target="_blank" rel="noopener noreferrer me" aria-label={label} size="small" sx={{ color: brand.muted, fontSize: size ? 18 : 22, '&:hover': { color: brand.gold } }}>
+        <IconButton
+          key={k}
+          href={get(k)}
+          target="_blank"
+          rel="noopener noreferrer me"
+          aria-label={label}
+          size="small"
+          sx={size ? { color: brand.onDarkMuted, fontSize: 18, '&:hover': { color: brand.gold } } : { color: brand.onDark, fontSize: 20, width: 42, height: 42, border: `1px solid ${brand.lineDark}`, '&:hover': { color: brand.ink, bgcolor: brand.gold, borderColor: brand.gold } }}
+        >
           {icon}
         </IconButton>
       ))}
@@ -269,20 +303,41 @@ function Footer() {
   const g = site.get
   const year = new Date().getFullYear()
   const hq = site.branches[0]
+  const address = g('contact.address') || hq?.address
   return (
-    <Box component="footer" sx={{ bgcolor: '#141618', borderTop: `1px solid ${brand.line}`, pt: { xs: 8, md: 10 }, pb: { xs: 12, md: 4 } }}>
-      <Container>
+    <Box component="footer" sx={{ bgcolor: brand.ink, color: brand.onDarkMuted, pb: { xs: 12, md: 4 } }}>
+      <Box sx={{ borderBottom: `1px solid ${brand.lineDark}` }}>
+        <Container sx={{ py: { xs: 5, md: 6 } }}>
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} sx={{ alignItems: { md: 'center' }, justifyContent: 'space-between' }}>
+            <Box>
+              <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: { xs: '1.4rem', md: '1.75rem' }, color: brand.onDark }}>Yükünüz için hemen fiyat alın.</Typography>
+              <Typography sx={{ mt: 0.5 }}>{g('quote.responseTime', 'Ücretsiz ve bağlayıcı değildir.')}</Typography>
+            </Box>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+              <Button component={RouterLink} to="/teklif-al" variant="contained" size="large" endIcon={<ArrowForward />}>
+                Teklif Al
+              </Button>
+              {g('contact.whatsapp') && (
+                <Button href={waHref(g('contact.whatsapp'), g('contact.whatsappMessage'))!} target="_blank" rel="noopener" variant="outlined" size="large" startIcon={<WhatsApp />} sx={{ color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}>
+                  WhatsApp
+                </Button>
+              )}
+            </Stack>
+          </Stack>
+        </Container>
+      </Box>
+      <Container sx={{ pt: { xs: 7, md: 9 } }}>
         <Grid container spacing={5}>
           <Grid size={{ xs: 12, md: 4 }}>
-            <Logo height={56} src={mediaUrl(g('brand.logoId'))} />
-            <Typography sx={{ mt: 3, color: brand.muted, lineHeight: 1.8, maxWidth: 360 }}>{g('company.description')}</Typography>
-            <Box sx={{ mt: 2 }}>
+            <Logo height={60} src={mediaUrl(g('brand.logoId'))} />
+            <Typography sx={{ mt: 3, maxWidth: 360, fontSize: '1rem' }}>{g('company.description')}</Typography>
+            <Box sx={{ mt: 3 }}>
               <Socials />
             </Box>
           </Grid>
-          <Grid size={{ xs: 6, md: 3 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <FooterTitle>Hizmetlerimiz</FooterTitle>
-            <Stack spacing={1.2}>
+            <Stack spacing={1.4}>
               {site.services.map((s) => (
                 <FooterLink key={s.slug} to={`/hizmetler/${s.slug}`}>
                   {s.title}
@@ -290,60 +345,55 @@ function Footer() {
               ))}
             </Stack>
           </Grid>
-          <Grid size={{ xs: 6, md: 2 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 2 }}>
             <FooterTitle>Kurumsal</FooterTitle>
-            <Stack spacing={1.2}>
+            <Stack spacing={1.4}>
               {site.pages.filter((p) => p.showInFooter).map((p) => (
                 <FooterLink key={p.slug} to={`/${p.slug}`}>
                   {p.title}
                 </FooterLink>
               ))}
               <FooterLink to="/blog">Blog</FooterLink>
-              <FooterLink to="/sss">SSS</FooterLink>
+              <FooterLink to="/sss">Sıkça Sorulanlar</FooterLink>
               <FooterLink to="/kargo-takip">Kargo Takip</FooterLink>
             </Stack>
           </Grid>
           <Grid size={{ xs: 12, md: 3 }}>
             <FooterTitle>İletişim</FooterTitle>
-            <Stack component="address" spacing={1.6} sx={{ fontStyle: 'normal', color: brand.muted }}>
-              {(g('contact.address') || hq?.address) && (
-                <Stack direction="row" spacing={1.2}>
-                  <LocationOn sx={{ color: brand.gold, fontSize: 20, mt: 0.3 }} />
-                  <span>{g('contact.address') || hq?.address}</span>
+            <Stack component="address" spacing={1.75} sx={{ fontStyle: 'normal', '& svg': { color: brand.gold, fontSize: 20, mt: '3px', flexShrink: 0 } }}>
+              {address && (
+                <Stack direction="row" spacing={1.5}>
+                  <LocationOn />
+                  <span>{address}</span>
                 </Stack>
               )}
               {g('contact.phone') && (
-                <Link href={telHref(g('contact.phone'))} color="inherit" sx={{ display: 'flex', gap: 1.2 }}>
-                  <Phone sx={{ color: brand.gold, fontSize: 20 }} /> {prettyPhone(g('contact.phone'))}
+                <Link href={telHref(g('contact.phone'))} underline="none" sx={{ color: brand.onDark, display: 'flex', gap: 1.5, fontFamily: 'Lexend', fontSize: 17, '&:hover': { color: brand.goldLight } }}>
+                  <Phone /> {prettyPhone(g('contact.phone'))}
                 </Link>
               )}
               {g('contact.email') && (
-                <Link href={`mailto:${g('contact.email')}`} color="inherit" sx={{ display: 'flex', gap: 1.2 }}>
-                  <Email sx={{ color: brand.gold, fontSize: 20 }} /> {g('contact.email')}
+                <Link href={`mailto:${g('contact.email')}`} underline="none" sx={{ color: 'inherit', display: 'flex', gap: 1.5, '&:hover': { color: brand.goldLight } }}>
+                  <Email /> {g('contact.email')}
                 </Link>
               )}
               {g('contact.hours') && (
-                <Stack direction="row" spacing={1.2}>
-                  <AccessTime sx={{ color: brand.gold, fontSize: 20 }} />
+                <Stack direction="row" spacing={1.5}>
+                  <AccessTime />
                   <span>{g('contact.hours')}</span>
                 </Stack>
               )}
-              <Button component={RouterLink} to="/teklif-al" variant="contained" sx={{ alignSelf: 'flex-start', mt: 1 }}>
-                Teklif Al
-              </Button>
             </Stack>
           </Grid>
         </Grid>
-        <Divider sx={{ my: 5 }} />
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'space-between', color: brand.muted, fontSize: 14 }}>
+        <Divider sx={{ my: 5, borderColor: brand.lineDark }} />
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'space-between', fontSize: 14 }}>
           <span>
             © {year} {g('company.legalName', site.name)}. Tüm hakları saklıdır.
           </span>
-          <Stack direction="row" spacing={2}>
-            <Link component="button" color="inherit" onClick={openCookieSettings} sx={{ fontSize: 14 }}>
-              Çerez tercihleri
-            </Link>
-          </Stack>
+          <Link component="button" onClick={openCookieSettings} sx={{ fontSize: 14, color: 'inherit' }}>
+            Çerez tercihleri
+          </Link>
         </Stack>
       </Container>
     </Box>
@@ -351,52 +401,33 @@ function Footer() {
 }
 
 const FooterTitle = ({ children }: { children: ReactNode }) => (
-  <Typography component="h2" sx={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 16, mb: 2.5, color: brand.text }}>
+  <Typography component="h2" sx={{ fontFamily: 'Lexend', fontWeight: 500, fontSize: 16, mb: 2.5, color: brand.onDark, display: 'flex', alignItems: 'center', gap: 1.25, '&::before': { content: '""', width: 16, height: 2, bgcolor: brand.gold } }}>
     {children}
   </Typography>
 )
 const FooterLink = ({ to, children }: { to: string; children: ReactNode }) => (
-  <Link component={RouterLink} to={to} sx={{ color: brand.muted, fontSize: 15, '&:hover': { color: brand.goldLight } }}>
+  <Link component={RouterLink} to={to} underline="none" sx={{ color: brand.onDarkMuted, fontSize: 15.5, transition: 'color .2s', '&:hover': { color: brand.goldLight } }}>
     {children}
   </Link>
 )
 
-/** Mobilde alt sabit çubuk (Ara / WhatsApp / Teklif), masaüstünde WhatsApp düğmesi: dönüşüm için her an bir tık uzakta. */
+/** Mobilde alt sabit çubuk (Ara / WhatsApp / Teklif), masaüstünde WhatsApp düğmesi. */
 function FloatingActions() {
   const { get } = useSite()
   const phone = get('contact.phone')
-  const wa = get('contact.whatsapp')
-  const waLink = waHref(wa, get('contact.whatsappMessage'))
+  const waLink = waHref(get('contact.whatsapp'), get('contact.whatsappMessage'))
   return (
     <>
       {waLink && (
         <Tooltip title="WhatsApp'tan yazın" placement="left">
-          <Fab
-            href={waLink}
-            target="_blank"
-            rel="noopener"
-            aria-label="WhatsApp ile iletişime geçin"
-            sx={{ display: { xs: 'none', md: 'flex' }, position: 'fixed', right: 24, bottom: 24, bgcolor: '#25D366', color: '#fff', '&:hover': { bgcolor: '#1EBE5A' }, zIndex: 1200 }}
-          >
+          <Fab href={waLink} target="_blank" rel="noopener" aria-label="WhatsApp ile iletişime geçin" sx={{ display: { xs: 'none', md: 'flex' }, position: 'fixed', right: 24, bottom: 24, bgcolor: '#25D366', color: '#fff', '&:hover': { bgcolor: '#1EBE5A' }, zIndex: 1200 }}>
             <WhatsApp />
           </Fab>
         </Tooltip>
       )}
       <Paper
         elevation={0}
-        sx={{
-          display: { xs: 'flex', md: 'none' },
-          position: 'fixed',
-          left: 0,
-          right: 0,
-          bottom: 0,
-          zIndex: 1200,
-          bgcolor: 'rgba(20,22,24,.96)',
-          backdropFilter: 'blur(10px)',
-          borderTop: `1px solid ${brand.line}`,
-          pb: 'env(safe-area-inset-bottom)',
-          borderRadius: 0,
-        }}
+        sx={{ display: { xs: 'flex', md: 'none' }, position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 1200, bgcolor: brand.ink, borderTop: `1px solid ${brand.lineDark}`, pb: 'env(safe-area-inset-bottom)', borderRadius: 0 }}
       >
         {phone && (
           <Button href={telHref(phone)} sx={barBtn} startIcon={<Phone />}>
@@ -404,11 +435,11 @@ function FloatingActions() {
           </Button>
         )}
         {waLink && (
-          <Button href={waLink} target="_blank" rel="noopener" sx={{ ...barBtn, color: '#25D366' }} startIcon={<WhatsApp />}>
+          <Button href={waLink} target="_blank" rel="noopener" sx={{ ...barBtn, color: '#4ADE80' }} startIcon={<WhatsApp />}>
             WhatsApp
           </Button>
         )}
-        <Button component={RouterLink} to="/teklif-al" sx={{ ...barBtn, background: brand.goldButton, color: brand.ink, borderRadius: 0 }} startIcon={<RequestQuote />}>
+        <Button component={RouterLink} to="/teklif-al" sx={{ ...barBtn, background: brand.goldButton, color: brand.ink }} startIcon={<RequestQuote />}>
           Teklif Al
         </Button>
       </Paper>
@@ -416,4 +447,4 @@ function FloatingActions() {
   )
 }
 
-const barBtn = { flex: 1, py: 1.6, borderRadius: 0, color: brand.text, fontWeight: 700, minHeight: 56 }
+const barBtn = { flex: 1, py: 1.6, borderRadius: 0, color: brand.onDark, minHeight: 58 }

@@ -7,6 +7,7 @@ import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
 import { usePublic } from '../usePublic'
 import { useSeo } from '../useSeo'
+import { IMG } from '../images'
 import { Loading } from './NotFoundPage'
 
 export default function BlogPage() {
@@ -16,13 +17,13 @@ export default function BlogPage() {
   useSeo(page > 1 ? `Blog – Sayfa ${page}` : 'Blog: Lojistik Rehberi ve İpuçları', 'Taşımacılık, depolama ve dış ticaret lojistiği üzerine rehberler, ipuçları ve güncel bilgiler.')
   return (
     <>
-      <PageHeader title="Blog" subtitle="Taşımacılık, depolama ve dış ticaret lojistiği üzerine rehberler ve ipuçları." crumbs={[{ label: 'Blog' }]} />
+      <PageHeader title="Blog" subtitle="Taşımacılık, depolama ve dış ticaret lojistiği üzerine rehberler ve ipuçları." crumbs={[{ label: 'Blog' }]} image={IMG.blog} />
       <Section tone="light">
         {loading ? <Loading /> : (
           <Grid container spacing={3}>
             {data?.items.map((p, i) => (
               <Grid key={p.id} size={{ xs: 12, sm: 6, md: 4 }}>
-                <Reveal delay={(i % 3) * 90}><PostCard p={p} light /></Reveal>
+                <Reveal delay={(i % 3) * 90}><PostCard p={p} index={i} /></Reveal>
               </Grid>
             ))}
           </Grid>

@@ -12,6 +12,7 @@ import { Section } from '../components/Section'
 import { useSite } from '../SiteContext'
 import { brand } from '../theme'
 import { useSeo } from '../useSeo'
+import { IMG } from '../images'
 
 export default function ContactPage() {
   const site = useSite()
@@ -30,7 +31,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHeader title="İletişim" subtitle="Teklif, sevkiyat ve iş birliği için bize ulaşın. Ekibimiz en kısa sürede dönüş yapar." crumbs={[{ label: 'İletişim' }]} />
+      <PageHeader title="İletişim" subtitle="Teklif, sevkiyat ve iş birliği için bize ulaşın. Ekibimiz en kısa sürede dönüş yapar." crumbs={[{ label: 'İletişim' }]} image={IMG.contact} />
       <Section tone="light" py={{ xs: 5, md: 9 }}>
         <Grid container spacing={{ xs: 4, md: 6 }}>
           <Grid size={{ xs: 12, md: 5 }}>
@@ -59,7 +60,7 @@ export default function ContactPage() {
             </Stack>
           </Grid>
           <Grid size={{ xs: 12, md: 7 }}>
-            <Paper elevation={0} sx={{ p: { xs: 3, md: 4.5 }, borderRadius: 4, bgcolor: brand.ink, color: brand.text }}>
+            <Paper elevation={0} sx={{ p: { xs: 3, md: 4.5 }, borderRadius: 3, borderTop: `4px solid ${brand.gold}`, boxShadow: '0 24px 50px rgba(23,25,28,.08)' }}>
               <Typography variant="h2" sx={{ fontSize: '1.6rem', mb: 3 }}>Bize yazın</Typography>
               <QuoteForm variant="contact" />
             </Paper>

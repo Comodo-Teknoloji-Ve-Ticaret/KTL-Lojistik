@@ -46,11 +46,11 @@ export function CookieConsent() {
       role="dialog"
       aria-label="Çerez tercihleri"
       elevation={12}
-      sx={{ position: 'fixed', zIndex: 1400, left: 16, right: 16, bottom: { xs: 84, md: 16 }, maxWidth: 560, p: 2.5, borderRadius: 3, border: `1px solid ${brand.line}`, bgcolor: brand.ink3 }}
+      sx={{ position: 'fixed', zIndex: 1400, left: 16, right: 16, bottom: { xs: 84, md: 16 }, maxWidth: 560, p: 2.5, borderRadius: 3, border: `1px solid ${brand.line}`, bgcolor: '#fff', boxShadow: '0 20px 50px rgba(23,25,28,.2)' }}
     >
       <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>
         {get('legal.cookieText')}{' '}
-        <RouterLink to="/cerez-politikasi" style={{ color: brand.gold }}>
+        <RouterLink to="/cerez-politikasi" style={{ color: brand.goldDeep, fontWeight: 600 }}>
           Çerez Politikası
         </RouterLink>
       </Typography>

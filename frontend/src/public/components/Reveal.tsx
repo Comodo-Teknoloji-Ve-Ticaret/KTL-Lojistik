@@ -2,7 +2,7 @@ import { Box, type SxProps, type Theme } from '@mui/material'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 /** Ekrana girince yumuşakça beliren içerik. Hareket azaltma tercihine uyar. */
-export function Reveal({ children, delay = 0, sx }: { children: ReactNode; delay?: number; sx?: SxProps<Theme> }) {
+export function Reveal({ children, delay = 0, sx, fill = true }: { children: ReactNode; delay?: number; sx?: SxProps<Theme>; fill?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
   useEffect(() => {
@@ -32,7 +32,7 @@ export function Reveal({ children, delay = 0, sx }: { children: ReactNode; delay
           opacity: shown ? 1 : 0,
           transform: shown ? 'none' : 'translateY(24px)',
           transition: `opacity .7s ease ${delay}ms, transform .7s cubic-bezier(.2,.7,.2,1) ${delay}ms`,
-          height: '100%',
+          height: fill ? '100%' : 'auto',
         },
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}

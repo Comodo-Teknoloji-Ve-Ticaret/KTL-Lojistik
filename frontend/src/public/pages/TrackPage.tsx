@@ -9,6 +9,7 @@ import { PageHeader } from '../components/PageHeader'
 import { Section } from '../components/Section'
 import { brand } from '../theme'
 import { useSeo } from '../useSeo'
+import { IMG } from '../images'
 
 const FLOW: ShipmentStatus[] = ['Received', 'Preparing', 'InTransit', 'OutForDelivery', 'Delivered']
 
@@ -48,14 +49,14 @@ export default function TrackPage() {
 
   return (
     <>
-      <PageHeader title="Sevkiyat Takibi" subtitle="Size iletilen takip kodunu girerek yükünüzün nerede olduğunu anında görün." crumbs={[{ label: 'Kargo Takip' }]}>
-        <Paper component="form" onSubmit={submit} sx={{ mt: 4, p: 1, pl: 2, maxWidth: 620, display: 'flex', gap: 1, borderRadius: 99, bgcolor: brand.ink3, border: `1px solid ${brand.line}` }}>
+      <PageHeader title="Sevkiyat Takibi" subtitle="Size iletilen takip kodunu girerek yükünüzün nerede olduğunu anında görün." crumbs={[{ label: 'Kargo Takip' }]} image={IMG.track}>
+        <Paper component="form" onSubmit={submit} sx={{ mt: 4, p: 1, pl: 2, maxWidth: 620, display: 'flex', gap: 1, borderRadius: 3, bgcolor: '#fff', boxShadow: '0 20px 40px rgba(0,0,0,.3)' }}>
           <TextField
             variant="standard"
             placeholder="Takip kodu (ör. KTLAB12CD34)"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            slotProps={{ input: { disableUnderline: true, startAdornment: <InputAdornment position="start"><GpsFixed sx={{ color: brand.gold }} /></InputAdornment>, sx: { height: '100%' } }, htmlInput: { 'aria-label': 'Takip kodu' } }}
+            slotProps={{ input: { disableUnderline: true, startAdornment: <InputAdornment position="start"><GpsFixed sx={{ color: brand.goldDeep }} /></InputAdornment>, sx: { height: '100%' } }, htmlInput: { 'aria-label': 'Takip kodu' } }}
           />
           <Button type="submit" variant="contained" disabled={busy || code.trim().length < 6} sx={{ flexShrink: 0 }}>
             {busy ? 'Aranıyor…' : 'Sorgula'}
@@ -66,10 +67,10 @@ export default function TrackPage() {
         {error && <Alert severity="warning">{error} Kodu kontrol edin veya bizi arayın.</Alert>}
         {!data && !error && <Typography sx={{ color: '#5E5A52', textAlign: 'center' }}>Takip kodu, sevkiyatınız yola çıktığında SMS, e-posta veya WhatsApp ile iletilir.</Typography>}
         {data && (
-          <Paper elevation={0} sx={{ p: { xs: 3, md: 5 }, borderRadius: 4, bgcolor: '#fff', color: brand.ink, border: '1px solid rgba(0,0,0,.06)' }}>
+          <Paper elevation={0} sx={{ p: { xs: 3, md: 5 }, borderRadius: 4, bgcolor: '#fff', color: brand.ink, border: `1px solid ${brand.line}` }}>
             <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ justifyContent: 'space-between', alignItems: { md: 'center' } }}>
               <Box>
-                <Typography variant="overline" sx={{ color: brand.goldDark }}>Takip kodu</Typography>
+                <Typography variant="overline" sx={{ color: brand.goldDeep }}>Takip kodu</Typography>
                 <Typography variant="h2" sx={{ fontSize: '1.8rem' }}>{data.trackingCode}</Typography>
                 <Typography sx={{ color: '#5E5A52' }}>{data.customerName}</Typography>
               </Box>
@@ -86,7 +87,7 @@ export default function TrackPage() {
               ))}
             </Grid>
             {data.status !== 'Cancelled' && (
-              <Stepper activeStep={data.status === 'Delivered' ? FLOW.length : active} alternativeLabel sx={{ mt: 5, '& .MuiStepIcon-root.Mui-completed, & .MuiStepIcon-root.Mui-active': { color: brand.goldDark }, '& .MuiStepLabel-label': { color: '#5E5A52 !important' } }}>
+              <Stepper activeStep={data.status === 'Delivered' ? FLOW.length : active} alternativeLabel sx={{ mt: 5, '& .MuiStepIcon-root.Mui-completed, & .MuiStepIcon-root.Mui-active': { color: brand.goldDeep }, '& .MuiStepLabel-label': { color: '#5E5A52 !important' } }}>
                 {FLOW.map((s) => (
                   <Step key={s}><StepLabel>{shipmentStatusLabel[s]}</StepLabel></Step>
                 ))}

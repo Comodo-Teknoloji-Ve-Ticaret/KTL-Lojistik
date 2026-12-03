@@ -21,7 +21,7 @@ export default function ServicesPage() {
           {(data ?? site.services).map((s, i) => (
             <Grid key={s.slug} size={{ xs: 12, sm: 6, md: 4 }}>
               <Reveal delay={(i % 3) * 90}>
-                <ServiceCard s={s} light />
+                <ServiceCard s={s} index={i} />
               </Reveal>
             </Grid>
           ))}

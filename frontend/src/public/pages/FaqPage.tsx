@@ -25,10 +25,10 @@ export default function FaqPage() {
           {cats.length > 1 && (
             <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mb: 3 }}>
               <Chip label="Tümü" onClick={() => setCat(null)} color={cat ? 'default' : 'primary'} />
-              {cats.map((c) => <Chip key={c} label={c} onClick={() => setCat(c)} color={cat === c ? 'primary' : 'default'} sx={{ color: cat === c ? undefined : '#1B1E21' }} />)}
+              {cats.map((c) => <Chip key={c} label={c} onClick={() => setCat(c)} color={cat === c ? 'primary' : 'default'}  />)}
             </Stack>
           )}
-          {loading ? <Loading /> : <FaqList faqs={list} light />}
+          {loading ? <Loading /> : <FaqList faqs={list} />}
         </Box>
       </Section>
       <CtaBand />

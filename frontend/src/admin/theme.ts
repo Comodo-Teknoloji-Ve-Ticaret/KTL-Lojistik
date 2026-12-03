@@ -13,9 +13,9 @@ export const adminTheme = createTheme(
     shape: { borderRadius: 10 },
     typography: {
       fontFamily: '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-      h4: { fontFamily: '"Montserrat", sans-serif', fontWeight: 800 },
-      h5: { fontFamily: '"Montserrat", sans-serif', fontWeight: 700 },
-      h6: { fontFamily: '"Montserrat", sans-serif', fontWeight: 700 },
+      h4: { fontFamily: '"Lexend", sans-serif', fontWeight: 800 },
+      h5: { fontFamily: '"Lexend", sans-serif', fontWeight: 700 },
+      h6: { fontFamily: '"Lexend", sans-serif', fontWeight: 700 },
       button: { textTransform: 'none', fontWeight: 600 },
     },
     components: {

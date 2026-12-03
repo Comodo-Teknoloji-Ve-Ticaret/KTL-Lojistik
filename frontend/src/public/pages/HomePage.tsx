@@ -2,19 +2,21 @@ import ArrowForward from '@mui/icons-material/ArrowForward'
 import CheckCircle from '@mui/icons-material/CheckCircle'
 import FormatQuote from '@mui/icons-material/FormatQuote'
 import GpsFixed from '@mui/icons-material/GpsFixed'
+import Phone from '@mui/icons-material/Phone'
 import Star from '@mui/icons-material/Star'
 import { Box, Button, Container, Grid, InputAdornment, MenuItem, Paper, Stack, TextField, Typography } from '@mui/material'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router-dom'
 import { mediaUrl } from '../../api/client'
-import type { HomeData, HeroSlide } from '../../api/types'
+import type { HeroSlide, HomeData } from '../../api/types'
+import { prettyPhone, telHref } from '../../shared/format'
 import { Icon } from '../../shared/icons'
-import { PostCard, ServiceCard } from '../components/Cards'
+import { IconBadge, PostCard, ServiceCard } from '../components/Cards'
 import { CtaBand } from '../components/CtaBand'
 import { FaqList } from '../components/FaqList'
 import { Reveal } from '../components/Reveal'
-import { RoadBackdrop } from '../components/RoadBackdrop'
-import { Heading, Section } from '../components/Section'
+import { Eyebrow, Heading, Section } from '../components/Section'
+import { IMG, pick } from '../images'
 import { useSite } from '../SiteContext'
 import { brand } from '../theme'
 import { usePublic } from '../usePublic'
@@ -25,136 +27,183 @@ export default function HomePage() {
   const { data } = usePublic<HomeData>('/public/home')
   useSeo(site.get('seo.defaultTitle', site.name), site.get('seo.defaultDescription'), { absolute: true })
   const g = site.get
-  const aboutImg = mediaUrl(g('home.aboutImageId'))
+  const features = data?.features ?? []
 
   return (
     <>
       <Hero slides={data?.slides ?? []} />
 
+      {/* Rakamlar: hero'nun altına taşan beyaz kart */}
       {!!data?.stats.length && (
-        <Box sx={{ bgcolor: '#16191B', borderBlock: `1px solid ${brand.line}` }}>
+        <Box sx={{ bgcolor: brand.bg, position: 'relative', zIndex: 2 }}>
           <Container>
-            <Grid container>
-              {data.stats.map((s, i) => (
-                <Grid key={s.id} size={{ xs: 6, md: 12 / Math.min(data.stats.length, 4) }}>
-                  <Reveal delay={i * 80}>
-                    <Stack sx={{ py: { xs: 3.5, md: 5 }, px: 2, alignItems: 'center', textAlign: 'center', borderLeft: { md: i ? `1px solid ${brand.line}` : 0 } }}>
-                      <Typography sx={{ fontFamily: 'Montserrat', fontWeight: 800, fontSize: { xs: '2.1rem', md: '2.8rem' }, background: brand.goldGradient, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', lineHeight: 1.1 }}>
-                        <CountUp value={s.value} />
-                        {s.suffix}
-                      </Typography>
-                      <Typography sx={{ color: brand.muted, mt: 0.5, fontSize: { xs: 13, md: 15 } }}>{s.label}</Typography>
+            <Paper elevation={0} sx={{ mt: { xs: -5, md: -8 }, borderRadius: 3, boxShadow: '0 30px 60px rgba(23,25,28,.12)', overflow: 'hidden' }}>
+              <Grid container>
+                {data.stats.map((s, i) => (
+                  <Grid key={s.id} size={{ xs: 6, md: 12 / Math.min(data.stats.length, 4) }} sx={{ borderLeft: { md: i ? `1px solid ${brand.line}` : 0 }, borderTop: { xs: i > 1 ? `1px solid ${brand.line}` : 0, md: 0 }, borderRight: { xs: i % 2 === 0 ? `1px solid ${brand.line}` : 0, md: 0 } }}>
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ p: { xs: 2.5, md: 4 }, alignItems: { sm: 'center' } }}>
+                      <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
+                        <IconBadge name={s.icon} />
+                      </Box>
+                      <Box>
+                        <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: { xs: '1.8rem', md: '2.2rem' }, color: brand.heading, lineHeight: 1.1 }}>
+                          <CountUp value={s.value} />
+                          <Box component="span" sx={{ color: brand.goldDeep }}>
+                            {s.suffix}
+                          </Box>
+                        </Typography>
+                        <Typography sx={{ color: brand.muted, fontSize: { xs: 14, md: 15.5 }, lineHeight: 1.4 }}>{s.label}</Typography>
+                      </Box>
                     </Stack>
-                  </Reveal>
-                </Grid>
-              ))}
-            </Grid>
+                  </Grid>
+                ))}
+              </Grid>
+            </Paper>
           </Container>
         </Box>
       )}
 
-      <Section tone="light" id="hizmetler">
-        <Heading overline="Hizmetlerimiz" title={g('home.servicesTitle', 'Hizmetlerimiz')} text={g('home.servicesText')} light />
+      {/* Hizmetler */}
+      <Section tone="light">
+        <Heading
+          split
+          overline="Hizmetlerimiz"
+          title={g('home.servicesTitle', 'Uçtan uca lojistik hizmetlerimiz')}
+          text={g('home.servicesText')}
+          action={
+            <Button component={RouterLink} to="/hizmetler" endIcon={<ArrowForward />} sx={{ color: brand.goldDeep, px: 0 }}>
+              Tüm hizmetler
+            </Button>
+          }
+        />
         <Grid container spacing={3}>
           {(data?.services ?? site.services).map((s, i) => (
             <Grid key={s.slug} size={{ xs: 12, sm: 6, md: 4 }}>
-              <Reveal delay={(i % 3) * 90}>
-                <ServiceCard s={s} light />
+              <Reveal delay={(i % 3) * 80}>
+                <ServiceCard s={s} index={i} />
               </Reveal>
             </Grid>
           ))}
         </Grid>
-        <Box sx={{ textAlign: 'center', mt: 6 }}>
-          <Button component={RouterLink} to="/hizmetler" variant="outlined" endIcon={<ArrowForward />} sx={{ color: brand.ink, borderColor: 'rgba(0,0,0,.25)' }}>
-            Tüm hizmetler
-          </Button>
-        </Box>
       </Section>
 
-      <Section>
-        <Grid container spacing={{ xs: 5, md: 8 }} sx={{ alignItems: 'center' }}>
+      {/* Hakkımızda: fotoğraf kolajı + metin */}
+      <Section tone="white">
+        <Grid container spacing={{ xs: 6, md: 10 }} sx={{ alignItems: 'center' }}>
           <Grid size={{ xs: 12, md: 6 }}>
             <Reveal>
-              <Box sx={{ position: 'relative', borderRadius: 5, overflow: 'hidden', aspectRatio: '4/3.4', border: `1px solid ${brand.line}` }}>
-                {aboutImg ? (
-                  <Box component="img" src={aboutImg} alt={g('home.aboutTitle')} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                ) : (
-                  <>
-                    <RoadBackdrop />
-                    <Stack sx={{ position: 'absolute', inset: 0, alignItems: 'center', justifyContent: 'center' }}>
-                      <Icon name="LocalShipping" sx={{ fontSize: 120, color: brand.gold, opacity: 0.9 }} />
-                    </Stack>
-                  </>
-                )}
-                <Paper sx={{ position: 'absolute', left: 20, bottom: 20, px: 2.5, py: 2, borderRadius: 3, bgcolor: 'rgba(27,30,33,.9)', border: `1px solid ${brand.line}`, backdropFilter: 'blur(6px)' }}>
-                  <Typography sx={{ fontWeight: 800, fontFamily: 'Montserrat', color: brand.goldLight }}>{g('company.slogan')}</Typography>
+              <Box sx={{ position: 'relative', pr: { xs: 4, md: 8 }, pb: { xs: 6, md: 8 } }}>
+                <Box component="img" src={pick(g('home.aboutImageId'), IMG.about)} alt={g('home.aboutTitle', 'KTL Lojistik')} loading="lazy" sx={{ width: '100%', aspectRatio: '4/3.2', objectFit: 'cover', borderRadius: 3, display: 'block' }} />
+                <Box component="img" src={IMG.about2} alt="" loading="lazy" sx={{ position: 'absolute', right: 0, bottom: 0, width: '46%', aspectRatio: '1', objectFit: 'cover', borderRadius: 3, border: '8px solid #fff', boxShadow: '0 20px 40px rgba(23,25,28,.18)' }} />
+                <Paper elevation={0} sx={{ position: 'absolute', left: { xs: 12, md: -24 }, bottom: { xs: 24, md: 40 }, p: 2.5, borderRadius: 3, bgcolor: brand.ink, color: brand.onDark, maxWidth: 230, boxShadow: '0 20px 40px rgba(23,25,28,.3)' }}>
+                  <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '1.05rem', color: brand.goldLight }}>{g('company.slogan', 'Güvenle taşıyoruz')}</Typography>
+                  {g('company.foundedYear') && (
+                    <Typography variant="body2" sx={{ color: brand.onDarkMuted, mt: 0.5 }}>
+                      {g('company.foundedYear')}'den bu yana
+                    </Typography>
+                  )}
                 </Paper>
               </Box>
             </Reveal>
           </Grid>
           <Grid size={{ xs: 12, md: 6 }}>
-            <Heading align="left" overline="Kurumsal" title={g('home.aboutTitle', 'Hakkımızda')} text={g('home.aboutText')} />
-            <Stack spacing={1.6} sx={{ mt: -3 }}>
-              {(data?.features ?? []).slice(0, 4).map((f) => (
-                <Stack key={f.id} direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-                  <CheckCircle sx={{ color: brand.gold }} />
-                  <Typography sx={{ fontWeight: 600 }}>{f.title}</Typography>
-                </Stack>
+            <Eyebrow>Kurumsal</Eyebrow>
+            <Typography variant="h2" sx={{ fontSize: { xs: '1.85rem', md: '2.6rem' }, mt: 2 }}>
+              {g('home.aboutTitle', 'Hakkımızda')}
+            </Typography>
+            <Typography sx={{ mt: 2.5, color: brand.body, fontSize: { md: '1.125rem' } }}>{g('home.aboutText')}</Typography>
+            <Grid container spacing={2} sx={{ mt: 3 }}>
+              {features.slice(0, 4).map((f) => (
+                <Grid key={f.id} size={{ xs: 12, sm: 6 }}>
+                  <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+                    <CheckCircle sx={{ color: brand.gold }} />
+                    <Typography sx={{ fontFamily: 'Lexend', fontWeight: 500, fontSize: 15.5, color: brand.heading }}>{f.title}</Typography>
+                  </Stack>
+                </Grid>
               ))}
-            </Stack>
-            <Stack direction="row" spacing={2} sx={{ mt: 4 }}>
-              <Button component={RouterLink} to="/hakkimizda" variant="outlined" sx={{ borderColor: brand.line, color: brand.text }}>
+            </Grid>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 5, alignItems: { sm: 'center' } }}>
+              <Button component={RouterLink} to="/hakkimizda" variant="contained" color="secondary" size="large" endIcon={<ArrowForward />}>
                 Bizi tanıyın
               </Button>
-              <Button component={RouterLink} to="/teklif-al" variant="contained">
-                Teklif Al
-              </Button>
+              {g('contact.phone') && (
+                <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }} component="a" href={telHref(g('contact.phone'))} style={{ textDecoration: 'none' }}>
+                  <Box sx={{ width: 48, height: 48, borderRadius: '50%', bgcolor: brand.goldSoft, color: brand.goldDeep, display: 'grid', placeItems: 'center' }}>
+                    <Phone />
+                  </Box>
+                  <Box>
+                    <Typography variant="body2" sx={{ color: brand.muted, lineHeight: 1.2 }}>
+                      Hemen arayın
+                    </Typography>
+                    <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, color: brand.heading }}>{prettyPhone(g('contact.phone'))}</Typography>
+                  </Box>
+                </Stack>
+              )}
             </Stack>
           </Grid>
         </Grid>
       </Section>
 
-      {!!data?.features.length && (
-        <Section tone="darker">
-          <Heading overline="Farkımız" title={g('home.featuresTitle', 'Neden biz?')} text={g('home.featuresText')} />
-          <Grid container spacing={3}>
-            {data.features.map((f, i) => (
-              <Grid key={f.id} size={{ xs: 12, sm: 6, md: 4 }}>
-                <Reveal delay={(i % 3) * 90}>
-                  <Box sx={{ p: 4, height: '100%', borderRadius: 4, border: `1px solid ${brand.line}`, bgcolor: 'rgba(255,255,255,.02)', transition: '.3s', '&:hover': { borderColor: brand.gold, bgcolor: 'rgba(201,164,92,.05)' } }}>
-                    <Icon name={f.icon} sx={{ fontSize: 40, color: brand.gold }} />
-                    <Typography variant="h3" sx={{ fontSize: '1.2rem', mt: 2 }}>
-                      {f.title}
-                    </Typography>
-                    <Typography sx={{ mt: 1.2, color: brand.muted, lineHeight: 1.75 }}>{f.description}</Typography>
-                  </Box>
-                </Reveal>
+      {/* Neden biz: koyu bölüm, fotoğraf + madde ızgarası */}
+      {features.length > 0 && (
+        <Section tone="dark">
+          <Grid container spacing={{ xs: 5, md: 8 }}>
+            <Grid size={{ xs: 12, md: 4.5 }}>
+              <Heading overline="Farkımız" title={g('home.featuresTitle', 'Neden biz?')} text={g('home.featuresText')} dark />
+              <Box sx={{ display: { xs: 'none', md: 'block' }, position: 'relative', borderRadius: 3, overflow: 'hidden', mt: -2 }}>
+                <Box component="img" src={IMG.why} alt="" loading="lazy" sx={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', display: 'block' }} />
+                <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 40%, rgba(23,25,28,.85))' }} />
+                <Button component={RouterLink} to="/teklif-al" variant="contained" sx={{ position: 'absolute', left: 20, bottom: 20 }} endIcon={<ArrowForward />}>
+                  Teklif alın
+                </Button>
+              </Box>
+            </Grid>
+            <Grid size={{ xs: 12, md: 7.5 }}>
+              <Grid container spacing={0} sx={{ border: `1px solid ${brand.lineDark}`, borderRadius: 3, overflow: 'hidden' }}>
+                {features.map((f, i) => (
+                  <Grid key={f.id} size={{ xs: 12, sm: 6 }} sx={{ borderRight: { sm: i % 2 === 0 ? `1px solid ${brand.lineDark}` : 0 }, borderBottom: i < features.length - (features.length % 2 === 0 ? 2 : 1) ? `1px solid ${brand.lineDark}` : 0 }}>
+                    <Reveal delay={(i % 2) * 80}>
+                      <Box sx={{ p: { xs: 3, md: 4 }, height: '100%', transition: 'background-color .25s', '&:hover': { bgcolor: 'rgba(201,164,92,.06)' } }}>
+                        <IconBadge name={f.icon} dark />
+                        <Typography variant="h3" sx={{ fontSize: '1.2rem', mt: 2.5, color: brand.onDark }}>
+                          {f.title}
+                        </Typography>
+                        <Typography sx={{ mt: 1, color: brand.onDarkMuted, fontSize: '1rem' }}>{f.description}</Typography>
+                      </Box>
+                    </Reveal>
+                  </Grid>
+                ))}
               </Grid>
-            ))}
+            </Grid>
           </Grid>
         </Section>
       )}
 
+      {/* Süreç */}
       {!!data?.steps.length && (
-        <Section>
-          <Heading overline="Süreç" title={g('home.processTitle', 'Nasıl çalışıyoruz?')} />
-          <Grid container spacing={3} sx={{ position: 'relative' }}>
-            <Box aria-hidden sx={{ display: { xs: 'none', md: 'block' }, position: 'absolute', top: 36, left: '12%', right: '12%', height: '2px', background: `repeating-linear-gradient(90deg, ${brand.gold} 0 14px, transparent 14px 26px)`, opacity: 0.5 }} />
+        <Section tone="light">
+          <Heading overline="Nasıl çalışıyoruz?" title={g('home.processTitle', 'Sorunsuz sevkiyat süreci')} align="center" />
+          <Grid container spacing={3}>
             {data.steps.map((s, i) => (
               <Grid key={s.id} size={{ xs: 12, sm: 6, md: 12 / Math.min(data.steps.length, 4) }}>
-                <Reveal delay={i * 120}>
-                  <Stack sx={{ alignItems: 'center', textAlign: 'center', position: 'relative' }}>
-                    <Box sx={{ width: 74, height: 74, borderRadius: '50%', display: 'grid', placeItems: 'center', background: brand.goldButton, color: brand.ink, boxShadow: `0 0 0 8px ${brand.ink}, 0 0 0 9px ${brand.line}` }}>
-                      <Icon name={s.icon} sx={{ fontSize: 32 }} />
+                <Reveal delay={i * 100}>
+                  <Paper elevation={0} sx={{ p: 4, height: '100%', borderRadius: 3, border: `1px solid ${brand.line}`, position: 'relative', overflow: 'hidden', transition: 'border-color .25s', '&:hover': { borderColor: brand.gold } }}>
+                    <Typography aria-hidden sx={{ position: 'absolute', right: 16, top: 4, fontFamily: 'Lexend', fontWeight: 700, fontSize: '4.5rem', color: brand.goldSoft, lineHeight: 1 }}>
+                      {i + 1}
+                    </Typography>
+                    <Box sx={{ position: 'relative' }}>
+                      <Box sx={{ width: 56, height: 56, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: brand.ink, color: brand.gold }}>
+                        <Icon name={s.icon} />
+                      </Box>
+                      <Typography variant="overline" sx={{ display: 'block', color: brand.goldDeep, mt: 2.5 }}>
+                        Adım {i + 1}
+                      </Typography>
+                      <Typography variant="h3" sx={{ fontSize: '1.2rem', mt: 0.5 }}>
+                        {s.title}
+                      </Typography>
+                      <Typography sx={{ mt: 1, color: brand.body, fontSize: '1rem' }}>{s.description}</Typography>
                     </Box>
-                    <Typography variant="overline" sx={{ color: brand.gold, mt: 2 }}>
-                      Adım {i + 1}
-                    </Typography>
-                    <Typography variant="h3" sx={{ fontSize: '1.15rem' }}>
-                      {s.title}
-                    </Typography>
-                    <Typography sx={{ mt: 1, color: brand.muted, lineHeight: 1.7, maxWidth: 280 }}>{s.description}</Typography>
-                  </Stack>
+                  </Paper>
                 </Reveal>
               </Grid>
             ))}
@@ -162,26 +211,29 @@ export default function HomePage() {
         </Section>
       )}
 
+      {/* Yorumlar */}
       {!!data?.testimonials.length && (
-        <Section tone="light">
-          <Heading overline="Referanslar" title="Müşterilerimiz ne diyor?" light />
+        <Section tone="white">
+          <Heading overline="Referanslar" title="Müşterilerimiz ne diyor?" align="center" />
           <Grid container spacing={3}>
             {data.testimonials.map((t, i) => (
               <Grid key={t.id} size={{ xs: 12, md: 4 }}>
                 <Reveal delay={i * 90}>
-                  <Paper elevation={0} sx={{ p: 4, height: '100%', borderRadius: 4, bgcolor: '#fff', color: brand.ink, border: '1px solid rgba(0,0,0,.06)' }}>
-                    <FormatQuote sx={{ fontSize: 44, color: brand.gold }} />
-                    <Stack direction="row" sx={{ my: 1 }} aria-label={`${t.rating} / 5 puan`}>
-                      {Array.from({ length: t.rating }).map((_, k) => (
-                        <Star key={k} sx={{ color: brand.gold, fontSize: 20 }} />
-                      ))}
+                  <Paper elevation={0} sx={{ p: 4, height: '100%', borderRadius: 3, bgcolor: brand.bg }}>
+                    <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                      <Stack direction="row" aria-label={`${t.rating} / 5 puan`}>
+                        {Array.from({ length: t.rating }).map((_, k) => (
+                          <Star key={k} sx={{ color: brand.gold, fontSize: 20 }} />
+                        ))}
+                      </Stack>
+                      <FormatQuote sx={{ fontSize: 40, color: brand.goldLight }} />
                     </Stack>
-                    <Typography sx={{ lineHeight: 1.8, color: '#3F3B35' }}>{t.text}</Typography>
+                    <Typography sx={{ mt: 2, color: brand.body }}>{t.text}</Typography>
                     <Stack direction="row" spacing={1.5} sx={{ mt: 3, alignItems: 'center' }}>
                       {t.imageId && <Box component="img" src={mediaUrl(t.imageId)} alt={t.name} loading="lazy" sx={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover' }} />}
                       <Box>
-                        <Typography sx={{ fontWeight: 700 }}>{t.name}</Typography>
-                        <Typography variant="body2" sx={{ color: '#8A857B' }}>
+                        <Typography sx={{ fontFamily: 'Lexend', fontWeight: 500, color: brand.heading }}>{t.name}</Typography>
+                        <Typography variant="body2" sx={{ color: brand.muted }}>
                           {t.company}
                         </Typography>
                       </Box>
@@ -194,20 +246,21 @@ export default function HomePage() {
         </Section>
       )}
 
+      {/* Referans logoları */}
       {!!data?.clients.length && (
-        <Box sx={{ bgcolor: brand.ink, py: 6, borderTop: `1px solid ${brand.line}` }}>
+        <Box sx={{ bgcolor: brand.paper, py: 6, borderTop: `1px solid ${brand.line}` }}>
           <Container>
             <Typography variant="overline" sx={{ display: 'block', textAlign: 'center', color: brand.muted, mb: 3 }}>
               Bize güvenen firmalar
             </Typography>
-            <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', justifyContent: 'center', gap: { xs: 3, md: 6 }, alignItems: 'center' }}>
+            <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', justifyContent: 'center', gap: { xs: 4, md: 7 }, alignItems: 'center' }}>
               {data.clients.map((c) =>
                 c.imageId ? (
                   <Box key={c.id} component={c.url ? 'a' : 'span'} href={c.url ?? undefined} target="_blank" rel="noopener nofollow">
-                    <Box component="img" src={mediaUrl(c.imageId)} alt={c.name} loading="lazy" sx={{ height: 44, maxWidth: 150, objectFit: 'contain', filter: 'grayscale(1) brightness(1.6)', opacity: 0.7, transition: '.3s', '&:hover': { filter: 'none', opacity: 1 } }} />
+                    <Box component="img" src={mediaUrl(c.imageId)} alt={c.name} loading="lazy" sx={{ height: 44, maxWidth: 150, objectFit: 'contain', filter: 'grayscale(1)', opacity: 0.6, transition: '.3s', '&:hover': { filter: 'none', opacity: 1 } }} />
                   </Box>
                 ) : (
-                  <Typography key={c.id} sx={{ fontWeight: 800, fontFamily: 'Montserrat', color: brand.muted }}>
+                  <Typography key={c.id} sx={{ fontFamily: 'Lexend', fontWeight: 600, color: brand.muted }}>
                     {c.name}
                   </Typography>
                 ),
@@ -219,30 +272,51 @@ export default function HomePage() {
 
       <CtaBand />
 
+      {/* SSS */}
       {!!data?.faqs.length && (
-        <Section tone="light">
-          <Grid container spacing={6}>
-            <Grid size={{ xs: 12, md: 4 }}>
-              <Heading align="left" overline="SSS" title="Sıkça sorulan sorular" text="Aklınıza takılan başka bir soru varsa bizi arayın; ekibimiz memnuniyetle yanıtlar." light />
-              <Button component={RouterLink} to="/sss" variant="outlined" endIcon={<ArrowForward />} sx={{ color: brand.ink, borderColor: 'rgba(0,0,0,.25)', mt: -2 }}>
-                Tüm sorular
-              </Button>
+        <Section tone="white">
+          <Grid container spacing={{ xs: 4, md: 8 }}>
+            <Grid size={{ xs: 12, md: 4.5 }}>
+              <Eyebrow>Sıkça sorulanlar</Eyebrow>
+              <Typography variant="h2" sx={{ fontSize: { xs: '1.85rem', md: '2.6rem' }, mt: 2 }}>
+                Aklınıza takılanlar
+              </Typography>
+              <Typography sx={{ mt: 2, color: brand.body }}>Cevabını bulamadığınız bir soru varsa ekibimiz memnuniyetle yardımcı olur.</Typography>
+              <Stack direction={{ xs: 'column', sm: 'row', md: 'column', lg: 'row' }} spacing={1.5} sx={{ mt: 4 }}>
+                <Button component={RouterLink} to="/sss" variant="outlined" color="secondary" endIcon={<ArrowForward />}>
+                  Tüm sorular
+                </Button>
+                <Button component={RouterLink} to="/iletisim" sx={{ color: brand.goldDeep }}>
+                  Bize sorun
+                </Button>
+              </Stack>
             </Grid>
-            <Grid size={{ xs: 12, md: 8 }}>
-              <FaqList faqs={data.faqs} light />
+            <Grid size={{ xs: 12, md: 7.5 }}>
+              <FaqList faqs={data.faqs} />
             </Grid>
           </Grid>
         </Section>
       )}
 
+      {/* Blog */}
       {!!data?.posts.length && (
-        <Section>
-          <Heading overline="Blog" title="Lojistik rehberi" text="Taşımacılık süreçlerinizi kolaylaştıracak pratik bilgiler." />
+        <Section tone="light">
+          <Heading
+            split
+            overline="Blog"
+            title="Lojistik rehberi"
+            text="Taşımacılık süreçlerinizi kolaylaştıracak pratik bilgiler ve güncel rehberler."
+            action={
+              <Button component={RouterLink} to="/blog" endIcon={<ArrowForward />} sx={{ color: brand.goldDeep, px: 0 }}>
+                Tüm yazılar
+              </Button>
+            }
+          />
           <Grid container spacing={3}>
             {data.posts.map((p, i) => (
               <Grid key={p.id} size={{ xs: 12, md: 4 }}>
-                <Reveal delay={i * 90}>
-                  <PostCard p={p} />
+                <Reveal delay={i * 80}>
+                  <PostCard p={p} index={i} />
                 </Reveal>
               </Grid>
             ))}
@@ -256,7 +330,7 @@ export default function HomePage() {
 /** Sayısal değerler ekrana girince sayarak artar ("7/24" gibi metinler olduğu gibi kalır). */
 function CountUp({ value }: { value: string }) {
   const target = /^\d+$/.test(value) ? parseInt(value, 10) : null
-  const [n, setN] = useState(target === null ? value : '0')
+  const [n, setN] = useState(value)
   useEffect(() => {
     if (target === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return setN(value)
     const start = performance.now()
@@ -283,59 +357,68 @@ function Hero({ slides }: { slides: HeroSlide[] }) {
     const t = setInterval(() => setI((x) => (x + 1) % list.length), 7000)
     return () => clearInterval(t)
   }, [list.length])
-  const s = list[i % list.length]
+  const cur = i % list.length
+  const s = list[cur]
+  const trust = ['Sigortalı taşıma', 'Anlık sevkiyat takibi', 'Şeffaf fiyat']
 
   return (
-    <Box component="section" aria-label="Öne çıkan" sx={{ position: 'relative', minHeight: { xs: 'auto', md: '100vh' }, display: 'flex', alignItems: 'center', pt: { xs: 14, md: 16 }, pb: { xs: 8, md: 10 }, overflow: 'hidden' }}>
-      {list.map((sl, k) => {
-        const img = mediaUrl(sl.imageId)
-        return (
-          <Box key={sl.id} aria-hidden sx={{ position: 'absolute', inset: 0, opacity: k === i % list.length ? 1 : 0, transition: 'opacity 1.2s ease' }}>
-            {img ? (
-              <>
-                <Box component="img" src={img} alt="" fetchPriority={k === 0 ? 'high' : 'low'} sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: k === i % list.length ? 'scale(1.06)' : 'scale(1)', transition: 'transform 8s ease' }} />
-                <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(20,22,24,.95) 0%, rgba(20,22,24,.75) 45%, rgba(20,22,24,.35) 100%)' }} />
-              </>
-            ) : (
-              <RoadBackdrop />
-            )}
-          </Box>
-        )
-      })}
+    <Box component="section" aria-label="Öne çıkan" sx={{ position: 'relative', minHeight: { md: 'min(100vh, 900px)' }, display: 'flex', alignItems: 'center', pt: { xs: 15, md: 20 }, pb: { xs: 10, md: 16 }, overflow: 'hidden', bgcolor: brand.ink, color: brand.onDark }}>
+      {list.map((sl, k) => (
+        <Box key={sl.id} aria-hidden sx={{ position: 'absolute', inset: 0, opacity: k === cur ? 1 : 0, transition: 'opacity 1.2s ease' }}>
+          <Box
+            component="img"
+            src={pick(sl.imageId, IMG.heroes[k % IMG.heroes.length])}
+            alt=""
+            fetchPriority={k === 0 ? 'high' : 'low'}
+            loading={k === 0 ? 'eager' : 'lazy'}
+            sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: k === cur ? 'scale(1.05)' : 'scale(1)', transition: 'transform 8s ease-out' }}
+          />
+        </Box>
+      ))}
+      <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(17,19,22,.95) 0%, rgba(17,19,22,.8) 42%, rgba(17,19,22,.35) 100%)' }} />
+      <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(17,19,22,.55) 0%, transparent 25%, transparent 75%, rgba(17,19,22,.6) 100%)' }} />
       <Container sx={{ position: 'relative' }}>
-        <Grid container spacing={{ xs: 5, md: 6 }} sx={{ alignItems: 'center' }}>
+        <Grid container spacing={{ xs: 6, md: 6 }} sx={{ alignItems: 'center' }}>
           <Grid size={{ xs: 12, md: 7 }}>
-            <Box key={s.id} sx={{ animation: 'ktlFade .9s ease both', '@keyframes ktlFade': { from: { transform: 'translateY(14px)' }, to: { transform: 'none' } } }}>
+            <Box key={s.id} sx={{ animation: 'ktlRise .8s cubic-bezier(.2,.7,.2,1) both', '@keyframes ktlRise': { from: { transform: 'translateY(16px)' }, to: { transform: 'none' } } }}>
               {s.eyebrow && (
-                <Typography variant="overline" sx={{ color: brand.gold, display: 'inline-flex', alignItems: 'center', gap: 1.5 }}>
-                  <Box component="span" sx={{ width: 34, height: '2px', bgcolor: 'currentColor' }} />
+                <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.25, px: 1.75, py: 0.75, borderRadius: 99, bgcolor: 'rgba(201,164,92,.14)', border: '1px solid rgba(201,164,92,.35)', color: brand.goldLight, fontFamily: 'Lexend', fontSize: 13.5, letterSpacing: '.04em' }}>
+                  <Box sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: brand.gold }} />
                   {s.eyebrow}
-                </Typography>
+                </Box>
               )}
-              <Typography variant="h1" sx={{ fontSize: { xs: '2.4rem', sm: '3.1rem', md: '4rem' }, mt: 1.5 }}>
+              <Typography variant="h1" sx={{ fontSize: { xs: '2.5rem', sm: '3.2rem', md: '4.1rem' }, mt: 3, maxWidth: 720 }}>
                 {s.title}
               </Typography>
-              {s.subtitle && <Typography sx={{ mt: 3, fontSize: { xs: '1.05rem', md: '1.25rem' }, color: brand.muted, lineHeight: 1.7, maxWidth: 620 }}>{s.subtitle}</Typography>}
-              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 4.5 }}>
+              {s.subtitle && <Typography sx={{ mt: 3, fontSize: { xs: '1.1rem', md: '1.3rem' }, color: 'rgba(243,241,236,.82)', maxWidth: 600 }}>{s.subtitle}</Typography>}
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 5 }}>
                 {s.ctaText && s.ctaUrl && <CtaButton to={s.ctaUrl} label={s.ctaText} primary />}
                 {s.cta2Text && s.cta2Url && <CtaButton to={s.cta2Url} label={s.cta2Text} />}
               </Stack>
-              {list.length > 1 && (
-                <Stack direction="row" spacing={1} sx={{ mt: 5 }} role="tablist" aria-label="Slaytlar">
-                  {list.map((sl, k) => (
-                    <Box
-                      key={sl.id}
-                      component="button"
-                      role="tab"
-                      aria-selected={k === i % list.length}
-                      aria-label={`Slayt ${k + 1}`}
-                      onClick={() => setI(k)}
-                      sx={{ width: k === i % list.length ? 40 : 14, height: 6, border: 0, p: 0, borderRadius: 3, cursor: 'pointer', bgcolor: k === i % list.length ? brand.gold : 'rgba(255,255,255,.25)', transition: '.4s' }}
-                    />
-                  ))}
-                </Stack>
-              )}
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 1.25, sm: 3 }} sx={{ mt: 5 }}>
+                {trust.map((t) => (
+                  <Stack key={t} direction="row" spacing={1} sx={{ alignItems: 'center', color: 'rgba(243,241,236,.9)', fontSize: 15.5 }}>
+                    <CheckCircle sx={{ color: brand.gold, fontSize: 20 }} />
+                    <span>{t}</span>
+                  </Stack>
+                ))}
+              </Stack>
             </Box>
+            {list.length > 1 && (
+              <Stack direction="row" spacing={1} sx={{ mt: 6 }} role="tablist" aria-label="Slaytlar">
+                {list.map((sl, k) => (
+                  <Box
+                    key={sl.id}
+                    component="button"
+                    role="tab"
+                    aria-selected={k === cur}
+                    aria-label={`Slayt ${k + 1}`}
+                    onClick={() => setI(k)}
+                    sx={{ width: k === cur ? 44 : 18, height: 4, border: 0, p: 0, my: 2, borderRadius: 2, cursor: 'pointer', bgcolor: k === cur ? brand.gold : 'rgba(255,255,255,.35)', transition: 'all .4s', '&:focus-visible': { outline: `2px solid ${brand.gold}`, outlineOffset: 4 } }}
+                  />
+                ))}
+              </Stack>
+            )}
           </Grid>
           <Grid size={{ xs: 12, md: 5 }}>
             <QuickPanel />
@@ -348,19 +431,21 @@ function Hero({ slides }: { slides: HeroSlide[] }) {
 
 function CtaButton({ to, label, primary }: { to: string; label: string; primary?: boolean }) {
   const external = /^https?:/.test(to)
-  const common = primary ? { variant: 'contained' as const, endIcon: <ArrowForward /> } : { variant: 'outlined' as const, sx: { borderColor: 'rgba(255,255,255,.3)', color: brand.text } }
+  const props = primary
+    ? { variant: 'contained' as const, endIcon: <ArrowForward /> }
+    : { variant: 'outlined' as const, sx: { borderColor: 'rgba(255,255,255,.4)', color: '#fff', '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,.08)' } } }
   return external ? (
-    <Button href={to} target="_blank" rel="noopener" size="large" {...common}>
+    <Button href={to} target="_blank" rel="noopener" size="large" {...props}>
       {label}
     </Button>
   ) : (
-    <Button component={RouterLink} to={to} size="large" {...common}>
+    <Button component={RouterLink} to={to} size="large" {...props}>
       {label}
     </Button>
   )
 }
 
-/** Hero'daki hızlı panel: teklif başlat veya takip kodu sorgula (iki ana dönüşüm yolu ilk ekranda). */
+/** Hero'daki beyaz kart: teklif başlat veya takip kodu sorgula (iki ana dönüşüm yolu ilk ekranda). */
 function QuickPanel() {
   const site = useSite()
   const nav = useNavigate()
@@ -375,17 +460,26 @@ function QuickPanel() {
     else nav(`/teklif-al?${new URLSearchParams({ hizmet: service, nereden: from, nereye: to })}`)
   }
   return (
-    <Box>
-      <Paper component="form" onSubmit={go} sx={{ p: { xs: 3, md: 4 }, borderRadius: 5, bgcolor: 'rgba(33,37,41,.86)', backdropFilter: 'blur(14px)', border: `1px solid ${brand.line}`, boxShadow: '0 40px 80px rgba(0,0,0,.45)' }}>
-        <Stack direction="row" sx={{ mb: 3, p: 0.5, borderRadius: 99, bgcolor: 'rgba(0,0,0,.25)' }}>
-          {(['quote', 'track'] as const).map((t) => (
-            <Button key={t} type="button" onClick={() => setTab(t)} sx={{ flex: 1, borderRadius: 99, minHeight: 40, color: tab === t ? brand.ink : brand.text, background: tab === t ? brand.goldButton : 'transparent', '&:hover': { background: tab === t ? brand.goldButton : 'rgba(255,255,255,.05)' } }}>
-              {t === 'quote' ? 'Hızlı Teklif' : 'Kargo Takip'}
-            </Button>
-          ))}
-        </Stack>
+    <Paper component="form" onSubmit={go} elevation={0} sx={{ borderRadius: 3, overflow: 'hidden', boxShadow: '0 40px 80px rgba(0,0,0,.4)', color: brand.heading }}>
+      <Stack direction="row" role="tablist">
+        {(['quote', 'track'] as const).map((t) => (
+          <Box
+            key={t}
+            component="button"
+            type="button"
+            role="tab"
+            aria-selected={tab === t}
+            onClick={() => setTab(t)}
+            sx={{ flex: 1, border: 0, cursor: 'pointer', py: 2, fontFamily: 'Lexend', fontSize: 15.5, fontWeight: 500, color: tab === t ? brand.heading : brand.muted, bgcolor: tab === t ? '#fff' : brand.bg, borderBottom: `3px solid ${tab === t ? brand.gold : 'transparent'}`, transition: 'all .2s' }}
+          >
+            {t === 'quote' ? 'Hızlı Teklif' : 'Kargo Takip'}
+          </Box>
+        ))}
+      </Stack>
+      <Box sx={{ p: { xs: 3, md: 4 } }}>
         {tab === 'quote' ? (
           <Stack spacing={2}>
+            <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '1.25rem' }}>Yükünüz için fiyat alın</Typography>
             <TextField select label="Hizmet" value={service} onChange={(e) => setService(e.target.value)}>
               {site.services.map((s) => (
                 <MenuItem key={s.slug} value={s.title}>
@@ -398,30 +492,31 @@ function QuickPanel() {
               <TextField label="Nereye" value={to} onChange={(e) => setTo(e.target.value)} />
             </Stack>
             <Button type="submit" variant="contained" size="large" endIcon={<ArrowForward />}>
-              Fiyat Al
+              Devam et
             </Button>
-            <Typography variant="caption" sx={{ color: brand.muted, textAlign: 'center' }}>
+            <Typography variant="body2" sx={{ color: brand.muted, textAlign: 'center' }}>
               {site.get('quote.responseTime', 'Ücretsiz ve bağlayıcı değildir')}
             </Typography>
           </Stack>
         ) : (
           <Stack spacing={2}>
+            <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '1.25rem' }}>Sevkiyatınız nerede?</Typography>
             <TextField
               label="Takip kodu"
               placeholder="ör. KTLAB12CD34"
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
-              slotProps={{ input: { startAdornment: <InputAdornment position="start"><GpsFixed sx={{ color: brand.gold }} /></InputAdornment> } }}
+              slotProps={{ input: { startAdornment: <InputAdornment position="start"><GpsFixed sx={{ color: brand.goldDeep }} /></InputAdornment> } }}
             />
             <Button type="submit" variant="contained" size="large" disabled={code.trim().length < 6}>
               Sorgula
             </Button>
-            <Typography variant="caption" sx={{ color: brand.muted, textAlign: 'center' }}>
+            <Typography variant="body2" sx={{ color: brand.muted, textAlign: 'center' }}>
               Takip kodu sevkiyat başladığında size iletilir.
             </Typography>
           </Stack>
         )}
-      </Paper>
-    </Box>
+      </Box>
+    </Paper>
   )
 }
