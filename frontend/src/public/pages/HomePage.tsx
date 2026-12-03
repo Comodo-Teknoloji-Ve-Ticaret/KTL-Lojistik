@@ -76,15 +76,33 @@ export default function HomePage() {
             </Button>
           }
         />
-        <Grid container spacing={3}>
+        {/* Mobilde yatay kaydırmalı şerit, tablet/masaüstünde ızgara */}
+        <Box
+          sx={{
+            display: { xs: 'flex', sm: 'grid' },
+            gridTemplateColumns: { sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+            gap: { xs: 2, sm: 3 },
+            overflowX: { xs: 'auto', sm: 'visible' },
+            scrollSnapType: { xs: 'x mandatory', sm: 'none' },
+            scrollPaddingInline: { xs: '16px', sm: 0 },
+            mx: { xs: -2, sm: 0 },
+            px: { xs: 2, sm: 0 },
+            pb: { xs: 2, sm: 0 },
+            scrollbarWidth: 'none',
+            '&::-webkit-scrollbar': { display: 'none' },
+          }}
+        >
           {(data?.services ?? site.services).map((s, i) => (
-            <Grid key={s.slug} size={{ xs: 12, sm: 6, md: 4 }}>
+            <Box key={s.slug} sx={{ flex: { xs: '0 0 84%', sm: 'initial' }, scrollSnapAlign: 'start' }}>
               <Reveal delay={(i % 3) * 80}>
                 <ServiceCard s={s} index={i} />
               </Reveal>
-            </Grid>
+            </Box>
           ))}
-        </Grid>
+        </Box>
+        <Typography variant="body2" sx={{ display: { xs: 'block', sm: 'none' }, color: brand.muted, textAlign: 'center', mt: 1 }}>
+          Diğer hizmetler için kaydırın →
+        </Typography>
       </Section>
 
       {/* Hakkımızda: fotoğraf kolajı + metin */}

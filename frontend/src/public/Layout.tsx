@@ -306,26 +306,6 @@ function Footer() {
   const address = g('contact.address') || hq?.address
   return (
     <Box component="footer" sx={{ bgcolor: brand.ink, color: brand.onDarkMuted, pb: { xs: 12, md: 4 } }}>
-      <Box sx={{ borderBottom: `1px solid ${brand.lineDark}` }}>
-        <Container sx={{ py: { xs: 5, md: 6 } }}>
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} sx={{ alignItems: { md: 'center' }, justifyContent: 'space-between' }}>
-            <Box>
-              <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: { xs: '1.4rem', md: '1.75rem' }, color: brand.onDark }}>Yükünüz için hemen fiyat alın.</Typography>
-              <Typography sx={{ mt: 0.5 }}>{g('quote.responseTime', 'Ücretsiz ve bağlayıcı değildir.')}</Typography>
-            </Box>
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-              <Button component={RouterLink} to="/teklif-al" variant="contained" size="large" endIcon={<ArrowForward />}>
-                Teklif Al
-              </Button>
-              {g('contact.whatsapp') && (
-                <Button href={waHref(g('contact.whatsapp'), g('contact.whatsappMessage'))!} target="_blank" rel="noopener" variant="outlined" size="large" startIcon={<WhatsApp />} sx={{ color: '#fff', borderColor: 'rgba(255,255,255,.3)' }}>
-                  WhatsApp
-                </Button>
-              )}
-            </Stack>
-          </Stack>
-        </Container>
-      </Box>
       <Container sx={{ pt: { xs: 7, md: 9 } }}>
         <Grid container spacing={5}>
           <Grid size={{ xs: 12, md: 4 }}>

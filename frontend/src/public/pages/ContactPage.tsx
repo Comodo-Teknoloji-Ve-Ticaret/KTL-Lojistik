@@ -3,7 +3,9 @@ import Email from '@mui/icons-material/Email'
 import LocationOn from '@mui/icons-material/LocationOn'
 import Phone from '@mui/icons-material/Phone'
 import WhatsApp from '@mui/icons-material/WhatsApp'
-import { Box, Grid, Link, Paper, Stack, Typography } from '@mui/material'
+import ArrowForward from '@mui/icons-material/ArrowForward'
+import { Box, Button, Grid, Link, Paper, Stack, Typography } from '@mui/material'
+import { Link as RouterLink } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import { prettyPhone, telHref, waHref } from '../../shared/format'
 import { PageHeader } from '../components/PageHeader'
@@ -35,29 +37,40 @@ export default function ContactPage() {
       <Section tone="light" py={{ xs: 5, md: 9 }}>
         <Grid container spacing={{ xs: 4, md: 6 }}>
           <Grid size={{ xs: 12, md: 5 }}>
-            <Stack spacing={2}>
-              {items.map((x) => (
-                <Paper key={x.label} elevation={0} sx={{ p: 2.5, borderRadius: 3, bgcolor: '#fff', color: brand.ink, border: '1px solid rgba(0,0,0,.06)', display: 'flex', gap: 2, alignItems: 'center' }}>
-                  <Box sx={{ width: 48, height: 48, borderRadius: 2.5, display: 'grid', placeItems: 'center', background: brand.goldButton, color: brand.ink, flexShrink: 0 }}>{x.icon}</Box>
-                  <Box>
-                    <Typography variant="caption" sx={{ color: '#8A857B' }}>{x.label}</Typography>
-                    {x.href ? (
-                      <Link href={x.href} target={x.href.startsWith('http') ? '_blank' : undefined} rel="noopener" sx={{ display: 'block', fontWeight: 700, color: brand.ink }}>{x.value}</Link>
-                    ) : (
-                      <Typography sx={{ fontWeight: 700 }}>{x.value}</Typography>
-                    )}
-                  </Box>
-                </Paper>
-              ))}
-              {site.branches.map((b) => (
-                <Paper key={b.id} elevation={0} sx={{ p: 2.5, borderRadius: 3, bgcolor: '#fff', color: brand.ink, border: '1px solid rgba(0,0,0,.06)' }}>
-                  <Typography sx={{ fontWeight: 800 }}>{b.name}{b.isHeadquarters ? ' (Merkez)' : ''}</Typography>
-                  {b.address && <Typography sx={{ color: '#5E5A52', mt: 0.5 }}>{b.address}</Typography>}
-                  {b.phone && <Link href={telHref(b.phone)} sx={{ color: brand.goldDark, fontWeight: 700 }}>{prettyPhone(b.phone)}</Link>}
-                  {b.workingHours && <Typography variant="body2" sx={{ color: '#8A857B' }}>{b.workingHours}</Typography>}
-                </Paper>
-              ))}
-            </Stack>
+            <Paper elevation={0} sx={{ position: 'relative', overflow: 'hidden', borderRadius: 3, bgcolor: brand.ink, color: brand.onDark, p: { xs: 3, md: 4 } }}>
+              <Box aria-hidden sx={{ position: 'absolute', inset: 0, backgroundImage: `url(${IMG.cta})`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.18 }} />
+              <Box sx={{ position: 'relative' }}>
+                <Typography variant="overline" sx={{ color: brand.goldLight }}>Hızlı iletişim</Typography>
+                <Typography variant="h2" sx={{ fontSize: '1.6rem', mt: 1 }}>Size nasıl yardımcı olabiliriz?</Typography>
+                <Typography sx={{ color: brand.onDarkMuted, mt: 1.5, fontSize: '1rem' }}>Teklif, sevkiyat durumu veya iş birliği için ekibimize doğrudan ulaşın.</Typography>
+                <Stack spacing={1.5} sx={{ mt: 3 }}>
+                  {items.map((x) => (
+                    <Stack key={x.label} direction="row" spacing={2} sx={{ alignItems: 'center', p: 1.75, borderRadius: 2, bgcolor: 'rgba(255,255,255,.05)', border: `1px solid ${brand.lineDark}` }}>
+                      <Box sx={{ width: 44, height: 44, borderRadius: 2, display: 'grid', placeItems: 'center', background: brand.goldButton, color: brand.ink, flexShrink: 0 }}>{x.icon}</Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="caption" sx={{ color: brand.onDarkMuted }}>{x.label}</Typography>
+                        {x.href ? (
+                          <Link href={x.href} target={x.href.startsWith('http') ? '_blank' : undefined} rel="noopener" underline="hover" sx={{ display: 'block', fontFamily: 'Lexend', fontWeight: 500, color: '#fff', wordBreak: 'break-word' }}>{x.value}</Link>
+                        ) : (
+                          <Typography sx={{ fontFamily: 'Lexend', fontWeight: 500, color: '#fff' }}>{x.value}</Typography>
+                        )}
+                      </Box>
+                    </Stack>
+                  ))}
+                </Stack>
+                <Button component={RouterLink} to="/teklif-al" variant="contained" fullWidth size="large" sx={{ mt: 3 }} endIcon={<ArrowForward />}>
+                  Fiyat teklifi alın
+                </Button>
+              </Box>
+            </Paper>
+            {site.branches.map((b) => (
+              <Paper key={b.id} elevation={0} sx={{ mt: 2, p: 2.5, borderRadius: 3, border: `1px solid ${brand.line}` }}>
+                <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600 }}>{b.name}{b.isHeadquarters ? ' (Merkez)' : ''}</Typography>
+                {b.address && <Typography sx={{ color: brand.body, mt: 0.5, fontSize: '1rem' }}>{b.address}</Typography>}
+                {b.phone && <Link href={telHref(b.phone)} sx={{ fontWeight: 600 }}>{prettyPhone(b.phone)}</Link>}
+                {b.workingHours && <Typography variant="body2" sx={{ color: brand.muted }}>{b.workingHours}</Typography>}
+              </Paper>
+            ))}
           </Grid>
           <Grid size={{ xs: 12, md: 7 }}>
             <Paper elevation={0} sx={{ p: { xs: 3, md: 4.5 }, borderRadius: 3, borderTop: `4px solid ${brand.gold}`, boxShadow: '0 24px 50px rgba(23,25,28,.08)' }}>
@@ -67,7 +80,7 @@ export default function ContactPage() {
           </Grid>
         </Grid>
         {mapQuery && (
-          <Box sx={{ mt: 6, borderRadius: 4, overflow: 'hidden', border: '1px solid rgba(0,0,0,.08)', height: { xs: 300, md: 420 } }}>
+          <Box sx={{ mt: 6, borderRadius: 3, overflow: 'hidden', border: `1px solid ${brand.line}`, height: { xs: 300, md: 420 } }}>
             <iframe title={`${site.name} konum`} src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`} width="100%" height="100%" style={{ border: 0 }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           </Box>
         )}

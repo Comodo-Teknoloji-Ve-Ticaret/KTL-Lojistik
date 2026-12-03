@@ -26,12 +26,14 @@ export function ServiceCard({ s, index = 0, dark }: { s: Pick<NavService, 'slug'
       }}
     >
       <CardActionArea component={RouterLink} to={`/hizmetler/${s.slug}`} sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
-        <Box sx={{ position: 'relative', overflow: 'hidden', aspectRatio: '16/10' }}>
+        <Box sx={{ position: 'relative' }}>
+        <Box sx={{ position: 'relative', overflow: 'hidden', aspectRatio: '16/10', borderRadius: '12px 12px 0 0' }}>
           <Box component="img" src={serviceImage(s, index)} alt={s.title} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform .6s ease', display: 'block' }} />
           <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 50%, rgba(23,25,28,.55))' }} />
           <Typography sx={{ position: 'absolute', left: 20, bottom: 14, fontFamily: 'Lexend', fontWeight: 600, fontSize: 14, color: '#fff', letterSpacing: '.1em' }}>
             {String(index + 1).padStart(2, '0')}
           </Typography>
+        </Box>
           <Box sx={{ position: 'absolute', right: 18, bottom: -22, width: 52, height: 52, borderRadius: 2.5, display: 'grid', placeItems: 'center', bgcolor: brand.ink, color: brand.gold, boxShadow: '0 8px 20px rgba(0,0,0,.25)' }}>
             <Icon name={s.icon} />
           </Box>
