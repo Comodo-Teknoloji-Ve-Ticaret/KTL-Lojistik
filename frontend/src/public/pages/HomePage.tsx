@@ -62,6 +62,9 @@ export default function HomePage() {
         </Box>
       )}
 
+      {/* Araç filosu: KTL logolu araçlar */}
+      <FleetSection />
+
       {/* Hizmetler */}
       <Section tone="light">
         <Heading
@@ -344,6 +347,38 @@ export default function HomePage() {
   )
 }
 
+const FLEET = [
+  { img: IMG.fleet[0], name: 'Moto Kurye', spec: 'Evrak ve küçük paket', to: '/hizmetler/moto-kurye-hizmetleri' },
+  { img: IMG.fleet[1], name: 'Fiat Doblo', spec: 'Hızlı şehir içi dağıtım', to: '/hizmetler/frigorifik-ve-standart-arac-hizmetleri' },
+  { img: IMG.fleet[2], name: 'Ford Custom', spec: '15 m³ · frigorifik / standart', to: '/hizmetler/frigorifik-ve-standart-arac-hizmetleri' },
+  { img: IMG.fleet[3], name: 'Fiat Ducato', spec: '17 m³ · frigorifik / standart', to: '/hizmetler/frigorifik-ve-standart-arac-hizmetleri' },
+]
+
+function FleetSection() {
+  return (
+    <Section tone="light">
+      <Heading overline="Araç filomuz" title="Her yüke uygun KTL aracı" text="Moto kuryeden 17 m³ Ducato'ya; frigorifik (soğutmalı) ve standart kasa seçenekleriyle yükünüze en uygun aracı planlıyoruz." align="center" />
+      <Grid container spacing={3}>
+        {FLEET.map((f, i) => (
+          <Grid key={f.name} size={{ xs: 12, sm: 6, md: 3 }}>
+            <Reveal delay={i * 80}>
+              <Paper component={RouterLink} to={f.to} elevation={0} sx={{ display: 'block', textDecoration: 'none', borderRadius: 3, overflow: 'hidden', border: `1px solid ${brand.line}`, transition: 'transform .25s, box-shadow .25s', '&:hover': { transform: 'translateY(-4px)', boxShadow: '0 24px 48px rgba(23,25,28,.14)' }, '&:hover img': { transform: 'scale(1.04)' } }}>
+                <Box sx={{ overflow: 'hidden', aspectRatio: '16/10', bgcolor: brand.ink }}>
+                  <Box component="img" src={f.img} alt={`KTL Lojistik ${f.name}`} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform .6s ease' }} />
+                </Box>
+                <Box sx={{ p: 2.5 }}>
+                  <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '1.1rem', color: brand.heading }}>{f.name}</Typography>
+                  <Typography variant="body2" sx={{ color: brand.muted, mt: 0.5 }}>{f.spec}</Typography>
+                </Box>
+              </Paper>
+            </Reveal>
+          </Grid>
+        ))}
+      </Grid>
+    </Section>
+  )
+}
+
 /** Sayısal değerler ekrana girince sayarak artar ("7/24" gibi metinler olduğu gibi kalır). */
 function CountUp({ value }: { value: string }) {
   const target = /^\d+$/.test(value) ? parseInt(value, 10) : null
@@ -392,7 +427,7 @@ function Hero({ slides }: { slides: HeroSlide[] }) {
           />
         </Box>
       ))}
-      <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(17,19,22,.95) 0%, rgba(17,19,22,.8) 42%, rgba(17,19,22,.35) 100%)' }} />
+      <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(17,19,22,.92) 0%, rgba(17,19,22,.62) 45%, rgba(17,19,22,.12) 100%)' }} />
       <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(17,19,22,.55) 0%, transparent 25%, transparent 75%, rgba(17,19,22,.6) 100%)' }} />
       <Container sx={{ position: 'relative' }}>
         <Grid container spacing={{ xs: 6, md: 6 }} sx={{ alignItems: 'center' }}>

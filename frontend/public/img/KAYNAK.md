@@ -23,3 +23,7 @@ Panelden görsel yüklendiğinde bunların yerine o görsel kullanılır. Firman
 | sanal-market.jpg | 1588964895597-cfccd6e2dbf9 |
 | ilac.jpg | 1580281657527-47f249e8f4df |
 | frigorifik.jpg | 1614976523626-d598aafd4fda |
+
+## KTL logolu araç görselleri (yapay zekâ ile üretildi)
+
+ktl-moto.jpg, ktl-doblo.jpg, ktl-custom.jpg, ktl-ducato.jpg — KTL logosu referans alınarak Higgsfield (Nano Banana 2) ile üretilmiş temsili görsellerdir. Firmanın gerçek araç fotoğrafları çekildiğinde panelden değiştirilmesi önerilir.
