@@ -58,7 +58,6 @@ const NAV = [
   { to: '/', label: 'Ana Sayfa', end: true },
   { to: '/hizmetler', label: 'Hizmetler', mega: true },
   { to: '/hakkimizda', label: 'Kurumsal' },
-  { to: '/kargo-takip', label: 'Kargo Takip' },
   { to: '/blog', label: 'Blog' },
   { to: '/iletisim', label: 'İletişim' },
 ]
@@ -335,7 +334,6 @@ function Footer() {
               ))}
               <FooterLink to="/blog">Blog</FooterLink>
               <FooterLink to="/sss">Sıkça Sorulanlar</FooterLink>
-              <FooterLink to="/kargo-takip">Kargo Takip</FooterLink>
             </Stack>
           </Grid>
           <Grid size={{ xs: 12, md: 3 }}>

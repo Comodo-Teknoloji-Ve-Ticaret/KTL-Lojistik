@@ -288,7 +288,7 @@ public class SeoRenderer(IWebHostEnvironment env, IMemoryCache cache)
     {
         var sb = new StringBuilder($"<header><a href=\"/\">{E(c.Name)}</a><nav><a href=\"/\">Ana Sayfa</a> <a href=\"/hizmetler\">Hizmetler</a> ");
         foreach (var p in c.Site.Pages.Where(p => p.Slug == "hakkimizda")) sb.Append($"<a href=\"/{E(p.Slug)}\">{E(p.Title)}</a> ");
-        sb.Append("<a href=\"/blog\">Blog</a> <a href=\"/sss\">SSS</a> <a href=\"/kargo-takip\">Kargo Takip</a> <a href=\"/iletisim\">İletişim</a> <a href=\"/teklif-al\">Teklif Al</a></nav></header>");
+        sb.Append("<a href=\"/blog\">Blog</a> <a href=\"/sss\">SSS</a> <a href=\"/iletisim\">İletişim</a> <a href=\"/teklif-al\">Teklif Al</a></nav></header>");
         return sb.ToString();
     }
 
@@ -480,7 +480,7 @@ public static class SeoFiles
             if (S("contact.email") is { Length: > 0 } email) sb.AppendLine($"E-posta: {email}");
             if (S("contact.address") is { Length: > 0 } addr) sb.AppendLine($"Adres: {addr}");
             if (S("contact.hours") is { Length: > 0 } hours) sb.AppendLine($"Çalışma saatleri: {hours}");
-            sb.AppendLine($"Teklif formu: {baseUrl}/teklif-al").AppendLine($"Sevkiyat takibi: {baseUrl}/kargo-takip").AppendLine();
+            sb.AppendLine($"Teklif formu: {baseUrl}/teklif-al").AppendLine();
             sb.AppendLine("## Hizmetler").AppendLine();
             foreach (var s in services) sb.AppendLine($"- [{s.Title}]({baseUrl}/hizmetler/{s.Slug}): {s.Summary}");
             sb.AppendLine().AppendLine("## Sıkça sorulan sorular").AppendLine();

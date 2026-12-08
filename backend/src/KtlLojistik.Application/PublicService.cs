@@ -83,7 +83,6 @@ public class PublicService(IAppDbContext db, TimeProvider time)
             new("/", null, "weekly", 1.0),
             new("/hizmetler", null, "monthly", 0.9),
             new("/teklif-al", null, "monthly", 0.9),
-            new("/kargo-takip", null, "monthly", 0.6),
             new("/blog", null, "weekly", 0.7),
             new("/sss", null, "monthly", 0.6),
             new("/iletisim", null, "monthly", 0.8),

@@ -110,8 +110,8 @@
       "icon": "VerifiedUser"
     },
     {
-      "title": "Anlık takip ve bilgilendirme",
-      "description": "Takip koduyla sevkiyatınızın durumunu görün; kritik her aşamada sizi biz arayalım.",
+      "title": "Anlık bilgilendirme",
+      "description": "Sevkiyatınızın her kritik aşamasında sizi biz arayalım; yükünüzün nerede olduğunu hep bilin.",
       "icon": "GpsFixed"
     },
     {
@@ -148,7 +148,7 @@
     },
     {
       "title": "Yükleme ve yola çıkış",
-      "description": "Yükünüz kontrol edilerek yüklenir, sevkiyat takip kodunuz iletilir.",
+      "description": "Yükünüz kontrol edilerek yüklenir ve yola çıktığında size haber verilir.",
       "icon": "LocalShipping"
     },
     {
@@ -204,7 +204,7 @@
       "icon": "LocalShipping",
       "summary": "Türkiye'nin her noktasına komple (FTL) araç taşımacılığı; planlı, sigortalı ve takip edilebilir.",
       "highlights": "Tır, kamyon ve kamyonet seçenekleri\nKapıdan kapıya teslimat\nSigortalı ve takip edilebilir sevkiyat\nAcil ve ekspres sevkiyat imkânı",
-      "body": "## Türkiye'nin her noktasına planlı sevkiyat\nFabrikanızdan, deponuzdan veya limandan aldığımız yükünüzü Türkiye'nin 81 iline doğru araçla ve planlanan sürede ulaştırıyoruz. Yükünüzün hacmine ve ağırlığına göre tır, kamyon veya kamyonet seçeneklerinden en verimlisini belirliyoruz.\n\n## Neler sunuyoruz?\n- **Komple yük (FTL):** Aracın tamamı yalnızca sizin yükünüz için ayrılır, ara aktarma olmadan doğrudan teslim edilir.\n- **Kapıdan kapıya hizmet:** Yükleme noktasından teslim noktasına tek muhatapla.\n- **Ekspres sevkiyat:** Acil yükleriniz için öncelikli araç planlaması.\n- **Takip ve bilgilendirme:** Takip koduyla sevkiyatınızın durumunu anlık görün.\n\n## Kimler için uygun?\nDüzenli sevkiyatı olan üreticiler, distribütörler, e-ticaret depoları ve inşaat projeleri başta olmak üzere hacimli yükü olan tüm işletmeler.\n\n[Hemen ücretsiz teklif alın](/teklif-al)",
+      "body": "## Türkiye'nin her noktasına planlı sevkiyat\nFabrikanızdan, deponuzdan veya limandan aldığımız yükünüzü Türkiye'nin 81 iline doğru araçla ve planlanan sürede ulaştırıyoruz. Yükünüzün hacmine ve ağırlığına göre tır, kamyon veya kamyonet seçeneklerinden en verimlisini belirliyoruz.\n\n## Neler sunuyoruz?\n- **Komple yük (FTL):** Aracın tamamı yalnızca sizin yükünüz için ayrılır, ara aktarma olmadan doğrudan teslim edilir.\n- **Kapıdan kapıya hizmet:** Yükleme noktasından teslim noktasına tek muhatapla.\n- **Ekspres sevkiyat:** Acil yükleriniz için öncelikli araç planlaması.\n- **Bilgilendirme:** Yükleme ve teslimat anında sizi bilgilendiriyoruz.\n\n## Kimler için uygun?\nDüzenli sevkiyatı olan üreticiler, distribütörler, e-ticaret depoları ve inşaat projeleri başta olmak üzere hacimli yükü olan tüm işletmeler.\n\n[Hemen ücretsiz teklif alın](/teklif-al)",
       "seoTitle": "Yurt İçi Karayolu Taşımacılığı | Komple Tır ve Kamyon",
       "seoDescription": "Türkiye'nin 81 iline komple tır ve kamyon taşımacılığı. Sigortalı, takip edilebilir, kapıdan kapıya sevkiyat için KTL Lojistik'ten ücretsiz teklif alın."
     },

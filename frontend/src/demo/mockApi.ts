@@ -6,7 +6,7 @@ import seed from '../../../content/seed.json'
 import { ApiError, setDemoMediaResolver } from '../api/client'
 import type { Lead, Shipment, ShipmentStatus, User } from '../api/types'
 
-const KEY = 'ktl-demo:v2'
+const KEY = 'ktl-demo:v3'
 const SESSION = 'ktl-demo:session'
 type Row = Record<string, unknown> & { id: string; sortOrder: number; isActive: boolean; createdAt: string }
 interface Media { id: string; fileName: string; contentType: string; size: number; width: number; height: number; alt: string | null; createdAt: string; data: string }
