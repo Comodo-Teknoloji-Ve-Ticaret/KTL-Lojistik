@@ -63,7 +63,7 @@ public class ApiTests(Factory f) : IClassFixture<Factory>
         Assert.Equal("KTL Lojistik", site!["settings"]!["company.name"]!.GetValue<string>());
         Assert.False(site["settings"]!.AsObject().ContainsKey("notify.leadEmails")); // gizli ayar herkese açık değil
         var home = await c.GetFromJsonAsync<JsonObject>("/api/public/home");
-        Assert.Equal(6, home!["services"]!.AsArray().Count);
+        Assert.Equal(9, home!["services"]!.AsArray().Count);
         Assert.True(home["faqs"]!.AsArray().Count > 0);
     }
 
@@ -254,7 +254,7 @@ public class ApiTests(Factory f) : IClassFixture<Factory>
         Assert.Contains("Sitemap:", robots);
         var sitemap = await c.GetStringAsync("/sitemap.xml");
         Assert.Contains("/hizmetler/parsiyel-tasimacilik", sitemap);
-        Assert.Contains("/blog/incoterms-teslim-sekilleri-rehberi", sitemap);
+        Assert.Contains("/blog/parsiyel-mi-komple-yuk-mu", sitemap);
         var llms = await c.GetStringAsync("/llms.txt");
         Assert.Contains("## Hizmetler", llms);
 

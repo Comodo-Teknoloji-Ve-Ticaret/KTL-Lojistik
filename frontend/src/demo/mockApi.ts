@@ -6,7 +6,7 @@ import seed from '../../../content/seed.json'
 import { ApiError, setDemoMediaResolver } from '../api/client'
 import type { Lead, Shipment, ShipmentStatus, User } from '../api/types'
 
-const KEY = 'ktl-demo:v1'
+const KEY = 'ktl-demo:v2'
 const SESSION = 'ktl-demo:session'
 type Row = Record<string, unknown> & { id: string; sortOrder: number; isActive: boolean; createdAt: string }
 interface Media { id: string; fileName: string; contentType: string; size: number; width: number; height: number; alt: string | null; createdAt: string; data: string }
@@ -27,7 +27,7 @@ function initial(): Db {
   const services = seed.services.map((s, i) => row({ imageId: null, isFeatured: true, ...s }, i))
   const t = Date.now()
   return {
-    settings: { ...seed.settings, 'contact.phone': '+902120000000', 'contact.whatsapp': '+905000000000', 'contact.email': 'info@ornek.com' },
+    settings: { ...seed.settings },
     content: {
       slides: seed.slides.map((s, i) => row({ imageId: null, ...s }, i)),
       services,

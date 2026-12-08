@@ -3,27 +3,27 @@
     "company.name": "KTL Lojistik",
     "company.legalName": "",
     "company.slogan": "Yükünüz güvende, zamanında yolda.",
-    "company.description": "KTL Lojistik; yurt içi ve uluslararası karayolu taşımacılığı, parsiyel ve komple yük, depolama ve proje taşımacılığında işletmelere uçtan uca lojistik çözümleri sunar. Her sevkiyatta tek muhatap, şeffaf fiyat ve anlık bilgilendirme.",
+    "company.description": "KTL Lojistik; sanal market lojistiği, şehir içi ilaç taşımacılığı, moto kurye, frigorifik ve standart araç hizmetleri ile yurt içi karayolu, parsiyel, depolama ve proje taşımacılığında işletmelere 7/24 uçtan uca lojistik çözümleri sunar.",
     "company.foundedYear": "",
-    "contact.phone": "",
+    "contact.phone": "+905384199720",
     "contact.phone2": "",
-    "contact.whatsapp": "",
+    "contact.whatsapp": "+905384199720",
     "contact.email": "",
     "contact.address": "",
     "contact.city": "",
-    "contact.hours": "Pazartesi – Cumartesi 08:30 – 18:30",
+    "contact.hours": "7/24 açığız",
     "contact.whatsappMessage": "Merhaba, taşıma için fiyat teklifi almak istiyorum.",
     "seo.siteUrl": "",
-    "seo.defaultTitle": "KTL Lojistik | Yurt İçi ve Uluslararası Taşımacılık, Depolama",
+    "seo.defaultTitle": "KTL Lojistik | Moto Kurye, Sanal Market ve İlaç Lojistiği, Frigorifik Araç",
     "seo.titleSuffix": " | KTL Lojistik",
-    "seo.defaultDescription": "KTL Lojistik ile komple ve parsiyel yük, uluslararası taşımacılık, depolama ve proje taşımacılığı. Sigortalı, takip edilebilir ve zamanında teslimat için hemen ücretsiz teklif alın.",
-    "seo.keywords": "lojistik, nakliye, karayolu taşımacılığı, parsiyel taşımacılık, komple yük, uluslararası taşımacılık, depolama, proje taşımacılığı, KTL Lojistik",
+    "seo.defaultDescription": "KTL Lojistik ile moto kurye, sanal market lojistiği, şehir içi ilaç taşımacılığı ve 5 m³–17 m³ frigorifik/standart araç hizmetleri. 7/24 hizmet, sigortalı ve zamanında teslimat için hemen ücretsiz teklif alın.",
+    "seo.keywords": "lojistik, moto kurye, sanal market lojistiği, e-ticaret teslimat, ilaç taşımacılığı, frigorifik araç, soğuk zincir, panelvan kiralama, şehir içi dağıtım, parsiyel taşımacılık, depolama, KTL Lojistik",
     "seo.allowAiCrawlers": "true",
     "geo.region": "TR",
     "geo.placename": "",
-    "geo.areaServed": "Türkiye, Avrupa, Orta Doğu, Kafkasya ve Orta Asya",
+    "geo.areaServed": "Türkiye",
     "home.servicesTitle": "Uçtan uca lojistik hizmetlerimiz",
-    "home.servicesText": "Fabrikanızdan alıcınızın kapısına kadar; yükünüzün türüne, bütçenize ve süresine en uygun taşıma modelini birlikte kuruyoruz.",
+    "home.servicesText": "Moto kuryeden 17 m³ frigorifik araca; şehir içi dağıtımdan yurt içi taşımaya kadar yükünüze, bütçenize ve sürenize en uygun çözümü birlikte kuruyoruz.",
     "home.featuresTitle": "Neden KTL Lojistik?",
     "home.featuresText": "Lojistikte fark yaratan şey araç sayısı değil; planlama, iletişim ve sorumluluk. Her sevkiyatı kendi yükümüz gibi yönetiyoruz.",
     "home.processTitle": "4 adımda sorunsuz sevkiyat",
@@ -33,7 +33,7 @@
     "home.ctaText": "Formu 1 dakikada doldurun, uzman ekibimiz size en uygun taşıma planı ve fiyatla dönüş yapsın. Teklif almak ücretsizdir ve hiçbir bağlayıcılığı yoktur.",
     "quote.title": "Ücretsiz Fiyat Teklifi Alın",
     "quote.text": "Yükünüzün bilgilerini paylaşın; size en uygun taşıma çözümünü ve net fiyatı iletelim.",
-    "quote.responseTime": "Mesai saatlerinde en geç 2 saat içinde dönüş",
+    "quote.responseTime": "7/24 hızlı dönüş · ücretsiz ve bağlayıcı değil",
     "quote.successText": "Talebiniz bize ulaştı. Operasyon ekibimiz en kısa sürede sizinle iletişime geçecek.",
     "notify.leadEmails": "",
     "legal.kvkkPageSlug": "kvkk-aydinlatma-metni",
@@ -41,73 +41,172 @@
   },
   "slides": [
     {
-      "eyebrow": "Yurt içi ve uluslararası lojistik",
+      "eyebrow": "7/24 şehir içi ve yurt içi lojistik",
       "title": "Yükünüz güvende, zamanında yolda.",
-      "subtitle": "Komple ve parsiyel yük, depolama ve proje taşımacılığında tek muhatap, şeffaf fiyat ve anlık takip.",
+      "subtitle": "Moto kuryeden 17 m³ frigorifik araca; sanal market, ilaç ve kurumsal sevkiyatlarınızda tek muhatap, şeffaf fiyat.",
       "ctaText": "Ücretsiz Teklif Al",
       "ctaUrl": "/teklif-al",
       "cta2Text": "Hizmetlerimiz",
       "cta2Url": "/hizmetler"
     },
     {
-      "eyebrow": "Avrupa · Orta Doğu · Orta Asya",
-      "title": "Sınırları aşan taşımacılıkta güvenilir ortağınız.",
-      "subtitle": "İhracat ve ithalat yükleriniz için evrak sürecinden teslimata kadar uçtan uca planlama.",
-      "ctaText": "Uluslararası Taşıma",
-      "ctaUrl": "/hizmetler/uluslararasi-tasimacilik",
-      "cta2Text": "Bize Ulaşın",
+      "eyebrow": "Doblo · Custom 15 m³ · Ducato 17 m³",
+      "title": "Frigorifik ve standart araç filomuz hazır.",
+      "subtitle": "5 m³'ten 17 m³'e, soğutmalı veya standart kasa; yükünüze uygun aracı aynı gün planlıyoruz.",
+      "ctaText": "Araç Teklifi Al",
+      "ctaUrl": "/hizmetler/frigorifik-ve-standart-arac-hizmetleri",
+      "cta2Text": "Bizi Arayın",
       "cta2Url": "/iletisim"
     },
     {
-      "eyebrow": "Sevkiyat takibi",
-      "title": "Yükünüz nerede? Tek kodla anında öğrenin.",
-      "subtitle": "Size verilen takip koduyla sevkiyatınızın her aşamasını 7/24 izleyin.",
-      "ctaText": "Kargo Takip",
-      "ctaUrl": "/kargo-takip",
+      "eyebrow": "Moto kurye",
+      "title": "Şehir içinde en hızlı yol: KTL moto kurye.",
+      "subtitle": "Evrak, paket ve acil gönderileriniz trafiğe takılmadan, kapıdan kapıya teslim.",
+      "ctaText": "Kurye Çağır",
+      "ctaUrl": "/hizmetler/moto-kurye-hizmetleri",
       "cta2Text": "Teklif Al",
       "cta2Url": "/teklif-al"
+    },
+    {
+      "eyebrow": "Sanal market ve ilaç lojistiği",
+      "title": "Siparişleriniz soğuk zincirde, kapıda.",
+      "subtitle": "Online market siparişleri ve eczane/depo ilaç dağıtımında ısı kontrollü, zaman pencereli teslimat.",
+      "ctaText": "Hemen Teklif Al",
+      "ctaUrl": "/teklif-al",
+      "cta2Text": "Hizmetlerimiz",
+      "cta2Url": "/hizmetler"
     }
   ],
   "stats": [
-    { "label": "İle teslimat ağı", "value": "81", "suffix": "", "icon": "Map" },
-    { "label": "Operasyon desteği", "value": "7/24", "suffix": "", "icon": "SupportAgent" },
-    { "label": "Zamanında teslim hedefi", "value": "99", "suffix": "%", "icon": "Schedule" },
-    { "label": "İçinde teklif dönüşü", "value": "2", "suffix": " saat", "icon": "RequestQuote" }
+    {
+      "label": "İle teslimat ağı",
+      "value": "81",
+      "suffix": "",
+      "icon": "Map"
+    },
+    {
+      "label": "Operasyon desteği",
+      "value": "7/24",
+      "suffix": "",
+      "icon": "SupportAgent"
+    },
+    {
+      "label": "Zamanında teslim hedefi",
+      "value": "99",
+      "suffix": "%",
+      "icon": "Schedule"
+    },
+    {
+      "label": "İçinde teklif dönüşü",
+      "value": "2",
+      "suffix": " saat",
+      "icon": "RequestQuote"
+    }
   ],
   "features": [
-    { "title": "Sigortalı taşıma", "description": "Yükünüz yükleme anından teslimata kadar kapsamlı nakliyat sigortası seçenekleriyle güvence altında.", "icon": "VerifiedUser" },
-    { "title": "Anlık takip ve bilgilendirme", "description": "Takip koduyla sevkiyatınızın durumunu görün; kritik her aşamada sizi biz arayalım.", "icon": "GpsFixed" },
-    { "title": "Tek muhatap", "description": "Teklif, planlama ve teslimat boyunca size atanmış tek bir operasyon sorumlusuyla çalışırsınız.", "icon": "SupportAgent" },
-    { "title": "Zamanında teslimat", "description": "Rota ve araç planlamasını teslim tarihinden geriye doğru kurgular, sürprizlere yer bırakmayız.", "icon": "Schedule" },
-    { "title": "Şeffaf fiyatlandırma", "description": "Teklifte ne yazıyorsa faturada o yazar. Gizli masraf ve sürpriz ek ücret yok.", "icon": "RequestQuote" },
-    { "title": "Esnek çözümler", "description": "Tek palet de olsa tam tır da olsa; yükünüze, bütçenize ve sürenize göre özel plan.", "icon": "Tune" }
+    {
+      "title": "Sigortalı taşıma",
+      "description": "Yükünüz yükleme anından teslimata kadar kapsamlı nakliyat sigortası seçenekleriyle güvence altında.",
+      "icon": "VerifiedUser"
+    },
+    {
+      "title": "Anlık takip ve bilgilendirme",
+      "description": "Takip koduyla sevkiyatınızın durumunu görün; kritik her aşamada sizi biz arayalım.",
+      "icon": "GpsFixed"
+    },
+    {
+      "title": "Tek muhatap",
+      "description": "Teklif, planlama ve teslimat boyunca size atanmış tek bir operasyon sorumlusuyla çalışırsınız.",
+      "icon": "SupportAgent"
+    },
+    {
+      "title": "Zamanında teslimat",
+      "description": "Rota ve araç planlamasını teslim tarihinden geriye doğru kurgular, sürprizlere yer bırakmayız.",
+      "icon": "Schedule"
+    },
+    {
+      "title": "Şeffaf fiyatlandırma",
+      "description": "Teklifte ne yazıyorsa faturada o yazar. Gizli masraf ve sürpriz ek ücret yok.",
+      "icon": "RequestQuote"
+    },
+    {
+      "title": "Esnek çözümler",
+      "description": "Tek palet de olsa tam tır da olsa; yükünüze, bütçenize ve sürenize göre özel plan.",
+      "icon": "Tune"
+    }
   ],
   "steps": [
-    { "title": "Teklif alın", "description": "Formu doldurun ya da arayın; yükünüzü dinleyip en uygun modeli ve net fiyatı iletelim.", "icon": "RequestQuote" },
-    { "title": "Planlama", "description": "Araç, rota, yükleme saati ve evraklar sizin takviminize göre planlansın.", "icon": "Route" },
-    { "title": "Yükleme ve yola çıkış", "description": "Yükünüz kontrol edilerek yüklenir, sevkiyat takip kodunuz iletilir.", "icon": "LocalShipping" },
-    { "title": "Teslimat ve raporlama", "description": "Teslimat tamamlanır, teslim belgesi ve sevkiyat özeti size ulaştırılır.", "icon": "TaskAlt" }
+    {
+      "title": "Teklif alın",
+      "description": "Formu doldurun ya da arayın; yükünüzü dinleyip en uygun modeli ve net fiyatı iletelim.",
+      "icon": "RequestQuote"
+    },
+    {
+      "title": "Planlama",
+      "description": "Araç, rota, yükleme saati ve evraklar sizin takviminize göre planlansın.",
+      "icon": "Route"
+    },
+    {
+      "title": "Yükleme ve yola çıkış",
+      "description": "Yükünüz kontrol edilerek yüklenir, sevkiyat takip kodunuz iletilir.",
+      "icon": "LocalShipping"
+    },
+    {
+      "title": "Teslimat ve raporlama",
+      "description": "Teslimat tamamlanır, teslim belgesi ve sevkiyat özeti size ulaştırılır.",
+      "icon": "TaskAlt"
+    }
   ],
   "services": [
+    {
+      "slug": "sanal-market-lojistigi",
+      "title": "Sanal Market Lojistiği",
+      "icon": "LocalGroceryStore",
+      "summary": "Online market ve e-ticaret siparişleriniz için soğuk zincirli, zaman pencereli, kapıdan kapıya hızlı teslimat.",
+      "highlights": "Aynı gün ve randevulu teslimat\nKuru, soğuk ve donuk ürünler bir arada\nYoğun saatlere göre esnek araç sayısı\nTeslimat anında bilgilendirme",
+      "body": "## Siparişten kapıya, tazeliği bozmadan\nSanal market ve e-ticaret siparişlerinizi deponuzdan ya da mağazanızdan alıp müşterinize söz verilen zaman aralığında teslim ediyoruz. Kuru gıda, soğuk ve donuk ürünler uygun ısıda, ayrı bölmelerde taşınır.\n\n## Neler sunuyoruz?\n- **Zaman pencereli teslimat:** Müşterinizin seçtiği saat aralığında kapıda.\n- **Soğuk zincir:** Frigorifik araçlarla ısı kontrollü dağıtım.\n- **Esnek kapasite:** Kampanya ve yoğun günlerde ek araç ve kurye.\n- **Raporlama:** Teslim edilen, iade ve ulaşılamayan siparişlerin günlük özeti.\n\n## Kimler için?\nOnline marketler, yerel zincir marketler, şarküteri ve manav platformları, yemek kiti ve e-ticaret firmaları.\n\n[Sanal market lojistiği için teklif alın](/teklif-al)",
+      "seoTitle": "Sanal Market Lojistiği | Online Market Teslimat Hizmeti",
+      "seoDescription": "Online market ve e-ticaret siparişleri için soğuk zincirli, zaman pencereli, kapıdan kapıya teslimat. 7/24 planlama, esnek araç kapasitesi."
+    },
+    {
+      "slug": "sehir-ici-ilac-tasimaciligi",
+      "title": "Şehir İçi İlaç Taşımacılığı",
+      "icon": "LocalPharmacy",
+      "summary": "Ecza deposu, eczane ve sağlık kuruluşları arasında ısı kontrollü, güvenli ve hızlı şehir içi ilaç dağıtımı.",
+      "highlights": "Isı kontrollü (+2/+8 °C) taşıma\nEcza deposu – eczane dağıtımı\nAcil ve planlı teslimat\nTeslim belgeli, kayıt altında süreç",
+      "body": "## İlaç taşımada hata payı yok\nİlaç ve sağlık ürünleri; doğru ısıda, hızlı ve kayıt altında taşınmalıdır. Ecza depolarından eczanelere, hastane ve kliniklere şehir içi dağıtımı bu hassasiyetle planlıyoruz.\n\n## Hizmet kapsamı\n- **Soğuk zincir:** +2/+8 °C gerektiren ürünler için frigorifik araç.\n- **Planlı rotalar:** Günlük, gün içi birden fazla tur.\n- **Acil teslimat:** Moto kurye veya panelvan ile hızlı çıkış.\n- **Teslim kaydı:** Teslim alan kişi ve saat bilgisiyle belgelenen süreç.\n\n## Kimler için?\nEcza depoları, eczaneler, hastaneler, klinikler, laboratuvarlar ve medikal ürün tedarikçileri.\n\n[İlaç taşımacılığı için teklif alın](/teklif-al)",
+      "seoTitle": "Şehir İçi İlaç Taşımacılığı | Soğuk Zincir İlaç Dağıtımı",
+      "seoDescription": "Ecza deposu, eczane ve hastaneler arasında ısı kontrollü (+2/+8 °C) şehir içi ilaç taşımacılığı. Acil ve planlı teslimat, kayıt altında süreç."
+    },
+    {
+      "slug": "moto-kurye-hizmetleri",
+      "title": "Moto Kurye Hizmetleri",
+      "icon": "TwoWheeler",
+      "summary": "Evrak, paket ve acil gönderileriniz için trafiğe takılmayan, kapıdan kapıya hızlı moto kurye.",
+      "highlights": "Acil ve aynı saat teslimat\nEvrak, paket ve küçük koli\nKurumsal aylık anlaşma seçeneği\n7/24 kurye çağırma",
+      "body": "## Şehir içinde en hızlı çözüm\nEvrak, numune, yedek parça ya da küçük paket; acil gönderileriniz moto kuryelerimizle trafiğe takılmadan, kapıdan kapıya ulaşır.\n\n## Hizmet seçenekleri\n- **Acil kurye:** Çağrıdan hemen sonra yola çıkış.\n- **Planlı turlar:** Gün içinde belirli saatlerde düzenli alım ve teslim.\n- **Kurumsal anlaşma:** Firmanıza özel aylık sabit kurye veya paket fiyatı.\n- **Bilgilendirme:** Teslim anında size haber veriyoruz.\n\n## Nasıl çağırılır?\nBizi arayın, WhatsApp'tan yazın ya da teklif formunu doldurun; alım adresi ve teslim noktasını paylaşmanız yeterli.\n\n[Moto kurye çağırın](/teklif-al)",
+      "seoTitle": "Moto Kurye Hizmetleri | Acil ve Kurumsal Kurye",
+      "seoDescription": "Evrak, paket ve acil gönderiler için 7/24 moto kurye. Kapıdan kapıya hızlı teslimat, kurumsal aylık anlaşma seçenekleri."
+    },
+    {
+      "slug": "frigorifik-ve-standart-arac-hizmetleri",
+      "title": "Frigorifik ve Standart Araç Hizmetleri",
+      "icon": "AcUnit",
+      "summary": "5 m³'ten 17 m³'e kadar frigorifik (soğutmalı) ve frigosuz araçlarla şoförlü taşıma ve dağıtım.",
+      "highlights": "5 m³ – 17 m³ arası araç seçenekleri\nFrigorifik (soğutmalı) ve standart kasa\nDoblo, Custom 15 m³, Ducato 17 m³\nGünlük, aylık veya sefer bazında",
+      "body": "## Yükünüze uygun araç, uygun ısı\nKüçük hacimli dağıtımdan büyük şehir içi sevkiyata kadar; 5 m³'ten 17 m³'e uzanan araç filomuzla, frigorifik (soğutmalı) veya standart kasa seçenekleriyle hizmet veriyoruz.\n\n## Araç seçenekleri\n- **Doblo:** Küçük hacimli, hızlı şehir içi dağıtım.\n- **Ford Custom – 15 m³:** Orta hacimli koli ve palet sevkiyatı.\n- **Fiat Ducato – 17 m³:** Yüksek hacimli dağıtım ve toplu taşıma.\n- **Moto kurye:** Evrak ve küçük paketler için.\n\n## Frigorifik mi, standart mı?\n- **Frigorifik (frigolu):** Gıda, ilaç, çiçek ve ısıya duyarlı ürünler için kontrollü sıcaklıkta taşıma.\n- **Frigosuz (standart):** Kuru yük, koli, tekstil, elektronik ve genel kargo için.\n\n## Çalışma modeli\nSefer bazında, günlük veya aylık şoförlü araç tahsisi. İhtiyacınıza göre araç sayısını artırıp azaltabilirsiniz.\n\n[Araç için teklif alın](/teklif-al)",
+      "seoTitle": "Frigorifik ve Standart Araç Hizmetleri | 5 m³ – 17 m³",
+      "seoDescription": "5 m³'ten 17 m³'e frigorifik (soğutmalı) ve frigosuz araç hizmetleri: Doblo, Custom 15 m³, Ducato 17 m³. Sefer bazında, günlük veya aylık şoförlü araç."
+    },
     {
       "slug": "yurt-ici-karayolu-tasimaciligi",
       "title": "Yurt İçi Karayolu Taşımacılığı",
       "icon": "LocalShipping",
-      "summary": "Türkiye'nin her noktasına komple (FTL) tır ve kamyon taşımacılığı; planlı, sigortalı ve takip edilebilir.",
+      "summary": "Türkiye'nin her noktasına komple (FTL) araç taşımacılığı; planlı, sigortalı ve takip edilebilir.",
       "highlights": "Tır, kamyon ve kamyonet seçenekleri\nKapıdan kapıya teslimat\nSigortalı ve takip edilebilir sevkiyat\nAcil ve ekspres sevkiyat imkânı",
       "body": "## Türkiye'nin her noktasına planlı sevkiyat\nFabrikanızdan, deponuzdan veya limandan aldığımız yükünüzü Türkiye'nin 81 iline doğru araçla ve planlanan sürede ulaştırıyoruz. Yükünüzün hacmine ve ağırlığına göre tır, kamyon veya kamyonet seçeneklerinden en verimlisini belirliyoruz.\n\n## Neler sunuyoruz?\n- **Komple yük (FTL):** Aracın tamamı yalnızca sizin yükünüz için ayrılır, ara aktarma olmadan doğrudan teslim edilir.\n- **Kapıdan kapıya hizmet:** Yükleme noktasından teslim noktasına tek muhatapla.\n- **Ekspres sevkiyat:** Acil yükleriniz için öncelikli araç planlaması.\n- **Takip ve bilgilendirme:** Takip koduyla sevkiyatınızın durumunu anlık görün.\n\n## Kimler için uygun?\nDüzenli sevkiyatı olan üreticiler, distribütörler, e-ticaret depoları ve inşaat projeleri başta olmak üzere hacimli yükü olan tüm işletmeler.\n\n[Hemen ücretsiz teklif alın](/teklif-al)",
       "seoTitle": "Yurt İçi Karayolu Taşımacılığı | Komple Tır ve Kamyon",
       "seoDescription": "Türkiye'nin 81 iline komple tır ve kamyon taşımacılığı. Sigortalı, takip edilebilir, kapıdan kapıya sevkiyat için KTL Lojistik'ten ücretsiz teklif alın."
-    },
-    {
-      "slug": "uluslararasi-tasimacilik",
-      "title": "Uluslararası Taşımacılık",
-      "icon": "Public",
-      "summary": "Avrupa, Orta Doğu, Kafkasya ve Orta Asya'ya ihracat ve ithalat yükleriniz için uçtan uca karayolu çözümleri.",
-      "highlights": "İhracat ve ithalat taşımaları\nGümrük evrakı koordinasyonu\nKomple ve parsiyel seçenekler\nSınır geçişlerinde anlık bilgilendirme",
-      "body": "## Sınır ötesi taşımada tek muhatap\nİhracat ve ithalat yükleriniz için yükleme, gümrük evrakı koordinasyonu, sınır geçişi ve teslimat süreçlerini sizin adınıza planlıyoruz. Güvenilir taşıyıcı ağımızla Avrupa, Orta Doğu, Kafkasya ve Orta Asya rotalarında hizmet veriyoruz.\n\n## Hizmet kapsamı\n- **Komple ve parsiyel uluslararası taşıma**\n- **Gümrük müşavirinizle evrak koordinasyonu** (CMR, fatura, menşe belgesi vb.)\n- **Teslim şekline (Incoterms) uygun planlama**\n- **Sınır ve gümrük aşamalarında bilgilendirme**\n\n## Neden önemli?\nUluslararası taşımada en büyük maliyet gecikmedir. Evrakların eksiksiz hazırlanması ve rotanın doğru planlanması, yükünüzün sınırda beklemesini önler.\n\n[Uluslararası taşıma için teklif alın](/teklif-al)",
-      "seoTitle": "Uluslararası Taşımacılık | İhracat ve İthalat Lojistiği",
-      "seoDescription": "Avrupa, Orta Doğu, Kafkasya ve Orta Asya'ya uluslararası karayolu taşımacılığı. Evrak koordinasyonu ve sınır takibiyle uçtan uca hizmet."
     },
     {
       "slug": "parsiyel-tasimacilik",
@@ -151,15 +250,55 @@
     }
   ],
   "faqs": [
-    { "question": "Fiyat teklifi almak ücretli mi?", "answer": "Hayır. Teklif almak tamamen ücretsizdir ve hiçbir bağlayıcılığı yoktur. Formu doldurmanız veya bizi aramanız yeterli.", "category": "Genel" },
-    { "question": "Teklif ne kadar sürede gelir?", "answer": "Mesai saatleri içinde gelen taleplere genellikle 2 saat içinde dönüş yapıyoruz. Proje ve uluslararası taşımalarda rota etüdü gerektiğinde süre uzayabilir; bu durumda sizi bilgilendiririz.", "category": "Genel" },
-    { "question": "Fiyatı hangi bilgiler belirler?", "answer": "Çıkış ve varış noktası, yükün türü, ağırlığı ve hacmi, palet/koli sayısı, yükleme tarihi ve özel taşıma gereksinimleri (soğuk zincir, gabari dışı vb.) fiyatı belirleyen başlıca etkenlerdir.", "category": "Fiyatlandırma" },
-    { "question": "Komple yük ile parsiyel yük arasındaki fark nedir?", "answer": "Komple yükte (FTL) aracın tamamı sizin yükünüze ayrılır ve doğrudan teslim edilir. Parsiyel yükte (LTL) yükünüz aynı rotadaki başka yüklerle birleştirilir; yalnızca kullandığınız alan kadar ödersiniz.", "category": "Taşıma", "serviceSlug": "parsiyel-tasimacilik" },
-    { "question": "Yüküm sigortalı mı taşınıyor?", "answer": "Taşımalarımız için nakliyat sigortası seçenekleri sunuyoruz. Teminat kapsamı ve tutarı yükün değerine göre teklif aşamasında netleştirilir.", "category": "Güvence" },
-    { "question": "Sevkiyatımı nasıl takip edebilirim?", "answer": "Yükünüz yola çıktığında size bir takip kodu iletiyoruz. Sitemizdeki Kargo Takip sayfasına bu kodu girerek sevkiyatınızın güncel durumunu görebilirsiniz.", "category": "Takip" },
-    { "question": "Uluslararası taşımada gümrük işlemlerini siz mi yapıyorsunuz?", "answer": "Gümrük beyannamesi gümrük müşaviri tarafından verilir. Biz sizin veya anlaştığımız müşavirlerle evrak sürecini koordine eder, yükünüzün sınırda beklememesi için tüm belgelerin zamanında hazır olmasını takip ederiz.", "category": "Uluslararası", "serviceSlug": "uluslararasi-tasimacilik" },
-    { "question": "Hangi ödeme yöntemleriyle çalışıyorsunuz?", "answer": "Kurumsal müşterilerimizle fatura karşılığı havale/EFT ile çalışıyoruz. Düzenli sevkiyatlarda vadeli çalışma koşulları ayrıca görüşülebilir.", "category": "Fiyatlandırma" },
-    { "question": "Gabari dışı yükleri taşıyor musunuz?", "answer": "Evet. Makine, ekipman ve ölçü sınırlarını aşan yükler için rota etüdü yapıyor, uygun araç ve izin süreçlerini planlıyoruz.", "category": "Taşıma", "serviceSlug": "proje-ve-agir-yuk-tasimaciligi" }
+    {
+      "question": "Fiyat teklifi almak ücretli mi?",
+      "answer": "Hayır. Teklif almak tamamen ücretsizdir ve hiçbir bağlayıcılığı yoktur. Formu doldurmanız veya bizi aramanız yeterli.",
+      "category": "Genel"
+    },
+    {
+      "question": "Teklif ne kadar sürede gelir?",
+      "answer": "7/24 çalışıyoruz; gelen taleplere genellikle kısa sürede dönüş yapıyoruz. Proje taşımalarında rota etüdü gerektiğinde süre uzayabilir; bu durumda sizi bilgilendiririz.",
+      "category": "Genel"
+    },
+    {
+      "question": "Hangi araç seçenekleriniz var?",
+      "answer": "Moto kurye, Doblo, Ford Custom (15 m³) ve Fiat Ducato (17 m³) araçlarımızla 5 m³'ten 17 m³'e kadar frigorifik (soğutmalı) ve standart kasa seçenekleri sunuyoruz.",
+      "category": "Taşıma",
+      "serviceSlug": "frigorifik-ve-standart-arac-hizmetleri"
+    },
+    {
+      "question": "Soğuk zincir gerektiren ürünleri taşıyor musunuz?",
+      "answer": "Evet. Gıda, sanal market siparişleri ve ilaç gibi ısıya duyarlı ürünleri frigorifik araçlarla kontrollü sıcaklıkta taşıyoruz.",
+      "category": "Taşıma",
+      "serviceSlug": "sehir-ici-ilac-tasimaciligi"
+    },
+    {
+      "question": "Fiyatı hangi bilgiler belirler?",
+      "answer": "Çıkış ve varış noktası, yükün türü, ağırlığı ve hacmi, palet/koli sayısı, yükleme tarihi ve özel taşıma gereksinimleri (soğuk zincir, gabari dışı vb.) fiyatı belirleyen başlıca etkenlerdir.",
+      "category": "Fiyatlandırma"
+    },
+    {
+      "question": "Komple yük ile parsiyel yük arasındaki fark nedir?",
+      "answer": "Komple yükte (FTL) aracın tamamı sizin yükünüze ayrılır ve doğrudan teslim edilir. Parsiyel yükte (LTL) yükünüz aynı rotadaki başka yüklerle birleştirilir; yalnızca kullandığınız alan kadar ödersiniz.",
+      "category": "Taşıma",
+      "serviceSlug": "parsiyel-tasimacilik"
+    },
+    {
+      "question": "Yüküm sigortalı mı taşınıyor?",
+      "answer": "Taşımalarımız için nakliyat sigortası seçenekleri sunuyoruz. Teminat kapsamı ve tutarı yükün değerine göre teklif aşamasında netleştirilir.",
+      "category": "Güvence"
+    },
+    {
+      "question": "Hangi ödeme yöntemleriyle çalışıyorsunuz?",
+      "answer": "Kurumsal müşterilerimizle fatura karşılığı havale/EFT ile çalışıyoruz. Düzenli sevkiyatlarda vadeli çalışma koşulları ayrıca görüşülebilir.",
+      "category": "Fiyatlandırma"
+    },
+    {
+      "question": "Gabari dışı yükleri taşıyor musunuz?",
+      "answer": "Evet. Makine, ekipman ve ölçü sınırlarını aşan yükler için rota etüdü yapıyor, uygun araç ve izin süreçlerini planlıyoruz.",
+      "category": "Taşıma",
+      "serviceSlug": "proje-ve-agir-yuk-tasimaciligi"
+    }
   ],
   "pages": [
     {
@@ -167,9 +306,9 @@
       "title": "Hakkımızda",
       "subtitle": "Yükünüzü kendi yükümüz gibi taşırız.",
       "showInFooter": true,
-      "body": "## Biz kimiz?\nKTL Lojistik; yurt içi ve uluslararası karayolu taşımacılığı, parsiyel ve komple yük, depolama ve proje taşımacılığı alanlarında işletmelere uçtan uca lojistik çözümleri sunan bir lojistik firmasıdır.\n\n## Misyonumuz\nMüşterilerimizin yüklerini doğru araçla, doğru rotada ve söz verdiğimiz zamanda; şeffaf fiyat ve kesintisiz iletişimle teslim etmek.\n\n## Vizyonumuz\nTürkiye'den dünyaya uzanan rotalarda, güvenilirliği ve hizmet kalitesiyle ilk akla gelen lojistik markalarından biri olmak.\n\n## Değerlerimiz\n- **Güven:** Söz verdiğimizi yaparız.\n- **Şeffaflık:** Teklifte ne yazıyorsa faturada o yazar.\n- **Sorumluluk:** Her sevkiyatın bir sahibi vardır.\n- **Çözüm odaklılık:** Sorunu değil, çözümü konuşuruz.",
+      "body": "## Biz kimiz?\nKTL Lojistik; sanal market lojistiği, şehir içi ilaç taşımacılığı, moto kurye, frigorifik ve standart araç hizmetleri ile yurt içi karayolu, parsiyel, depolama ve proje taşımacılığı alanlarında işletmelere uçtan uca lojistik çözümleri sunan bir lojistik firmasıdır.\n\n## Misyonumuz\nMüşterilerimizin yüklerini doğru araçla, doğru rotada ve söz verdiğimiz zamanda; şeffaf fiyat ve kesintisiz iletişimle teslim etmek.\n\n## Vizyonumuz\nŞehir içi ve yurt içi lojistikte, güvenilirliği ve hizmet kalitesiyle ilk akla gelen lojistik markalarından biri olmak.\n\n## Değerlerimiz\n- **Güven:** Söz verdiğimizi yaparız.\n- **Şeffaflık:** Teklifte ne yazıyorsa faturada o yazar.\n- **Sorumluluk:** Her sevkiyatın bir sahibi vardır.\n- **Çözüm odaklılık:** Sorunu değil, çözümü konuşuruz.",
       "seoTitle": "Hakkımızda",
-      "seoDescription": "KTL Lojistik; yurt içi ve uluslararası taşımacılık, depolama ve proje taşımacılığında güvenilir, şeffaf ve zamanında hizmet sunar."
+      "seoDescription": "KTL Lojistik; moto kurye, sanal market ve ilaç lojistiği, frigorifik araç ve yurt içi taşımacılıkta güvenilir çözüm ortağınız."
     },
     {
       "slug": "kvkk-aydinlatma-metni",
@@ -203,24 +342,13 @@
       "seoDescription": "Parsiyel (LTL) ve komple yük (FTL) taşımacılığı arasındaki farklar, avantajlar ve yükünüz için doğru modeli seçmenizi sağlayacak 4 kritik soru."
     },
     {
-      "slug": "incoterms-teslim-sekilleri-rehberi",
-      "title": "Uluslararası taşımada teslim şekilleri (Incoterms) rehberi",
-      "excerpt": "EXW, FCA, FOB, CIF, DAP ve DDP ne anlama geliyor? Masraf ve riskin alıcıya hangi noktada geçtiğini sade bir dille anlattık.",
-      "tags": "uluslararası, incoterms, ihracat",
-      "author": "KTL Lojistik",
-      "daysAgo": 14,
-      "body": "Uluslararası ticarette alıcı ile satıcı arasındaki en sık anlaşmazlık konusu, **taşıma masraflarını ve riski kimin, hangi noktaya kadar üstlendiğidir.** Milletlerarası Ticaret Odası'nın (ICC) yayımladığı **Incoterms® 2020** kuralları bu soruyu standart kısaltmalarla cevaplar.\n\n## En sık kullanılan teslim şekilleri\n- **EXW (Ex Works – İş yerinde teslim):** Satıcı malı kendi tesisinde hazır eder. Yükleme dahil tüm taşıma masrafı ve risk alıcıdadır.\n- **FCA (Free Carrier – Taşıyıcıya teslim):** Satıcı, ihracat gümrük işlemlerini yaparak malı alıcının belirlediği taşıyıcıya teslim eder.\n- **FOB (Free On Board – Gemide teslim):** Yalnızca deniz yolunda kullanılır. Risk, mal gemiye yüklendiğinde alıcıya geçer.\n- **CIF (Cost, Insurance and Freight – Masraflar, sigorta ve navlun):** Deniz yolunda kullanılır. Satıcı navlun ve sigortayı varış limanına kadar öder; ancak risk, mal gemiye yüklendiğinde alıcıya geçer.\n- **DAP (Delivered At Place – Belirlenen yerde teslim):** Satıcı malı, varış ülkesinde belirlenen yere kadar taşır. İthalat vergileri ve gümrük işlemleri alıcıya aittir.\n- **DDP (Delivered Duty Paid – Gümrük vergisi ödenmiş teslim):** Satıcı, ithalat vergileri dahil tüm masrafları üstlenir. Satıcı için en kapsamlı yükümlülüktür.\n\n## Karayolu taşımada dikkat\nFOB ve CIF yalnızca deniz ve iç su yolu taşımacılığı için tasarlanmıştır. Karayolu ile yapılan ihracatta **FCA, DAP veya DDP** gibi her taşıma moduna uygun kurallar tercih edilmelidir.\n\n## Doğru teslim şeklini seçmek\nTeslim şekli; teklif fiyatınızı, sigorta ihtiyacınızı ve gümrük sorumluluğunuzu doğrudan belirler. Sözleşme öncesinde lojistik ve gümrük danışmanınızla birlikte değerlendirmeniz önerilir.\n\n[Uluslararası taşıma için teklif alın](/teklif-al)",
-      "seoTitle": "Incoterms 2020 Rehberi: EXW, FCA, FOB, CIF, DAP, DDP",
-      "seoDescription": "Uluslararası taşımada teslim şekilleri (Incoterms 2020) nedir? EXW, FCA, FOB, CIF, DAP ve DDP'de masraf ve riskin alıcıya geçtiği noktalar."
-    },
-    {
       "slug": "sevkiyat-oncesi-kontrol-listesi",
       "title": "Sevkiyat öncesi kontrol listesi: yükünüzü taşımaya hazırlamak",
       "excerpt": "Paketlemeden evrağa, yükleme saatinden iletişim bilgisine kadar; sorunsuz bir sevkiyat için yola çıkmadan önce kontrol etmeniz gereken 8 madde.",
       "tags": "paketleme, evrak, ipucu",
       "author": "KTL Lojistik",
       "daysAgo": 25,
-      "body": "Taşımada yaşanan gecikme ve hasarların büyük bölümü, yük daha araca binmeden önlenebilir. Sevkiyat öncesinde bu listeyi kontrol etmenizi öneriyoruz.\n\n## Yük ve paketleme\n1. **Doğru ambalaj:** Yükün türüne uygun koli, palet ve dolgu malzemesi kullanın.\n2. **Paletleme ve streç:** Paletli yüklerde yükün palet dışına taşmamasına ve sağlam streçlenmesine dikkat edin.\n3. **Etiketleme:** Her koli veya palette alıcı bilgisi ve gerekiyorsa \"kırılır\", \"bu taraf yukarı\" uyarıları bulunsun.\n4. **Ölçü ve ağırlık:** Teklifte bildirdiğiniz ölçü ve ağırlığın gerçek yükle uyumlu olduğunu kontrol edin.\n\n## Evrak ve iletişim\n5. **Sevk irsaliyesi ve fatura:** Yükle birlikte gitmesi gereken belgeleri hazır edin.\n6. **Uluslararası yükler:** CMR, ticari fatura, paketleme listesi ve gerekiyorsa menşe belgesini önceden tamamlayın.\n7. **Yükleme saati:** Yükleme noktasında forklift veya personel ihtiyacını önceden planlayın.\n8. **İletişim bilgisi:** Yükleme ve teslim noktalarında ulaşılabilecek yetkili kişinin telefonunu paylaşın.\n\nBu adımlar hem süreyi kısaltır hem de olası ek maliyetlerin önüne geçer.\n\n[Sevkiyatınızı planlayalım](/teklif-al)",
+      "body": "Taşımada yaşanan gecikme ve hasarların büyük bölümü, yük daha araca binmeden önlenebilir. Sevkiyat öncesinde bu listeyi kontrol etmenizi öneriyoruz.\n\n## Yük ve paketleme\n1. **Doğru ambalaj:** Yükün türüne uygun koli, palet ve dolgu malzemesi kullanın.\n2. **Paletleme ve streç:** Paletli yüklerde yükün palet dışına taşmamasına ve sağlam streçlenmesine dikkat edin.\n3. **Etiketleme:** Her koli veya palette alıcı bilgisi ve gerekiyorsa \"kırılır\", \"bu taraf yukarı\" uyarıları bulunsun.\n4. **Ölçü ve ağırlık:** Teklifte bildirdiğiniz ölçü ve ağırlığın gerçek yükle uyumlu olduğunu kontrol edin.\n\n## Evrak ve iletişim\n5. **Sevk irsaliyesi ve fatura:** Yükle birlikte gitmesi gereken belgeleri hazır edin.\n6. **Özel yükler:** Soğuk zincir, ilaç veya kırılabilir ürünlerde ısı ve taşıma koşullarını teklif aşamasında belirtin.\n7. **Yükleme saati:** Yükleme noktasında forklift veya personel ihtiyacını önceden planlayın.\n8. **İletişim bilgisi:** Yükleme ve teslim noktalarında ulaşılabilecek yetkili kişinin telefonunu paylaşın.\n\nBu adımlar hem süreyi kısaltır hem de olası ek maliyetlerin önüne geçer.\n\n[Sevkiyatınızı planlayalım](/teklif-al)",
       "seoTitle": "Sevkiyat Öncesi Kontrol Listesi: Paketleme ve Evrak",
       "seoDescription": "Sorunsuz bir sevkiyat için yola çıkmadan önce kontrol etmeniz gereken 8 madde: paketleme, etiketleme, evrak ve yükleme planlaması."
     }

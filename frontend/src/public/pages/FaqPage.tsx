@@ -13,7 +13,7 @@ import { Loading } from './NotFoundPage'
 export default function FaqPage() {
   const site = useSite()
   const { data, loading } = usePublic<Faq[]>('/public/faqs')
-  useSeo('Sıkça Sorulan Sorular', `${site.name} hakkında merak edilenler: fiyatlandırma, sigorta, takip, uluslararası taşıma ve daha fazlası.`)
+  useSeo('Sıkça Sorulan Sorular', `${site.name} hakkında merak edilenler: fiyatlandırma, sigorta, araç seçenekleri, soğuk zincir ve daha fazlası.`)
   const [cat, setCat] = useState<string | null>(null)
   const cats = useMemo(() => [...new Set((data ?? []).map((f) => f.category).filter(Boolean))] as string[], [data])
   const list = (data ?? []).filter((f) => !cat || f.category === cat)

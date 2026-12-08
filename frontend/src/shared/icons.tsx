@@ -9,6 +9,10 @@ import Flight from '@mui/icons-material/Flight'
 import GpsFixed from '@mui/icons-material/GpsFixed'
 import Handshake from '@mui/icons-material/Handshake'
 import Hub from '@mui/icons-material/Hub'
+import LocalGroceryStore from '@mui/icons-material/LocalGroceryStore'
+import LocalPharmacy from '@mui/icons-material/LocalPharmacy'
+import TwoWheeler from '@mui/icons-material/TwoWheeler'
+import AirportShuttle from '@mui/icons-material/AirportShuttle'
 import Inventory from '@mui/icons-material/Inventory'
 import Inventory2 from '@mui/icons-material/Inventory2'
 import LocalShipping from '@mui/icons-material/LocalShipping'
@@ -32,8 +36,12 @@ import type { ComponentType } from 'react'
 /** Panelden seçilebilen simgeler (ad → bileşen). Sunucu yalnız adı saklar. */
 export const ICONS: Record<string, { label: string; C: ComponentType<SvgIconProps> }> = {
   LocalShipping: { label: 'Tır / Kamyon', C: LocalShipping },
-  Public: { label: 'Dünya / Uluslararası', C: Public },
+  Public: { label: 'Dünya / Ağ', C: Public },
   Inventory2: { label: 'Koli / Parsiyel', C: Inventory2 },
+  TwoWheeler: { label: 'Moto kurye', C: TwoWheeler },
+  AirportShuttle: { label: 'Panelvan / Kamyonet', C: AirportShuttle },
+  LocalGroceryStore: { label: 'Market', C: LocalGroceryStore },
+  LocalPharmacy: { label: 'İlaç / Eczane', C: LocalPharmacy },
   Inventory: { label: 'Stok', C: Inventory },
   Warehouse: { label: 'Depo', C: Warehouse },
   PrecisionManufacturing: { label: 'Makine / Proje', C: PrecisionManufacturing },

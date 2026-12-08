@@ -2,6 +2,7 @@ import ArrowBack from '@mui/icons-material/ArrowBack'
 import ArrowForward from '@mui/icons-material/ArrowForward'
 import CheckCircle from '@mui/icons-material/CheckCircle'
 import Lock from '@mui/icons-material/Lock'
+import MailOutline from '@mui/icons-material/MailOutline'
 import WhatsApp from '@mui/icons-material/WhatsApp'
 import { Alert, Box, Button, Checkbox, FormControlLabel, Grid, LinearProgress, MenuItem, Stack, TextField, Typography } from '@mui/material'
 import { useMemo, useRef, useState, type FormEvent } from 'react'
@@ -52,12 +53,42 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [done, setDone] = useState(false)
+  const [done, setDone] = useState<false | 'mail' | 'wa'>(false)
   const set = (k: keyof Values) => (e: { target: { value: string; checked?: boolean } }) =>
     setV((s) => ({ ...s, [k]: typeof s[k] === 'boolean' ? !!e.target.checked : e.target.value }))
   const services = useMemo(() => [...site.services.map((s) => s.title), 'Diğer / emin değilim'], [site.services])
   const kvkk = site.get('legal.kvkkPageSlug', 'kvkk-aydinlatma-metni')
   const isContact = variant === 'contact'
+  const waNumber = site.get('contact.whatsapp')
+
+  const payload = (via: 'mail' | 'wa') => ({
+    type: isContact ? 'Contact' : type,
+    ...v,
+    message: via === 'wa' ? `[WhatsApp ile gönderildi] ${v.message}`.trim() : v.message,
+    shipDate: v.shipDate || null,
+    elapsedMs: Date.now() - started.current,
+    ...attribution(),
+  })
+
+  /** Form bilgilerini okunur bir WhatsApp mesajına çevirir. */
+  function waText() {
+    const rows: [string, string][] = [
+      ['Hizmet', v.serviceName], ['Yük türü', v.cargoType], ['Ağırlık / hacim', v.weight], ['Nereden', v.origin], ['Nereye', v.destination],
+      ['Yükleme tarihi', v.shipDate], ['Ad Soyad', v.fullName], ['Firma', v.company], ['Telefon', v.phone], ['E-posta', v.email], ['Not', v.message],
+    ]
+    const head = isContact ? 'Merhaba, web sitenizden yazıyorum.' : 'Merhaba, web sitenizden fiyat teklifi almak istiyorum.'
+    return [head, '', ...rows.filter(([, x]) => x.trim()).map(([k, x]) => `*${k}:* ${x.trim()}`)].join('\n')
+  }
+
+  /** WhatsApp ile gönder: sohbet hemen açılır (açılır pencere engellenmesin diye tıklama anında), talep panele de kaydedilir. */
+  function sendWhatsApp() {
+    if (!validate(['fullName', 'phone', 'email', 'consent', 'origin', 'message'])) return
+    window.open(waHref(waNumber, waText())!, '_blank', 'noopener')
+    api.post('/public/leads', payload('wa')).catch(() => {})
+    trackConversion('generate_lead', { lead_type: isContact ? 'contact' : 'quote', service: v.serviceName, channel: 'whatsapp' })
+    setDone('wa')
+    onDone?.()
+  }
 
   function validate(fields: (keyof Values)[]) {
     const e: Record<string, string> = {}
@@ -80,15 +111,9 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
     setBusy(true)
     setError(null)
     try {
-      await api.post('/public/leads', {
-        type: isContact ? 'Contact' : type,
-        ...v,
-        shipDate: v.shipDate || null,
-        elapsedMs: Date.now() - started.current,
-        ...attribution(),
-      })
-      trackConversion('generate_lead', { lead_type: isContact ? 'contact' : 'quote', service: v.serviceName })
-      setDone(true)
+      await api.post('/public/leads', payload('mail'))
+      trackConversion('generate_lead', { lead_type: isContact ? 'contact' : 'quote', service: v.serviceName, channel: 'email' })
+      setDone('mail')
       onDone?.()
     } catch (err) {
       const ae = err as ApiError
@@ -107,18 +132,20 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
           Teşekkürler, {v.fullName.split(' ')[0]}!
         </Typography>
         <Typography sx={{ mt: 1, color: 'text.secondary', maxWidth: 420, mx: 'auto' }}>
-          {site.get('quote.successText', 'Talebiniz bize ulaştı. En kısa sürede dönüş yapacağız.')}
+          {done === 'wa'
+            ? 'WhatsApp sohbeti açıldı; mesajı göndermeniz yeterli. Talebiniz kayıt altına alındı, en kısa sürede dönüş yapacağız.'
+            : site.get('quote.successText', 'Talebiniz bize ulaştı. En kısa sürede dönüş yapacağız.')}
         </Typography>
-        {site.get('contact.whatsapp') && (
+        {waNumber && (
           <Button
             sx={{ mt: 3 }}
             variant="outlined"
             startIcon={<WhatsApp />}
-            href={waHref(site.get('contact.whatsapp'), `Merhaba, web sitenizden ${isContact ? 'mesaj' : 'teklif talebi'} gönderdim. Adım: ${v.fullName}`)!}
+            href={done === 'wa' ? waHref(waNumber, waText())! : waHref(waNumber, `Merhaba, web sitenizden ${isContact ? 'mesaj' : 'teklif talebi'} gönderdim. Adım: ${v.fullName}`)!}
             target="_blank"
             rel="noopener"
           >
-            WhatsApp'tan hızlandırın
+            {done === 'wa' ? 'WhatsApp açılmadıysa tıklayın' : "WhatsApp'tan hızlandırın"}
           </Button>
         )}
       </Box>
@@ -181,10 +208,27 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
     </Box>
   )
 
+  // İki gönderim yolu: e-posta (talep sunucuya kaydedilir, ekibe e-posta bildirimi gider) ve WhatsApp (hazır mesajla sohbet açılır).
   const submitButton = (label: string) => (
-    <Button type="submit" variant="contained" size="large" disabled={busy} endIcon={<ArrowForward />} fullWidth={variant !== 'full'}>
-      {busy ? 'Gönderiliyor…' : label}
-    </Button>
+    <Stack direction={{ xs: 'column', sm: variant === 'full' ? 'row' : 'column' }} spacing={1.25} sx={{ width: variant === 'full' ? 'auto' : '100%' }}>
+      <Button type="submit" variant="contained" size="large" disabled={busy} startIcon={<MailOutline />} fullWidth={variant !== 'full'}>
+        {busy ? 'Gönderiliyor…' : label}
+      </Button>
+      {waNumber && (
+        <Button
+          type="button"
+          variant="contained"
+          size="large"
+          disabled={busy}
+          onClick={sendWhatsApp}
+          startIcon={<WhatsApp />}
+          fullWidth={variant !== 'full'}
+          sx={{ bgcolor: '#1F8F4E', color: '#fff', backgroundImage: 'none', '&:hover': { bgcolor: '#187A42', backgroundImage: 'none' } }}
+        >
+          WhatsApp ile Gönder
+        </Button>
+      )}
+    </Stack>
   )
 
   if (variant === 'compact' || isContact)
@@ -212,7 +256,7 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
           )}
         </Stack>
         {consents}
-        <Box sx={{ mt: 2 }}>{submitButton(isContact ? 'Mesajı Gönder' : 'Ücretsiz Teklif İste')}</Box>
+        <Box sx={{ mt: 2 }}>{submitButton('E-posta ile Gönder')}</Box>
         <Typography variant="caption" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 1.5, color: 'text.secondary' }}>
           <Lock sx={{ fontSize: 14 }} /> Bilgileriniz yalnızca teklif için kullanılır.
         </Typography>
@@ -266,7 +310,7 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
         </>
       )}
 
-      <Stack direction="row" spacing={2} sx={{ mt: 3, justifyContent: 'space-between' }}>
+      <Stack direction="row" spacing={2} sx={{ mt: 3, justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <Button onClick={() => setStep((s) => s - 1)} disabled={step === 0} startIcon={<ArrowBack />} color="inherit">
           Geri
         </Button>
@@ -275,7 +319,7 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
             Devam
           </Button>
         ) : (
-          submitButton('Teklifimi Gönder')
+          submitButton('E-posta ile Gönder')
         )}
       </Stack>
     </Box>

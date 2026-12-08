@@ -1,10 +1,9 @@
 import ArrowForward from '@mui/icons-material/ArrowForward'
 import CheckCircle from '@mui/icons-material/CheckCircle'
 import FormatQuote from '@mui/icons-material/FormatQuote'
-import GpsFixed from '@mui/icons-material/GpsFixed'
 import Phone from '@mui/icons-material/Phone'
 import Star from '@mui/icons-material/Star'
-import { Box, Button, Container, Grid, InputAdornment, MenuItem, Paper, Stack, TextField, Typography } from '@mui/material'
+import { Box, Button, Container, Grid, MenuItem, Paper, Stack, TextField, Typography } from '@mui/material'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router-dom'
 import { mediaUrl } from '../../api/client'
@@ -168,8 +167,8 @@ export default function HomePage() {
           <Grid container spacing={{ xs: 5, md: 8 }}>
             <Grid size={{ xs: 12, md: 4.5 }}>
               <Heading overline="Farkımız" title={g('home.featuresTitle', 'Neden biz?')} text={g('home.featuresText')} dark />
-              <Box sx={{ display: { xs: 'none', md: 'block' }, position: 'relative', borderRadius: 3, overflow: 'hidden', mt: -2 }}>
-                <Box component="img" src={IMG.why} alt="" loading="lazy" sx={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', display: 'block' }} />
+              <Box sx={{ position: 'relative', borderRadius: 3, overflow: 'hidden', mt: -2 }}>
+                <FleetRotator images={IMG.fleet} alt="KTL Lojistik araç filosu" />
                 <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 40%, rgba(23,25,28,.85))' }} />
                 <Button component={RouterLink} to="/teklif-al" variant="contained" sx={{ position: 'absolute', left: 20, bottom: 20 }} endIcon={<ArrowForward />}>
                   Teklif alın
@@ -377,7 +376,7 @@ function Hero({ slides }: { slides: HeroSlide[] }) {
   }, [list.length])
   const cur = i % list.length
   const s = list[cur]
-  const trust = ['Sigortalı taşıma', 'Anlık sevkiyat takibi', 'Şeffaf fiyat']
+  const trust = ['7/24 hizmet', 'Frigorifik ve standart araç', 'Şeffaf fiyat']
 
   return (
     <Box component="section" aria-label="Öne çıkan" sx={{ position: 'relative', minHeight: { md: 'min(100vh, 900px)' }, display: 'flex', alignItems: 'center', pt: { xs: 15, md: 20 }, pb: { xs: 10, md: 16 }, overflow: 'hidden', bgcolor: brand.ink, color: brand.onDark }}>
@@ -463,78 +462,70 @@ function CtaButton({ to, label, primary }: { to: string; label: string; primary?
   )
 }
 
-/** Hero'daki beyaz kart: teklif başlat veya takip kodu sorgula (iki ana dönüşüm yolu ilk ekranda). */
+/** Hero'daki beyaz kart: ilk ekranda ücretsiz teklif başlatır (hizmet + güzergâh → teklif sayfası). */
 function QuickPanel() {
   const site = useSite()
   const nav = useNavigate()
-  const [tab, setTab] = useState<'quote' | 'track'>('quote')
   const [service, setService] = useState('')
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
-  const [code, setCode] = useState('')
   const go = (e: FormEvent) => {
     e.preventDefault()
-    if (tab === 'track') nav(`/kargo-takip?kod=${encodeURIComponent(code.trim())}`)
-    else nav(`/teklif-al?${new URLSearchParams({ hizmet: service, nereden: from, nereye: to })}`)
+    nav(`/teklif-al?${new URLSearchParams({ hizmet: service, nereden: from, nereye: to })}`)
   }
   return (
     <Paper component="form" onSubmit={go} elevation={0} sx={{ borderRadius: 3, overflow: 'hidden', boxShadow: '0 40px 80px rgba(0,0,0,.4)', color: brand.heading }}>
-      <Stack direction="row" role="tablist">
-        {(['quote', 'track'] as const).map((t) => (
-          <Box
-            key={t}
-            component="button"
-            type="button"
-            role="tab"
-            aria-selected={tab === t}
-            onClick={() => setTab(t)}
-            sx={{ flex: 1, border: 0, cursor: 'pointer', py: 2, fontFamily: 'Lexend', fontSize: 15.5, fontWeight: 500, color: tab === t ? brand.heading : brand.muted, bgcolor: tab === t ? '#fff' : brand.bg, borderBottom: `3px solid ${tab === t ? brand.gold : 'transparent'}`, transition: 'all .2s' }}
-          >
-            {t === 'quote' ? 'Hızlı Teklif' : 'Kargo Takip'}
-          </Box>
-        ))}
+      <Box sx={{ height: 4, background: brand.goldButton }} />
+      <Stack spacing={2} sx={{ p: { xs: 3, md: 4 } }}>
+        <Box>
+          <Typography variant="overline" sx={{ color: brand.goldDeep, lineHeight: 1.6 }}>
+            Ücretsiz teklif al
+          </Typography>
+          <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '1.25rem' }}>Yükünüz için fiyat alın</Typography>
+        </Box>
+        <TextField select label="Hizmet" value={service} onChange={(e) => setService(e.target.value)}>
+          {site.services.map((s) => (
+            <MenuItem key={s.slug} value={s.title}>
+              {s.title}
+            </MenuItem>
+          ))}
+        </TextField>
+        <Stack direction="row" spacing={1.5}>
+          <TextField label="Nereden" value={from} onChange={(e) => setFrom(e.target.value)} />
+          <TextField label="Nereye" value={to} onChange={(e) => setTo(e.target.value)} />
+        </Stack>
+        <Button type="submit" variant="contained" size="large" endIcon={<ArrowForward />}>
+          Ücretsiz Teklif Al
+        </Button>
+        <Typography variant="body2" sx={{ color: brand.muted, textAlign: 'center' }}>
+          {site.get('quote.responseTime', 'Ücretsiz ve bağlayıcı değildir')}
+        </Typography>
       </Stack>
-      <Box sx={{ p: { xs: 3, md: 4 } }}>
-        {tab === 'quote' ? (
-          <Stack spacing={2}>
-            <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '1.25rem' }}>Yükünüz için fiyat alın</Typography>
-            <TextField select label="Hizmet" value={service} onChange={(e) => setService(e.target.value)}>
-              {site.services.map((s) => (
-                <MenuItem key={s.slug} value={s.title}>
-                  {s.title}
-                </MenuItem>
-              ))}
-            </TextField>
-            <Stack direction="row" spacing={1.5}>
-              <TextField label="Nereden" value={from} onChange={(e) => setFrom(e.target.value)} />
-              <TextField label="Nereye" value={to} onChange={(e) => setTo(e.target.value)} />
-            </Stack>
-            <Button type="submit" variant="contained" size="large" endIcon={<ArrowForward />}>
-              Devam et
-            </Button>
-            <Typography variant="body2" sx={{ color: brand.muted, textAlign: 'center' }}>
-              {site.get('quote.responseTime', 'Ücretsiz ve bağlayıcı değildir')}
-            </Typography>
-          </Stack>
-        ) : (
-          <Stack spacing={2}>
-            <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '1.25rem' }}>Sevkiyatınız nerede?</Typography>
-            <TextField
-              label="Takip kodu"
-              placeholder="ör. KTLAB12CD34"
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              slotProps={{ input: { startAdornment: <InputAdornment position="start"><GpsFixed sx={{ color: brand.goldDeep }} /></InputAdornment> } }}
-            />
-            <Button type="submit" variant="contained" size="large" disabled={code.trim().length < 6}>
-              Sorgula
-            </Button>
-            <Typography variant="body2" sx={{ color: brand.muted, textAlign: 'center' }}>
-              Takip kodu sevkiyat başladığında size iletilir.
-            </Typography>
-          </Stack>
-        )}
-      </Box>
     </Paper>
+  )
+}
+
+/** Araç fotoğrafları 2 saniyede bir yumuşak geçişle değişir (hareket azaltma tercihinde sabit kalır). */
+function FleetRotator({ images, alt }: { images: string[]; alt: string }) {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (images.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setI((x) => (x + 1) % images.length), 2000)
+    return () => clearInterval(t)
+  }, [images.length])
+  return (
+    <>
+      {images.map((src, k) => (
+        <Box
+          key={src}
+          component="img"
+          src={src}
+          alt={k === i ? alt : ''}
+          aria-hidden={k !== i}
+          loading="lazy"
+          sx={{ position: k ? 'absolute' : 'relative', inset: 0, width: '100%', height: '100%', aspectRatio: '4/3', objectFit: 'cover', display: 'block', opacity: k === i ? 1 : 0, transition: 'opacity .6s ease' }}
+        />
+      ))}
+    </>
   )
 }

@@ -208,7 +208,7 @@ public class SeoRenderer(IWebHostEnvironment env, IMemoryCache cache)
                     var faqs = await pub.FaqsAsync(ct);
                     var body = new StringBuilder("<h1>Sıkça Sorulan Sorular</h1>");
                     AppendFaqs(body, faqs, heading: false);
-                    return Ok(c, "Sıkça Sorulan Sorular", $"{c.Name} hakkında merak edilenler: fiyatlandırma, sigorta, takip, uluslararası taşıma ve daha fazlası.",
+                    return Ok(c, "Sıkça Sorulan Sorular", $"{c.Name} hakkında merak edilenler: fiyatlandırma, sigorta, araç seçenekleri, soğuk zincir ve daha fazlası.",
                         null, body.ToString(), faqs, [OrgLd(c), Breadcrumb(c, ("SSS", "/sss")), FaqLd(faqs)]);
                 }
                 case ["teklif-al"]:
