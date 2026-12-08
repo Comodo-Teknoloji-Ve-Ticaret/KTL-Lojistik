@@ -605,3 +605,44 @@ END;
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+IF NOT EXISTS (
+    SELECT * FROM [ktl___EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208205848_DataProtectionKeyXmlMax'
+)
+BEGIN
+    DECLARE @var nvarchar(max);
+    SELECT @var = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[ktl_data_protection_keys]') AND [c].[name] = N'Xml');
+    IF @var IS NOT NULL EXEC(N'ALTER TABLE [ktl_data_protection_keys] DROP CONSTRAINT ' + @var + ';');
+    ALTER TABLE [ktl_data_protection_keys] ALTER COLUMN [Xml] nvarchar(max) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [ktl___EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208205848_DataProtectionKeyXmlMax'
+)
+BEGIN
+    DECLARE @var1 nvarchar(max);
+    SELECT @var1 = QUOTENAME([d].[name])
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[ktl_data_protection_keys]') AND [c].[name] = N'FriendlyName');
+    IF @var1 IS NOT NULL EXEC(N'ALTER TABLE [ktl_data_protection_keys] DROP CONSTRAINT ' + @var1 + ';');
+    ALTER TABLE [ktl_data_protection_keys] ALTER COLUMN [FriendlyName] nvarchar(max) NULL;
+END;
+
+IF NOT EXISTS (
+    SELECT * FROM [ktl___EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261208205848_DataProtectionKeyXmlMax'
+)
+BEGIN
+    INSERT INTO [ktl___EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261208205848_DataProtectionKeyXmlMax', N'10.0.14');
+END;
+
+COMMIT;
+GO
+

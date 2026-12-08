@@ -19,7 +19,11 @@ public static class Endpoints
         MapAdmin(api.MapGroup("/admin"));
 
         // Görseller: kimliği değişmeyen dosyalar → 1 yıl tarayıcı önbelleği.
-        app.MapGet("/media/{id:guid}", async (Guid id, AppDbContext db, HttpContext http, CancellationToken ct) =>
+        // Asıl adres /api/media (ön yüz ayrı barındırıldığında da backend'e düşer); /media eski bağlantılar için.
+        app.MapGet("/api/media/{id:guid}", Media).AllowAnonymous().CacheOutput("media");
+        app.MapGet("/media/{id:guid}", Media).AllowAnonymous().CacheOutput("media");
+
+        static async Task<IResult> Media(Guid id, AppDbContext db, HttpContext http, CancellationToken ct)
         {
             var m = await db.Media.AsNoTracking().Where(x => x.Id == id).Select(x => new { x.ContentType, x.Data, x.Sha256 }).FirstOrDefaultAsync(ct);
             if (m is null) return Results.NotFound();
@@ -28,7 +32,7 @@ public static class Endpoints
             http.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
             if (http.Request.Headers.IfNoneMatch == etag) return Results.StatusCode(304);
             return Results.Bytes(m.Data, m.ContentType);
-        }).AllowAnonymous().CacheOutput("media");
+        }
     }
 
     private static void MapAuth(RouteGroupBuilder api)

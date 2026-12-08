@@ -44,7 +44,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void OnModelCreating(ModelBuilder b)
     {
-        b.Entity<DataProtectionKey>().ToTable(Prefix + "data_protection_keys");
+        b.Entity<DataProtectionKey>(e =>
+        {
+            e.ToTable(Prefix + "data_protection_keys");
+            // Anahtar XML'i ~1 KB'tır: genel 500 karakter sınırı burada geçerli olmamalı (SQL Server kesme hatası verir).
+            // 4000'den büyük uzunluk SQL Server'da nvarchar(max) olur; SQLite'ta da geçerlidir.
+            e.Property(x => x.Xml).HasMaxLength(100_000);
+            e.Property(x => x.FriendlyName).HasMaxLength(100_000);
+        });
 
         b.Entity<User>(e =>
         {

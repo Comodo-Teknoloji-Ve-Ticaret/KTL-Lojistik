@@ -41,6 +41,13 @@ cd backend && dotnet test
 4. Siteyi HTTPS ile açın, `/yonetim`'e girin, şifrenizi değiştirin, 2FA'yı açın.
 5. Panel → Site ayarları: **Site adresi (seo.siteUrl)**, telefon, adres, WhatsApp, Search Console doğrulama kodu. Ardından Google Search Console'a `https://alanadi/sitemap.xml` gönderin.
 
+### Ayrık kurulum (client kökte, backend /api'de)
+
+1. `./deploy/ayrik-yayinla.sh` → `deploy/publish/client/` site köküne, `deploy/publish/api/` `/api` klasörüne yüklenir.
+2. Kök `web.config`: `deploy/kok.web.config` (sayfa adresleri `index.html`'e; `robots.txt`, `sitemap.xml`, `llms.txt`, eski `/media/...` → `/api`).
+3. `/api/web.config`: `deploy/api.web.config.ornek`'i gerçek değerlerle sunucuda tutun. Plesk'te `/api` klasörünü uygulama olarak işaretlemek önerilir.
+4. Bu kurulumda sayfalar sunucuda üretilmez (SEO etiketleri JavaScript ile gelir); site haritası, robots.txt ve görseller çalışmaya devam eder.
+
 ## Yayından önce doldurulması gerekenler
 
 - İletişim bilgileri, adres ve koordinat (panel → Site ayarları).

@@ -67,7 +67,7 @@ public class PublicService(IAppDbContext db, TimeProvider time)
         var now = time.GetUtcNow().UtcDateTime;
         var post = await db.BlogPosts.AsNoTracking().FirstOrDefaultAsync(x => x.Slug == slug && x.IsActive && x.PublishedAt <= now, ct)
                    ?? throw new NotFoundException("Yazı bulunamadı.");
-        var related = await PostsQuery().Where(x => x.Id != post.Id).Take(3).ToListAsync(ct);
+        var related = await PostsQuery(exclude: post.Id).Take(3).ToListAsync(ct);
         return new PostPageDto(post, related);
     }
 
@@ -106,10 +106,13 @@ public class PublicService(IAppDbContext db, TimeProvider time)
         return r;
     }
 
-    private IQueryable<PostSummary> PostsQuery()
+    /// <summary>Filtreler Select'ten önce uygulanmalı: kayıt (record) kurucusuna dönüştürülmüş satır EF tarafından SQL'e çevrilemez.</summary>
+    private IQueryable<PostSummary> PostsQuery(Guid? exclude = null)
     {
         var now = time.GetUtcNow().UtcDateTime;
-        return db.BlogPosts.AsNoTracking().Where(p => p.IsActive && p.PublishedAt <= now).OrderByDescending(p => p.PublishedAt)
+        var q = db.BlogPosts.AsNoTracking().Where(p => p.IsActive && p.PublishedAt <= now);
+        if (exclude is { } id) q = q.Where(p => p.Id != id);
+        return q.OrderByDescending(p => p.PublishedAt)
             .Select(p => new PostSummary(p.Id, p.Slug, p.Title, p.Excerpt, p.CoverId, p.PublishedAt, p.Tags, p.Author));
     }
 

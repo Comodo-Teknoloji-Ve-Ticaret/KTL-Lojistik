@@ -107,6 +107,18 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(corsOrigins)
 
 var app = builder.Build();
 
+// Ön yüz ayrı barındırılıp backend sitenin /api klasöründe IIS uygulaması olarak çalıştığında IIS "/api"yi PathBase'e ayırır
+// (istek yolu "/public/site" gelir). Uç noktalar "/api/..." ile tanımlı olduğundan önek yola geri eklenir; dış adresler değişmez.
+app.Use((ctx, next) =>
+{
+    if (ctx.Request.PathBase.Equals("/api", StringComparison.OrdinalIgnoreCase))
+    {
+        ctx.Request.Path = "/api" + ctx.Request.Path;
+        ctx.Request.PathBase = PathString.Empty;
+    }
+    return next(ctx);
+});
+
 // Veritabanı: SQL Server'da migration, yerel SQLite'ta şema doğrudan oluşturulur. Ardından ilk veriler.
 using (var scope = app.Services.CreateScope())
 {

@@ -152,7 +152,7 @@ export function qs(params: Record<string, string | number | boolean | null | und
 export function mediaUrl(id: string | null | undefined): string | undefined {
   if (!id) return undefined
   if (DEMO) return demoMedia(id)
-  return `${BASE}/media/${id}`
+  return `${BASE}/api/media/${id}`
 }
 
 let demoMediaResolver: ((id: string) => string | undefined) | null = null

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AYRIK KURULUM — sitenin /api klasörü: .NET backend ("dotnet publish" çıktısıyla birlikte).
+  Plesk'te bu klasör tercihen bir uygulama (application) olarak işaretlenir; işaretlenmese de çalışacak şekilde ayarlıdır.
+  GERÇEK DEĞERLER YALNIZ SUNUCUDA durur, repoya girmez.
+-->
+<configuration>
+  <location path="." inheritInChildApplications="false">
+    <system.webServer>
+      <handlers><add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModuleV2" resourceType="Unspecified" /></handlers>
+      <aspNetCore processPath=".\KtlLojistik.Api.exe" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="inprocess">
+        <environmentVariables>
+          <environmentVariable name="ASPNETCORE_ENVIRONMENT" value="Production" />
+          <environmentVariable name="ConnectionStrings__Db" value="Server=...;Database=...;User Id=...;Password=...;Encrypt=True;TrustServerCertificate=True" />
+          <environmentVariable name="Jwt__Key" value="EN-AZ-48-KARAKTER-RASTGELE-DEGER" />
+          <environmentVariable name="Seed__AdminUser" value="admin" />
+          <environmentVariable name="Seed__AdminPassword" value="" />
+          <environmentVariable name="Smtp__Host" value="" />
+          <environmentVariable name="Smtp__User" value="" />
+          <environmentVariable name="Smtp__Password" value="" />
+          <environmentVariable name="Smtp__FromEmail" value="" />
+        </environmentVariables>
+      </aspNetCore>
+      <!-- API kendi hata yanıtlarını (JSON) döner: IIS/Plesk hata sayfaları üzerine yazmasın. -->
+      <httpErrors existingResponse="PassThrough" />
+      <!-- Kökteki yönlendirme kuralları ve başlıklar buraya geçmesin (backend kendi başlıklarını ekler). -->
+      <rewrite><rules><clear /></rules></rewrite>
+      <httpProtocol><customHeaders><clear /></customHeaders></httpProtocol>
+      <security><requestFiltering removeServerHeader="true"><requestLimits maxAllowedContentLength="10485760" /></requestFiltering></security>
+    </system.webServer>
+  </location>
+</configuration>

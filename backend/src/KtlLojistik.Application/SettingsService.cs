@@ -137,7 +137,7 @@ public class MediaService(IAppDbContext db, AccessGuard guard, IContentCache cac
 {
     public const long MaxBytes = 8 * 1024 * 1024;
 
-    public static MediaDto ToDto(MediaFile m) => new(m.Id, m.FileName, m.ContentType, m.Size, m.Width, m.Height, m.Alt, m.CreatedAt, $"/media/{m.Id}");
+    public static MediaDto ToDto(MediaFile m) => new(m.Id, m.FileName, m.ContentType, m.Size, m.Width, m.Height, m.Alt, m.CreatedAt, $"/api/media/{m.Id}");
 
     public async Task<Paged<MediaDto>> ListAsync(string? q, int? page, int? pageSize, CancellationToken ct)
     {
@@ -146,7 +146,7 @@ public class MediaService(IAppDbContext db, AccessGuard guard, IContentCache cac
         if (Text.Clean(q, 100) is { } term) query = query.Where(m => m.FileName.Contains(term) || (m.Alt != null && m.Alt.Contains(term)));
         var total = await query.CountAsync(ct);
         var items = await query.OrderByDescending(m => m.CreatedAt).Skip((p - 1) * size).Take(size)
-            .Select(m => new MediaDto(m.Id, m.FileName, m.ContentType, m.Size, m.Width, m.Height, m.Alt, m.CreatedAt, "/media/" + m.Id))
+            .Select(m => new MediaDto(m.Id, m.FileName, m.ContentType, m.Size, m.Width, m.Height, m.Alt, m.CreatedAt, "/api/media/" + m.Id))
             .ToListAsync(ct);
         return new Paged<MediaDto>(items, total, p, size);
     }
@@ -163,7 +163,7 @@ public class MediaService(IAppDbContext db, AccessGuard guard, IContentCache cac
         var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
 
         var dup = await db.Media.AsNoTracking().Where(m => m.Sha256 == hash)
-            .Select(m => new MediaDto(m.Id, m.FileName, m.ContentType, m.Size, m.Width, m.Height, m.Alt, m.CreatedAt, "/media/" + m.Id))
+            .Select(m => new MediaDto(m.Id, m.FileName, m.ContentType, m.Size, m.Width, m.Height, m.Alt, m.CreatedAt, "/api/media/" + m.Id))
             .FirstOrDefaultAsync(ct);
         if (dup is not null) return dup;
 

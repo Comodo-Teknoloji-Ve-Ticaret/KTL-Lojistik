@@ -68,6 +68,18 @@ public class ApiTests(Factory f) : IClassFixture<Factory>
     }
 
     [Fact]
+    public async Task Blog_post_detail_returns_post_and_related_posts()
+    {
+        var c = Client();
+        var posts = await c.GetFromJsonAsync<JsonObject>("/api/public/posts");
+        var slug = posts!["items"]!.AsArray()[0]!["slug"]!.GetValue<string>();
+        var r = await c.GetAsync($"/api/public/posts/{slug}");
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        var page = await r.Content.ReadFromJsonAsync<JsonObject>();
+        Assert.DoesNotContain(page!["related"]!.AsArray(), p => p!["slug"]!.GetValue<string>() == slug);
+    }
+
+    [Fact]
     public async Task Lead_requires_consent_and_contact()
     {
         var c = Client();
@@ -229,6 +241,34 @@ public class ApiTests(Factory f) : IClassFixture<Factory>
         var ok = await c.PostAsJsonAsync("/api/auth/login/2fa", new { challenge, code = TotpService.Compute(secret, step + 1) });
         Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await c.PostAsJsonAsync("/api/auth/login/2fa", new { challenge = "sahte", code = "123456" })).StatusCode);
+    }
+
+    [Fact]
+    public async Task Split_hosting_serves_seo_files_and_media_under_api()
+    {
+        var c = Client();
+        var robots = await c.GetStringAsync("/api/robots.txt");
+        Assert.Contains("Disallow: /api/admin/", robots);
+        Assert.DoesNotContain("Disallow: /api/\n", robots.Replace("\r", ""));
+        Assert.Contains("/hizmetler/parsiyel-tasimacilik", await c.GetStringAsync("/api/sitemap.xml"));
+        Assert.Contains("## Hizmetler", await c.GetStringAsync("/api/llms.txt"));
+        Assert.Equal(HttpStatusCode.NotFound, (await c.GetAsync($"/api/media/{Guid.NewGuid()}")).StatusCode);
+        // Herkese açık dosyalar arama motorlarından gizlenmez; panel/veri uç noktaları gizlenir.
+        Assert.False((await c.GetAsync("/api/sitemap.xml")).Headers.Contains("X-Robots-Tag"));
+        Assert.True((await c.GetAsync("/api/public/site")).Headers.Contains("X-Robots-Tag"));
+    }
+
+    [Fact]
+    public async Task Api_mounted_as_iis_sub_application_keeps_routes()
+    {
+        // IIS /api uygulamasında istek PathBase="/api", Path="/public/site" olarak gelir.
+        var ctx = await f.Server.SendAsync(h =>
+        {
+            h.Request.Method = "GET";
+            h.Request.PathBase = "/api";
+            h.Request.Path = "/public/site";
+        });
+        Assert.Equal(200, ctx.Response.StatusCode);
     }
 
     [Fact]

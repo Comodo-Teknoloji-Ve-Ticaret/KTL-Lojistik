@@ -81,7 +81,7 @@ public class SeoRenderer(IWebHostEnvironment env, IMemoryCache cache)
         public string S(string key, string fallback = "") => Site.Settings.GetValueOrDefault(key) is { Length: > 0 } v ? v : fallback;
         public string Name => S("company.name", "KTL Lojistik");
         public string Abs(string p) => BaseUrl + (p == "/" ? "" : p);
-        public string Media(Guid? id) => id is { } g ? $"{BaseUrl}/media/{g}" : "";
+        public string Media(Guid? id) => id is { } g ? $"{BaseUrl}/api/media/{g}" : "";
     }
 
     private record Result(int Status, string Head, string Body, object? Data);
@@ -419,9 +419,19 @@ public class SeoRenderer(IWebHostEnvironment env, IMemoryCache cache)
 /// <summary>sitemap.xml, robots.txt ve llms.txt (yapay zekâ motorları için özet).</summary>
 public static class SeoFiles
 {
+    /// <summary>
+    /// Kökte (site tamamen .NET'ten sunulduğunda) ve /api altında (ön yüz ayrı, statik barındırıldığında;
+    /// kökteki web.config bu adreslere yönlendirir) aynı dosyalar.
+    /// </summary>
     public static void MapSeoFiles(this WebApplication app)
     {
-        app.MapGet("/sitemap.xml", async (HttpContext http, PublicService pub, CancellationToken ct) =>
+        MapSeoFilesAt(app, "");
+        MapSeoFilesAt(app, "/api");
+    }
+
+    private static void MapSeoFilesAt(WebApplication app, string prefix)
+    {
+        app.MapGet(prefix + "/sitemap.xml", async (HttpContext http, PublicService pub, CancellationToken ct) =>
         {
             var site = await pub.SiteAsync(ct);
             var baseUrl = SeoRenderer.BaseUrl(http, site);
@@ -444,12 +454,14 @@ public static class SeoFiles
             return Results.Text(sb.ToString().Replace("encoding=\"utf-16\"", "encoding=\"utf-8\""), "application/xml; charset=utf-8");
         }).AllowAnonymous().CacheOutput("public");
 
-        app.MapGet("/robots.txt", async (HttpContext http, PublicService pub, CancellationToken ct) =>
+        app.MapGet(prefix + "/robots.txt", async (HttpContext http, PublicService pub, CancellationToken ct) =>
         {
             var site = await pub.SiteAsync(ct);
             var baseUrl = SeoRenderer.BaseUrl(http, site);
             var sb = new StringBuilder();
-            sb.AppendLine("User-agent: *").AppendLine("Allow: /").AppendLine("Disallow: /yonetim").AppendLine("Disallow: /api/").AppendLine();
+            // /api'nin tamamı değil: görseller (/api/media) ve site haritası (/api/sitemap.xml) taranabilir kalmalı.
+            sb.AppendLine("User-agent: *").AppendLine("Allow: /").AppendLine("Disallow: /yonetim")
+                .AppendLine("Disallow: /api/admin/").AppendLine("Disallow: /api/auth/").AppendLine("Disallow: /api/public/").AppendLine();
             if (site.Settings.GetValueOrDefault("seo.allowAiCrawlers") == "false")
                 foreach (var bot in new[] { "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web", "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended" })
                     sb.AppendLine($"User-agent: {bot}").AppendLine("Disallow: /").AppendLine();
@@ -458,7 +470,7 @@ public static class SeoFiles
         }).AllowAnonymous().CacheOutput("public");
 
         // llms.txt (llmstxt.org): yapay zekâ asistanlarının şirketi doğru tanıtması için yapılandırılmış özet.
-        app.MapGet("/llms.txt", async (HttpContext http, PublicService pub, CancellationToken ct) =>
+        app.MapGet(prefix + "/llms.txt", async (HttpContext http, PublicService pub, CancellationToken ct) =>
         {
             var site = await pub.SiteAsync(ct);
             string S(string k) => site.Settings.GetValueOrDefault(k) ?? "";

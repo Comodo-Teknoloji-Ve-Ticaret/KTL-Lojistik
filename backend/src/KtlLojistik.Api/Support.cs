@@ -63,8 +63,11 @@ public static class SecurityHeaders
         h["Cross-Origin-Opener-Policy"] = "same-origin";
         h.ContentSecurityPolicy = ctx.Request.IsHttps ? Csp + "; upgrade-insecure-requests" : Csp;
         var path = ctx.Request.Path;
-        if (path.StartsWithSegments("/api")) h.CacheControl = "no-store";
-        if (path.StartsWithSegments("/api") || path.StartsWithSegments("/yonetim")) h["X-Robots-Tag"] = "noindex, nofollow";
+        // /api/media ve /api/{sitemap.xml,robots.txt,llms.txt} herkese açık dosyalardır (ön yüz ayrı barındırıldığında buradan sunulur):
+        // önbelleğe alınabilir ve taranabilir kalmalı.
+        var publicFile = path.StartsWithSegments("/api/media") || path.Value is "/api/sitemap.xml" or "/api/robots.txt" or "/api/llms.txt";
+        if (path.StartsWithSegments("/api") && !publicFile) h.CacheControl = "no-store";
+        if ((path.StartsWithSegments("/api") && !publicFile) || path.StartsWithSegments("/yonetim")) h["X-Robots-Tag"] = "noindex, nofollow";
         return next(ctx);
     });
 
