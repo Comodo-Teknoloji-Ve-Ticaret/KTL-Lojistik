@@ -414,7 +414,7 @@ function Hero({ slides }: { slides: HeroSlide[] }) {
   const trust = ['7/24 hizmet', 'Frigorifik ve standart araç', 'Şeffaf fiyat']
 
   return (
-    <Box component="section" aria-label="Öne çıkan" sx={{ position: 'relative', minHeight: { md: 'min(100vh, 900px)' }, display: 'flex', alignItems: 'center', pt: { xs: 15, md: 20 }, pb: { xs: 10, md: 16 }, overflow: 'hidden', bgcolor: brand.ink, color: brand.onDark }}>
+    <Box component="section" aria-label="Öne çıkan" sx={{ position: 'relative', minHeight: { md: 'min(100vh, 900px)' }, display: 'flex', alignItems: 'center', pt: { xs: 15, md: 19 }, pb: { xs: 10, md: 14 }, overflow: 'hidden', bgcolor: brand.ink, color: brand.onDark }}>
       {list.map((sl, k) => (
         <Box key={sl.id} aria-hidden sx={{ position: 'absolute', inset: 0, opacity: k === cur ? 1 : 0, transition: 'opacity 1.2s ease' }}>
           <Box
@@ -422,16 +422,16 @@ function Hero({ slides }: { slides: HeroSlide[] }) {
             src={pick(sl.imageId, IMG.heroes[k % IMG.heroes.length])}
             alt=""
             fetchPriority={k === 0 ? 'high' : 'low'}
-            loading={k === 0 ? 'eager' : 'lazy'}
-            sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: k === cur ? 'scale(1.05)' : 'scale(1)', transition: 'transform 8s ease-out' }}
+            decoding="async"
+            sx={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: { xs: 0, md: '38%' }, width: { xs: '100%', md: '62%' }, height: '100%', objectFit: 'cover', objectPosition: sl.imageId ? 'center' : { xs: IMG.heroFocusMobile[k % IMG.heroFocusMobile.length], md: IMG.heroFocus[k % IMG.heroFocus.length] }, transform: k === cur ? 'scale(1.03)' : 'scale(1)', transformOrigin: 'center', transition: 'transform 8s ease-out' }}
           />
         </Box>
       ))}
-      <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(17,19,22,.92) 0%, rgba(17,19,22,.62) 45%, rgba(17,19,22,.12) 100%)' }} />
+      <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: { xs: 'linear-gradient(90deg, rgba(17,19,22,.92) 0%, rgba(17,19,22,.7) 60%, rgba(17,19,22,.45) 100%)', md: 'linear-gradient(90deg, #111316 0%, #111316 38%, rgba(17,19,22,.55) 47%, rgba(17,19,22,0) 62%)' } }} />
       <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(17,19,22,.55) 0%, transparent 25%, transparent 75%, rgba(17,19,22,.6) 100%)' }} />
       <Container sx={{ position: 'relative' }}>
         <Grid container spacing={{ xs: 6, md: 6 }} sx={{ alignItems: 'center' }}>
-          <Grid size={{ xs: 12, md: 7 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Box key={s.id} sx={{ animation: 'ktlRise .8s cubic-bezier(.2,.7,.2,1) both', '@keyframes ktlRise': { from: { transform: 'translateY(16px)' }, to: { transform: 'none' } } }}>
               {s.eyebrow && (
                 <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.25, px: 1.75, py: 0.75, borderRadius: 99, bgcolor: 'rgba(201,164,92,.14)', border: '1px solid rgba(201,164,92,.35)', color: brand.goldLight, fontFamily: 'Lexend', fontSize: 13.5, letterSpacing: '.04em' }}>
@@ -439,7 +439,7 @@ function Hero({ slides }: { slides: HeroSlide[] }) {
                   {s.eyebrow}
                 </Box>
               )}
-              <Typography variant="h1" sx={{ fontSize: { xs: '2.5rem', sm: '3.2rem', md: '4.1rem' }, mt: 3, maxWidth: 720 }}>
+              <Typography variant="h1" sx={{ fontSize: { xs: '2.5rem', sm: '3.2rem', md: '3.6rem' }, mt: 3, maxWidth: 620 }}>
                 {s.title}
               </Typography>
               {s.subtitle && <Typography sx={{ mt: 3, fontSize: { xs: '1.1rem', md: '1.3rem' }, color: 'rgba(243,241,236,.82)', maxWidth: 600 }}>{s.subtitle}</Typography>}
@@ -472,10 +472,10 @@ function Hero({ slides }: { slides: HeroSlide[] }) {
               </Stack>
             )}
           </Grid>
-          <Grid size={{ xs: 12, md: 5 }}>
-            <QuickPanel />
-          </Grid>
         </Grid>
+        <Box sx={{ mt: { xs: 6, md: 7 } }}>
+          <QuickPanel />
+        </Box>
       </Container>
     </Box>
   )
@@ -509,32 +509,33 @@ function QuickPanel() {
     nav(`/teklif-al?${new URLSearchParams({ hizmet: service, nereden: from, nereye: to })}`)
   }
   return (
-    <Paper component="form" onSubmit={go} elevation={0} sx={{ borderRadius: 3, overflow: 'hidden', boxShadow: '0 40px 80px rgba(0,0,0,.4)', color: brand.heading }}>
-      <Box sx={{ height: 4, background: brand.goldButton }} />
-      <Stack spacing={2} sx={{ p: { xs: 3, md: 4 } }}>
-        <Box>
+    <Paper component="form" onSubmit={go} elevation={0} sx={{ borderRadius: 3, overflow: 'hidden', boxShadow: '0 30px 60px rgba(0,0,0,.35)', color: brand.heading, borderTop: `4px solid ${brand.gold}` }}>
+      <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ p: { xs: 3, md: 3 }, alignItems: { md: 'center' } }}>
+        <Box sx={{ flex: { md: '0 0 210px' } }}>
           <Typography variant="overline" sx={{ color: brand.goldDeep, lineHeight: 1.6 }}>
             Ücretsiz teklif al
           </Typography>
-          <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '1.25rem' }}>Yükünüz için fiyat alın</Typography>
+          <Typography sx={{ fontFamily: 'Lexend', fontWeight: 600, fontSize: '1.15rem', lineHeight: 1.3 }}>Yükünüz için fiyat alın</Typography>
         </Box>
-        <TextField select label="Hizmet" value={service} onChange={(e) => setService(e.target.value)}>
+        <TextField select label="Hizmet" value={service} onChange={(e) => setService(e.target.value)} sx={{ flex: { md: 1.4 } }}>
           {site.services.map((s) => (
             <MenuItem key={s.slug} value={s.title}>
               {s.title}
             </MenuItem>
           ))}
         </TextField>
-        <Stack direction="row" spacing={1.5}>
-          <TextField label="Nereden" value={from} onChange={(e) => setFrom(e.target.value)} />
-          <TextField label="Nereye" value={to} onChange={(e) => setTo(e.target.value)} />
+        <Stack direction="row" spacing={2} sx={{ flex: { md: 2 } }}>
+          <TextField label="Nereden" value={from} onChange={(e) => setFrom(e.target.value)} fullWidth />
+          <TextField label="Nereye" value={to} onChange={(e) => setTo(e.target.value)} fullWidth />
         </Stack>
-        <Button type="submit" variant="contained" size="large" endIcon={<ArrowForward />}>
-          Ücretsiz Teklif Al
-        </Button>
-        <Typography variant="body2" sx={{ color: brand.muted, textAlign: 'center' }}>
-          {site.get('quote.responseTime', 'Ücretsiz ve bağlayıcı değildir')}
-        </Typography>
+        <Box sx={{ flex: { md: '0 0 auto' } }}>
+          <Button type="submit" variant="contained" size="large" endIcon={<ArrowForward />} fullWidth sx={{ py: 1.75, whiteSpace: 'nowrap' }}>
+            Ücretsiz Teklif Al
+          </Button>
+          <Typography variant="caption" sx={{ display: 'block', color: brand.muted, textAlign: 'center', mt: 0.75 }}>
+            {site.get('quote.responseTime', 'Ücretsiz ve bağlayıcı değildir')}
+          </Typography>
+        </Box>
       </Stack>
     </Paper>
   )

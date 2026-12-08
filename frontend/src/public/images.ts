@@ -6,6 +6,9 @@ const img = (name: string) => `${base}/img/${name}.jpg`
 
 export const IMG = {
   heroes: [img('ktl-custom'), img('ktl-ducato'), img('ktl-moto'), img('ktl-doblo')],
+  /** Masaüstünde görselin sağ bölümde hangi kısmının görüneceği (araç logosu görünür alanın ortasına gelsin diye). */
+  heroFocus: ['65% 50%', '59% 50%', '12% 50%', '90% 50%'],
+  heroFocusMobile: ['66% 50%', '63% 50%', '29% 50%', '81% 50%'],
   /** "Neden KTL" bölümünde 2 sn'de bir dönen araç fotoğrafları (panelden araç görseli yüklenince onlar kullanılır). */
   fleet: [img('ktl-moto'), img('ktl-doblo'), img('ktl-custom'), img('ktl-ducato')],
   about: img('yol'),
