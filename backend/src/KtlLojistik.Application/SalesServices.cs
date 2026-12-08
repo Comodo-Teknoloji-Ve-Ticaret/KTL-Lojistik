@@ -223,20 +223,6 @@ public class ShipmentService(IAppDbContext db, AccessGuard guard)
         guard.Audit("shipment.deleted", "Shipment", id, s.TrackingCode);
         await db.SaveChangesAsync(ct);
     }
-
-    /// <summary>Herkese açık takip. Müşteri adı maskelenir, iç notlar verilmez.</summary>
-    public async Task<PublicShipmentDto> TrackAsync(string? code, CancellationToken ct)
-    {
-        var c = NormalizeCode(code);
-        if (c.Length is < 6 or > 20) throw new NotFoundException("Bu takip koduna ait sevkiyat bulunamadı.");
-        var s = await db.Shipments.AsNoTracking().Include(x => x.Events).FirstOrDefaultAsync(x => x.TrackingCode == c && x.IsActive, ct)
-                ?? throw new NotFoundException("Bu takip koduna ait sevkiyat bulunamadı.");
-        return new PublicShipmentDto(s.TrackingCode, Mask(s.CustomerName), s.Origin, s.Destination, s.Status, s.EstimatedDelivery,
-            s.Events.OrderByDescending(e => e.OccurredAt).Select(e => new ShipmentEventDto(e.Id, e.Status, e.Location, e.Description, e.OccurredAt)).ToList());
-    }
-
-    public static string Mask(string name) => string.Join(' ', name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-        .Select(w => w.Length <= 2 ? w[..1] + "*" : w[..2] + new string('*', Math.Min(w.Length - 2, 5))));
 }
 
 public class DashboardService(IAppDbContext db, AccessGuard guard)

@@ -10,7 +10,6 @@ import { publicTheme } from './theme'
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
 const ServicePage = lazy(() => import('./pages/ServicePage'))
 const QuotePage = lazy(() => import('./pages/QuotePage'))
-const TrackPage = lazy(() => import('./pages/TrackPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const BlogPage = lazy(() => import('./pages/BlogPage'))
 const PostPage = lazy(() => import('./pages/PostPage'))
@@ -29,7 +28,6 @@ export default function PublicApp() {
               <Route path="hizmetler" element={<ServicesPage />} />
               <Route path="hizmetler/:slug" element={<ServicePage />} />
               <Route path="teklif-al" element={<QuotePage />} />
-              <Route path="kargo-takip" element={<TrackPage />} />
               <Route path="iletisim" element={<ContactPage />} />
               <Route path="blog" element={<BlogPage />} />
               <Route path="blog/:slug" element={<PostPage />} />

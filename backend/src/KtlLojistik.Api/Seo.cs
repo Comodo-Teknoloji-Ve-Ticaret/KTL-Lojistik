@@ -215,10 +215,6 @@ public class SeoRenderer(IWebHostEnvironment env, IMemoryCache cache)
                     return Ok(c, c.S("quote.title", "Ücretsiz Teklif Alın"), c.S("quote.text"), null,
                         $"<h1>{E(c.S("quote.title", "Ücretsiz Teklif Alın"))}</h1><p>{E(c.S("quote.text"))}</p><p>{E(c.S("quote.responseTime"))}</p>", null,
                         [OrgLd(c), Breadcrumb(c, ("Teklif Al", "/teklif-al"))]);
-                case ["kargo-takip"]:
-                    return Ok(c, "Sevkiyat Takibi", "Takip kodunuzla sevkiyatınızın güncel durumunu ve hareketlerini anında görüntüleyin.", null,
-                        "<h1>Sevkiyat Takibi</h1><p>Size iletilen takip kodunu girerek yükünüzün durumunu görüntüleyin.</p>", null,
-                        [OrgLd(c), Breadcrumb(c, ("Kargo Takip", "/kargo-takip"))]);
                 case ["iletisim"]:
                 {
                     var body = new StringBuilder("<h1>İletişim</h1>").Append(Nap(c));

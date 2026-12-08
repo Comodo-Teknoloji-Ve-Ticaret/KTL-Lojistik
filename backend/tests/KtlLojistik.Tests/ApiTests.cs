@@ -188,20 +188,6 @@ public class ApiTests(Factory f) : IClassFixture<Factory>
     }
 
     [Fact]
-    public async Task Tracking_masks_customer_and_hides_internal_notes()
-    {
-        var admin = await LoginAsync();
-        var r = await admin.PostAsJsonAsync("/api/admin/shipments", new { customerName = "Mehmet Yılmaz", origin = "İzmir", destination = "Ankara", status = "InTransit", internalNotes = "GİZLİ NOT", isActive = true });
-        var s = await r.Content.ReadFromJsonAsync<JsonObject>();
-        var code = s!["trackingCode"]!.GetValue<string>();
-        Assert.StartsWith("KTL", code);
-        var body = await Client().GetStringAsync($"/api/public/track/{code.ToLowerInvariant()}");
-        Assert.Contains("Me****", body);
-        Assert.DoesNotContain("Yılmaz", body);
-        Assert.DoesNotContain("GİZLİ", body);
-    }
-
-    [Fact]
     public async Task Refresh_token_rotation_detects_reuse()
     {
         var c = Client();

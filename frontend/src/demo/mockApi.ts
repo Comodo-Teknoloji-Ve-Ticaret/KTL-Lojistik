@@ -98,7 +98,6 @@ const postSum = (p: Row) => ({ id: p.id, slug: p.slug, title: p.title, excerpt: 
 const posts = () => active('posts').filter((p) => String(p.publishedAt) <= now()).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
 const slugify = (s: string) =>
   s.toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const mask = (n: string) => n.split(' ').filter(Boolean).map((w) => (w.length <= 2 ? w[0] + '*' : w.slice(0, 2) + '*'.repeat(Math.min(w.length - 2, 5)))).join(' ')
 const paged = <T,>(items: T[], page = 1, size = 25) => ({ items: items.slice((page - 1) * size, page * size), total: items.length, page, pageSize: size })
 
 export async function mockRequest(method: string, fullPath: string, body?: unknown): Promise<unknown> {
@@ -149,11 +148,6 @@ export async function mockRequest(method: string, fullPath: string, body?: unkno
         return active('pages').find((x) => x.slug === seg[2]) ?? fail(404, 'Sayfa bulunamadı.')
       case 'faqs':
         return active('faqs')
-      case 'track': {
-        const code = decodeURIComponent(seg[2] ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '')
-        const sh = db.shipments.find((x) => x.trackingCode === code && x.isActive) ?? fail(404, 'Bu takip koduna ait sevkiyat bulunamadı.')
-        return { ...sh, customerName: mask(sh.customerName) }
-      }
       case 'leads': {
         if (!b.consent) fail(400, 'Devam etmek için KVKK aydınlatma metnini onaylayın.')
         if (!b.phone && !b.email) fail(400, 'Size ulaşabilmemiz için telefon veya e-posta girin.')

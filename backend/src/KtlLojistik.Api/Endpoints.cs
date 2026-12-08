@@ -107,7 +107,6 @@ public static class Endpoints
         pub.MapGet("/posts/{slug}", (string slug, PublicService s, CancellationToken ct) => s.PostAsync(slug, ct)).CacheOutput("public");
         pub.MapGet("/pages/{slug}", (string slug, PublicService s, CancellationToken ct) => s.PageAsync(slug, ct)).CacheOutput("public");
         pub.MapGet("/faqs", (PublicService s, CancellationToken ct) => s.FaqsAsync(ct)).CacheOutput("public");
-        pub.MapGet("/track/{code}", (string code, ShipmentService s, CancellationToken ct) => s.TrackAsync(code, ct)).RequireRateLimiting("track");
         pub.MapPost("/leads", async (CreateLeadRequest req, LeadService s, CancellationToken ct) =>
         {
             await s.CreatePublicAsync(req, ct);

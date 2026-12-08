@@ -19,7 +19,7 @@ public class PublicService(IAppDbContext db, TimeProvider time)
 {
     /// <summary>Sistem yolları: sabit sayfa kısa adı olarak kullanılamaz.</summary>
     public static readonly HashSet<string> ReservedPaths =
-        ["hizmetler", "blog", "teklif-al", "kargo-takip", "iletisim", "sss", "yonetim", "api", "media", "assets", "sitemap-xml", "robots-txt", "llms-txt"];
+        ["hizmetler", "blog", "teklif-al", "iletisim", "sss", "yonetim", "api", "media", "assets", "sitemap-xml", "robots-txt", "llms-txt"];
 
     public async Task<SiteDto> SiteAsync(CancellationToken ct)
     {

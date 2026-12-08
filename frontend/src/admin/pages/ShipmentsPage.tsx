@@ -1,21 +1,17 @@
 import Add from '@mui/icons-material/Add'
-import ContentCopy from '@mui/icons-material/ContentCopy'
 import Delete from '@mui/icons-material/Delete'
-import WhatsApp from '@mui/icons-material/WhatsApp'
 import {
   Alert, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Divider, FormControlLabel, Grid, IconButton, List, ListItem,
-  ListItemText, MenuItem, Stack, Switch, TextField, Tooltip, Typography,
+  ListItemText, MenuItem, Stack, Switch, TextField, Typography,
 } from '@mui/material'
 import { DataGrid, type GridColDef } from '@mui/x-data-grid'
 import { useEffect, useState } from 'react'
 import { api, ApiError, qs } from '../../api/client'
 import { shipmentStatusLabel, type Paged, type Shipment, type ShipmentStatus } from '../../api/types'
 import { fmtDate, fmtDateTime } from '../../shared/format'
-import { siteUrl } from '../crud/resources'
 import { useConfirm, useLoad, useNotify } from '../ui'
 
 const STATUSES = Object.keys(shipmentStatusLabel) as ShipmentStatus[]
-const trackLink = (code: string) => `${location.origin}${siteUrl(`/kargo-takip?kod=${code}`)}`
 
 export default function ShipmentsPage() {
   const [q, setQ] = useState('')
@@ -40,7 +36,7 @@ export default function ShipmentsPage() {
   return (
     <Box>
       <Alert severity="info" sx={{ mb: 2 }}>
-        Müşteriye takip kodunu iletin; sitedeki "Kargo Takip" sayfasından durumu görür. Müşteri adı sitede maskelenir (ör. "Ay*** De***"), iç notlar hiç görünmez.
+        Sevkiyatların iç takibi içindir; bu kayıtlar sitede yayınlanmaz.
       </Alert>
       <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
         <TextField placeholder="Kod, müşteri, il…" value={q} onChange={(e) => setQ(e.target.value)} sx={{ maxWidth: 320 }} />
@@ -115,19 +111,11 @@ function ShipmentDialog({ initial, onClose }: { initial: Partial<Shipment>; onCl
       notify.error(e)
     }
   }
-  const link = s.trackingCode ? trackLink(s.trackingCode) : ''
   return (
     <Dialog open onClose={onClose} maxWidth="md" fullWidth>
       <DialogTitle>{s.id ? `Sevkiyat ${s.trackingCode}` : 'Yeni sevkiyat'}</DialogTitle>
       <DialogContent dividers>
         {err && <Alert severity="error" sx={{ mb: 2 }}>{err}</Alert>}
-        {s.id && (
-          <Stack direction="row" spacing={1} sx={{ mb: 2, alignItems: 'center', p: 1.5, bgcolor: '#F7F3EC', borderRadius: 2 }}>
-            <Typography variant="body2" sx={{ flex: 1, wordBreak: 'break-all' }}>{link}</Typography>
-            <Tooltip title="Bağlantıyı kopyala"><IconButton size="small" onClick={() => { navigator.clipboard.writeText(link); notify.ok('Kopyalandı.') }}><ContentCopy fontSize="small" /></IconButton></Tooltip>
-            <Button size="small" color="success" startIcon={<WhatsApp />} href={`https://wa.me/?text=${encodeURIComponent(`Sevkiyatınızın takip kodu: ${s.trackingCode}\nDurumu buradan izleyebilirsiniz: ${link}`)}`} target="_blank">Paylaş</Button>
-          </Stack>
-        )}
         <Grid container spacing={2}>
           <Grid size={{ xs: 12, sm: 4 }}><TextField label="Takip kodu" value={s.trackingCode ?? ''} onChange={(e) => set('trackingCode', e.target.value.toUpperCase())} helperText="Boşsa otomatik üretilir." /></Grid>
           <Grid size={{ xs: 12, sm: 8 }}><TextField label="Müşteri / firma *" value={s.customerName ?? ''} onChange={(e) => set('customerName', e.target.value)} /></Grid>

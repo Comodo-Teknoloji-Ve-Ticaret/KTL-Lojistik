@@ -17,7 +17,6 @@ export const IMG = {
   why: img('depolama'),
   page: img('yol'),
   quote: img('gece-tir'),
-  track: img('hero-kamyon'),
   contact: img('hero-liman'),
   blog: img('depolama'),
   blogs: [img('parsiyel'), img('ktl-ducato'), img('teslim'), img('yurtici'), img('depolama'), img('yol')],

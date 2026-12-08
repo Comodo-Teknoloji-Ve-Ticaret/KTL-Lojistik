@@ -95,7 +95,6 @@ builder.Services.AddRateLimiter(o =>
     o.AddPolicy("auth", h => Fixed(Ip(h), builder.Configuration.GetValue("RateLimit:AuthPerMinute", 10), TimeSpan.FromMinutes(1)));
     o.AddPolicy("refresh", h => Fixed(Ip(h), 60, TimeSpan.FromMinutes(1)));
     o.AddPolicy("lead", h => Fixed(Ip(h), builder.Configuration.GetValue("RateLimit:LeadPerMinute", 5), TimeSpan.FromMinutes(1)));
-    o.AddPolicy("track", h => Fixed(Ip(h), 30, TimeSpan.FromMinutes(1)));
     o.OnRejected = async (ctx, ct) =>
     {
         ctx.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
