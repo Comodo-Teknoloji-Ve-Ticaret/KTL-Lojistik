@@ -14,10 +14,10 @@ export default function BlogPage() {
   const [q] = useSearchParams()
   const page = Math.max(1, Number(q.get('sayfa')) || 1)
   const { data, loading } = usePublic<Paged<PostSummary>>(`/public/posts?page=${page}`)
-  useSeo(page > 1 ? `Blog – Sayfa ${page}` : 'Blog: Lojistik Rehberi ve İpuçları', 'Taşımacılık, depolama ve dış ticaret lojistiği üzerine rehberler, ipuçları ve güncel bilgiler.')
+  useSeo(page > 1 ? `Blog – Sayfa ${page}` : 'Blog: Lojistik Rehberi ve İpuçları', 'Taşımacılık, şehir içi dağıtım ve depolama üzerine rehberler, ipuçları ve güncel bilgiler.')
   return (
     <>
-      <PageHeader title="Blog" subtitle="Taşımacılık, depolama ve dış ticaret lojistiği üzerine rehberler ve ipuçları." crumbs={[{ label: 'Blog' }]} image={IMG.blog} />
+      <PageHeader title="Blog" subtitle="Taşımacılık, şehir içi dağıtım ve depolama üzerine rehberler ve ipuçları." crumbs={[{ label: 'Blog' }]} image={IMG.blog} />
       <Section tone="light">
         {loading ? <Loading /> : (
           <Grid container spacing={3}>

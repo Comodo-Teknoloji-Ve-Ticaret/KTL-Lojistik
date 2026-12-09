@@ -180,7 +180,7 @@ public class SeoRenderer(IWebHostEnvironment env, IMemoryCache cache)
                     body.Append("</ul>");
                     if (posts.Page * posts.PageSize < posts.Total) body.Append($"<a href=\"/blog?sayfa={posts.Page + 1}\">Daha eski yazılar</a>");
                     return Ok(c, page > 1 ? $"Blog – Sayfa {page}" : "Blog: Lojistik Rehberi ve İpuçları",
-                        "Taşımacılık, depolama ve dış ticaret lojistiği üzerine rehberler, ipuçları ve güncel bilgiler.", null, body.ToString(), posts,
+                        "Taşımacılık, şehir içi dağıtım ve depolama üzerine rehberler, ipuçları ve güncel bilgiler.", null, body.ToString(), posts,
                         [OrgLd(c), Breadcrumb(c, ("Blog", "/blog"))], canonical: page > 1 ? $"/blog?sayfa={page}" : null);
                 }
                 case ["blog", var slug]:

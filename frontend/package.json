@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:static": "tsc -b && vite build --mode static",
     "build:demo": "tsc -b && vite build --mode demo && cp dist/index.html dist/404.html",
     "build:server": "tsc -b && vite build && rm -rf ../backend/src/KtlLojistik.Api/wwwroot && cp -R dist ../backend/src/KtlLojistik.Api/wwwroot",
     "preview": "vite preview",

@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf deploy/publish/client deploy/publish/api
 mkdir -p deploy/publish
-(cd frontend && npm ci && npm run build)
+(cd frontend && npm ci && npm run build:static)
 cp -R frontend/dist deploy/publish/client
 cp deploy/kok.web.config deploy/publish/client/web.config
 # Kendi içinde .NET çalışma ortamıyla (sunucuda .NET 10 kurulu olmasa da çalışır); 32 bit uygulama havuzu.

@@ -19,7 +19,7 @@ export default function FaqPage() {
   const list = (data ?? []).filter((f) => !cat || f.category === cat)
   return (
     <>
-      <PageHeader title="Sıkça Sorulan Sorular" subtitle="Taşıma süreçleri, fiyatlandırma ve takip hakkında en çok merak edilenler." crumbs={[{ label: 'SSS' }]} />
+      <PageHeader title="Sıkça Sorulan Sorular" subtitle="Taşıma süreçleri, fiyatlandırma ve sigorta hakkında en çok merak edilenler." crumbs={[{ label: 'SSS' }]} />
       <Section tone="light" py={{ xs: 5, md: 9 }}>
         <Box sx={{ maxWidth: 860, mx: 'auto' }}>
           {cats.length > 1 && (

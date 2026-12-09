@@ -75,8 +75,8 @@ export const stats: ResourceDef<Stat> = {
     { header: 'Etiket', render: (r) => r.label },
   ],
   fields: [
-    { key: 'value', label: 'Değer', required: true, half: true, help: 'Sayı ise sayarak artar (ör. 81).' },
-    { key: 'suffix', label: 'Son ek', half: true, help: 'ör. +, %, saat' },
+    { key: 'value', label: 'Değer', required: true, half: true, help: 'Sayı ise sayarak artar (ör. 81). Yüzde için işaret sayıdan önce yazılır: %99.' },
+    { key: 'suffix', label: 'Son ek', half: true, help: 'ör. +, saat' },
     { key: 'label', label: 'Etiket', required: true, max: 80 },
     { key: 'icon', label: 'Simge', type: 'icon' },
   ],
@@ -169,7 +169,7 @@ export const faqs: ResourceDef<Faq> = {
   fields: [
     { key: 'question', label: 'Soru', required: true, max: 250 },
     { key: 'answer', label: 'Cevap', type: 'textarea', required: true, max: 3000 },
-    { key: 'category', label: 'Kategori', half: true, help: 'ör. Fiyatlandırma, Takip' },
+    { key: 'category', label: 'Kategori', half: true, help: 'ör. Fiyatlandırma, Taşıma' },
     { key: 'serviceId', label: 'İlgili hizmet', type: 'select', half: true, options: () => serviceOptions, help: 'Seçilirse o hizmetin sayfasında da görünür.' },
     { key: 'showOnHome', label: 'Ana sayfada göster', type: 'switch' },
   ],

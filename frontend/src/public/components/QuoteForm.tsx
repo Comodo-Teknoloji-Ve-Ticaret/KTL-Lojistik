@@ -298,8 +298,8 @@ export function QuoteForm({ variant = 'full', defaults, type = 'Quote', onDone }
       )}
       {step === 1 && (
         <Grid container spacing={2}>
-          <Grid size={{ xs: 12, sm: 6 }}>{field('origin', 'Çıkış (il / ülke)', { placeholder: 'ör. İstanbul, Hadımköy' })}</Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>{field('destination', 'Varış (il / ülke)', { placeholder: 'ör. Almanya, Köln' })}</Grid>
+          <Grid size={{ xs: 12, sm: 6 }}>{field('origin', 'Çıkış (il / ilçe)', { placeholder: 'ör. İstanbul, Hadımköy' })}</Grid>
+          <Grid size={{ xs: 12, sm: 6 }}>{field('destination', 'Varış (il / ilçe)', { placeholder: 'ör. Ankara, Ostim' })}</Grid>
           <Grid size={{ xs: 12, sm: 6 }}>{field('shipDate', 'Planlanan yükleme tarihi', { type: 'date', slotProps: { inputLabel: { shrink: true } } })}</Grid>
         </Grid>
       )}

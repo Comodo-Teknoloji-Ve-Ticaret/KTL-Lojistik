@@ -79,7 +79,7 @@
   ],
   "stats": [
     {
-      "label": "İle teslimat ağı",
+      "label": "İlde teslimat ağı",
       "value": "81",
       "suffix": "",
       "icon": "Map"
@@ -92,8 +92,8 @@
     },
     {
       "label": "Zamanında teslim hedefi",
-      "value": "99",
-      "suffix": "%",
+      "value": "%99",
+      "suffix": "",
       "icon": "Schedule"
     },
     {
@@ -143,7 +143,7 @@
     },
     {
       "title": "Planlama",
-      "description": "Araç, rota, yükleme saati ve evraklar sizin takviminize göre planlansın.",
+      "description": "Araç, rota, yükleme saati ve evraklar sizin takviminize göre planlanır.",
       "icon": "Route"
     },
     {
@@ -183,8 +183,8 @@
       "title": "Moto Kurye Hizmetleri",
       "icon": "TwoWheeler",
       "summary": "Evrak, paket ve acil gönderileriniz için trafiğe takılmayan, kapıdan kapıya hızlı moto kurye.",
-      "highlights": "Acil ve aynı saat teslimat\nEvrak, paket ve küçük koli\nKurumsal aylık anlaşma seçeneği\n7/24 kurye çağırma",
-      "body": "## Şehir içinde en hızlı çözüm\nEvrak, numune, yedek parça ya da küçük paket; acil gönderileriniz moto kuryelerimizle trafiğe takılmadan, kapıdan kapıya ulaşır.\n\n## Hizmet seçenekleri\n- **Acil kurye:** Çağrıdan hemen sonra yola çıkış.\n- **Planlı turlar:** Gün içinde belirli saatlerde düzenli alım ve teslim.\n- **Kurumsal anlaşma:** Firmanıza özel aylık sabit kurye veya paket fiyatı.\n- **Bilgilendirme:** Teslim anında size haber veriyoruz.\n\n## Nasıl çağırılır?\nBizi arayın, WhatsApp'tan yazın ya da teklif formunu doldurun; alım adresi ve teslim noktasını paylaşmanız yeterli.\n\n[Moto kurye çağırın](/teklif-al)",
+      "highlights": "Acil gönderilerde saatler içinde teslimat\nEvrak, paket ve küçük koli\nKurumsal aylık anlaşma seçeneği\n7/24 kurye çağırma",
+      "body": "## Şehir içinde en hızlı çözüm\nEvrak, numune, yedek parça ya da küçük paket; acil gönderileriniz moto kuryelerimizle trafiğe takılmadan, kapıdan kapıya ulaşır.\n\n## Hizmet seçenekleri\n- **Acil kurye:** Çağrıdan hemen sonra yola çıkış.\n- **Planlı turlar:** Gün içinde belirli saatlerde düzenli alım ve teslim.\n- **Kurumsal anlaşma:** Firmanıza özel aylık sabit kurye veya paket fiyatı.\n- **Bilgilendirme:** Teslim anında size haber veriyoruz.\n\n## Nasıl çağrılır?\nBizi arayın, WhatsApp'tan yazın ya da teklif formunu doldurun; alım adresi ve teslim noktasını paylaşmanız yeterli.\n\n[Moto kurye çağırın](/teklif-al)",
       "seoTitle": "Moto Kurye Hizmetleri | Acil ve Kurumsal Kurye",
       "seoDescription": "Evrak, paket ve acil gönderiler için 7/24 moto kurye. Kapıdan kapıya hızlı teslimat, kurumsal aylık anlaşma seçenekleri."
     },
@@ -194,7 +194,7 @@
       "icon": "AcUnit",
       "summary": "5 m³'ten 17 m³'e kadar frigorifik (soğutmalı) ve frigosuz araçlarla şoförlü taşıma ve dağıtım.",
       "highlights": "5 m³ – 17 m³ arası araç seçenekleri\nFrigorifik (soğutmalı) ve standart kasa\nDoblo, Custom 15 m³, Ducato 17 m³\nGünlük, aylık veya sefer bazında",
-      "body": "## Yükünüze uygun araç, uygun ısı\nKüçük hacimli dağıtımdan büyük şehir içi sevkiyata kadar; 5 m³'ten 17 m³'e uzanan araç filomuzla, frigorifik (soğutmalı) veya standart kasa seçenekleriyle hizmet veriyoruz.\n\n## Araç seçenekleri\n- **Doblo:** Küçük hacimli, hızlı şehir içi dağıtım.\n- **Ford Custom – 15 m³:** Orta hacimli koli ve palet sevkiyatı.\n- **Fiat Ducato – 17 m³:** Yüksek hacimli dağıtım ve toplu taşıma.\n- **Moto kurye:** Evrak ve küçük paketler için.\n\n## Frigorifik mi, standart mı?\n- **Frigorifik (frigolu):** Gıda, ilaç, çiçek ve ısıya duyarlı ürünler için kontrollü sıcaklıkta taşıma.\n- **Frigosuz (standart):** Kuru yük, koli, tekstil, elektronik ve genel kargo için.\n\n## Çalışma modeli\nSefer bazında, günlük veya aylık şoförlü araç tahsisi. İhtiyacınıza göre araç sayısını artırıp azaltabilirsiniz.\n\n[Araç için teklif alın](/teklif-al)",
+      "body": "## Yükünüze uygun araç, uygun ısı\nKüçük hacimli dağıtımdan büyük şehir içi sevkiyata kadar; 5 m³'ten 17 m³'e uzanan araç filomuzla, frigorifik (soğutmalı) veya standart kasa seçenekleriyle hizmet veriyoruz.\n\n## Araç seçenekleri\n- **Doblo:** Küçük hacimli, hızlı şehir içi dağıtım.\n- **Ford Custom – 15 m³:** Orta hacimli koli ve palet sevkiyatı.\n- **Fiat Ducato – 17 m³:** Yüksek hacimli dağıtım ve toplu sevkiyat.\n- **Moto kurye:** Evrak ve küçük paketler için.\n\n## Frigorifik mi, standart mı?\n- **Frigorifik (frigolu):** Gıda, ilaç, çiçek ve ısıya duyarlı ürünler için kontrollü sıcaklıkta taşıma.\n- **Frigosuz (standart):** Kuru yük, koli, tekstil, elektronik ve genel kargo için.\n\n## Çalışma modeli\nSefer bazında, günlük veya aylık şoförlü araç tahsisi. İhtiyacınıza göre araç sayısını artırıp azaltabilirsiniz.\n\n[Araç için teklif alın](/teklif-al)",
       "seoTitle": "Frigorifik ve Standart Araç Hizmetleri | 5 m³ – 17 m³",
       "seoDescription": "5 m³'ten 17 m³'e frigorifik (soğutmalı) ve frigosuz araç hizmetleri: Doblo, Custom 15 m³, Ducato 17 m³. Sefer bazında, günlük veya aylık şoförlü araç."
     },
@@ -306,7 +306,7 @@
       "title": "Hakkımızda",
       "subtitle": "Yükünüzü kendi yükümüz gibi taşırız.",
       "showInFooter": true,
-      "body": "## Biz kimiz?\nKTL Lojistik; sanal market lojistiği, şehir içi ilaç taşımacılığı, moto kurye, frigorifik ve standart araç hizmetleri ile yurt içi karayolu, parsiyel, depolama ve proje taşımacılığı alanlarında işletmelere uçtan uca lojistik çözümleri sunan bir lojistik firmasıdır.\n\n## Misyonumuz\nMüşterilerimizin yüklerini doğru araçla, doğru rotada ve söz verdiğimiz zamanda; şeffaf fiyat ve kesintisiz iletişimle teslim etmek.\n\n## Vizyonumuz\nŞehir içi ve yurt içi lojistikte, güvenilirliği ve hizmet kalitesiyle ilk akla gelen lojistik markalarından biri olmak.\n\n## Değerlerimiz\n- **Güven:** Söz verdiğimizi yaparız.\n- **Şeffaflık:** Teklifte ne yazıyorsa faturada o yazar.\n- **Sorumluluk:** Her sevkiyatın bir sahibi vardır.\n- **Çözüm odaklılık:** Sorunu değil, çözümü konuşuruz.",
+      "body": "## Biz kimiz?\nKTL Lojistik; sanal market lojistiği, şehir içi ilaç taşımacılığı, moto kurye, frigorifik ve standart araç hizmetleri ile yurt içi karayolu, parsiyel, depolama ve proje taşımacılığı alanlarında işletmelere uçtan uca lojistik çözümleri sunan bir firmadır.\n\n## Misyonumuz\nMüşterilerimizin yüklerini doğru araçla, doğru rotada ve söz verdiğimiz zamanda; şeffaf fiyat ve kesintisiz iletişimle teslim etmek.\n\n## Vizyonumuz\nŞehir içi ve yurt içi lojistikte, güvenilirliği ve hizmet kalitesiyle ilk akla gelen lojistik markalarından biri olmak.\n\n## Değerlerimiz\n- **Güven:** Söz verdiğimizi yaparız.\n- **Şeffaflık:** Teklifte ne yazıyorsa faturada o yazar.\n- **Sorumluluk:** Her sevkiyatın bir sahibi vardır.\n- **Çözüm odaklılık:** Sorunu değil, çözümü konuşuruz.",
       "seoTitle": "Hakkımızda",
       "seoDescription": "KTL Lojistik; moto kurye, sanal market ve ilaç lojistiği, frigorifik araç ve yurt içi taşımacılıkta güvenilir çözüm ortağınız."
     },
@@ -348,7 +348,7 @@
       "tags": "paketleme, evrak, ipucu",
       "author": "KTL Lojistik",
       "daysAgo": 25,
-      "body": "Taşımada yaşanan gecikme ve hasarların büyük bölümü, yük daha araca binmeden önlenebilir. Sevkiyat öncesinde bu listeyi kontrol etmenizi öneriyoruz.\n\n## Yük ve paketleme\n1. **Doğru ambalaj:** Yükün türüne uygun koli, palet ve dolgu malzemesi kullanın.\n2. **Paletleme ve streç:** Paletli yüklerde yükün palet dışına taşmamasına ve sağlam streçlenmesine dikkat edin.\n3. **Etiketleme:** Her koli veya palette alıcı bilgisi ve gerekiyorsa \"kırılır\", \"bu taraf yukarı\" uyarıları bulunsun.\n4. **Ölçü ve ağırlık:** Teklifte bildirdiğiniz ölçü ve ağırlığın gerçek yükle uyumlu olduğunu kontrol edin.\n\n## Evrak ve iletişim\n5. **Sevk irsaliyesi ve fatura:** Yükle birlikte gitmesi gereken belgeleri hazır edin.\n6. **Özel yükler:** Soğuk zincir, ilaç veya kırılabilir ürünlerde ısı ve taşıma koşullarını teklif aşamasında belirtin.\n7. **Yükleme saati:** Yükleme noktasında forklift veya personel ihtiyacını önceden planlayın.\n8. **İletişim bilgisi:** Yükleme ve teslim noktalarında ulaşılabilecek yetkili kişinin telefonunu paylaşın.\n\nBu adımlar hem süreyi kısaltır hem de olası ek maliyetlerin önüne geçer.\n\n[Sevkiyatınızı planlayalım](/teklif-al)",
+      "body": "Taşımada yaşanan gecikme ve hasarların büyük bölümü, yük daha araca yüklenmeden önlenebilir. Sevkiyat öncesinde bu listeyi kontrol etmenizi öneriyoruz.\n\n## Yük ve paketleme\n1. **Doğru ambalaj:** Yükün türüne uygun koli, palet ve dolgu malzemesi kullanın.\n2. **Paletleme ve streç:** Paletli yüklerde yükün palet dışına taşmamasına ve sağlam streçlenmesine dikkat edin.\n3. **Etiketleme:** Her koli veya palette alıcı bilgisi ve gerekiyorsa \"kırılır\", \"bu taraf yukarı\" uyarıları bulunsun.\n4. **Ölçü ve ağırlık:** Teklifte bildirdiğiniz ölçü ve ağırlığın gerçek yükle uyumlu olduğunu kontrol edin.\n\n## Evrak ve iletişim\n5. **Sevk irsaliyesi ve fatura:** Yükle birlikte gitmesi gereken belgeleri hazır edin.\n6. **Özel yükler:** Soğuk zincir, ilaç veya kırılabilir ürünlerde ısı ve taşıma koşullarını teklif aşamasında belirtin.\n7. **Yükleme saati:** Yükleme noktasında forklift veya personel ihtiyacını önceden planlayın.\n8. **İletişim bilgisi:** Yükleme ve teslim noktalarında ulaşılabilecek yetkili kişinin telefonunu paylaşın.\n\nBu adımlar hem süreyi kısaltır hem de olası ek maliyetlerin önüne geçer.\n\n[Sevkiyatınızı planlayalım](/teklif-al)",
       "seoTitle": "Sevkiyat Öncesi Kontrol Listesi: Paketleme ve Evrak",
       "seoDescription": "Sorunsuz bir sevkiyat için yola çıkmadan önce kontrol etmeniz gereken 8 madde: paketleme, etiketleme, evrak ve yükleme planlaması."
     }

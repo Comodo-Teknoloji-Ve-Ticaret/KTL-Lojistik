@@ -380,8 +380,11 @@ function FleetSection() {
 }
 
 /** Sayısal değerler ekrana girince sayarak artar ("7/24" gibi metinler olduğu gibi kalır). */
+/** Sayıyı sayarak gösterir. Sayının önündeki/arkasındaki işaret korunur: Türkçede yüzde önce yazılır (%99), "81", "500+" gibi. */
 function CountUp({ value }: { value: string }) {
-  const target = /^\d+$/.test(value) ? parseInt(value, 10) : null
+  const m = /^(\D*)(\d+)(\D*)$/.exec(value)
+  const target = m ? parseInt(m[2], 10) : null
+  const [pre, post] = m ? [m[1], m[3]] : ['', '']
   const [n, setN] = useState(value)
   useEffect(() => {
     if (target === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return setN(value)
@@ -389,12 +392,12 @@ function CountUp({ value }: { value: string }) {
     let raf = 0
     const tick = (t: number) => {
       const p = Math.min(1, (t - start) / 1400)
-      setN(Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('tr-TR'))
+      setN(pre + Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('tr-TR') + post)
       if (p < 1) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [target, value])
+  }, [target, value, pre, post])
   return <>{n}</>
 }
 
